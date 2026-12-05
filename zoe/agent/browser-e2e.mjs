@@ -38,6 +38,7 @@ try {
      start() { window.testRecognition = this; this.onstart?.(); }
      stop() {
        if (this.pendingText) {
+         window.testEndpointDelay = performance.now() - window.testEndpointStart;
          this.onresult?.({resultIndex:0,results:[[{transcript:this.pendingText}]]});
        }
        this.onend?.();
@@ -80,8 +81,13 @@ try {
  await evalJs("window.firstRecognition = window.testRecognition; window.testRecognition.onresult({resultIndex:0,results:[[{transcript:'I must stay close'}]]}); window.testRecognition.onend()");
  assert.equal(await wait('window.testRecognition !== window.firstRecognition'),true);
  assert.equal(await evalJs('testSpeech.length'),1);
- await evalJs("window.testRecognition.pendingText = 'to family'; window.testRecognition.onspeechend(); window.testRecognition.onspeechstart()");
+ await evalJs("window.testRecognition.pendingText = 'to family'; window.testRecognition.onspeechstart()");
+ await new Promise(resolve => setTimeout(resolve, 600));
  assert.equal(await evalJs('testSpeech.length'),1);
+ await evalJs("window.testEndpointStart = performance.now(); window.testRecognition.onspeechend()");
+ assert.equal(await wait('window.testEndpointDelay !== undefined'),true);
+ const endpointDelay = await evalJs('window.testEndpointDelay');
+ assert.ok(endpointDelay >= 350 && endpointDelay < 1500, `Unexpected endpoint delay: ${endpointDelay} ms`);
 
  assert.equal(await wait(live ? 'testSpeech.length >= 2 && testSpeech[1] !== testSpeech[0]' : "document.querySelector('#question').textContent.includes('rule out')"),true);
  await evalJs("window.testUtterance.onend()");

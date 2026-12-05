@@ -9,7 +9,8 @@ let elevenLabs = false;
 let revealTimers = [];
 let microphonePaused = false;
 let listenRetry;
-const ANSWER_PAUSE_MS = 4000;
+const END_OF_SPEECH_GRACE_MS = 450;
+const RECOGNITION_FALLBACK_MS = 2500;
 let answerPause;
 let voiceTranscript = [];
 let interimTranscript = '';
@@ -267,10 +268,10 @@ function finishVoiceAnswer() {
   catch { submitVoiceTranscript(); }
 }
 
-function waitForAnswerPause() {
+function scheduleAnswer(delay) {
   if (flushingAnswer) return;
   clearTimeout(answerPause);
-  answerPause = setTimeout(finishVoiceAnswer, ANSWER_PAUSE_MS);
+  answerPause = setTimeout(finishVoiceAnswer, delay);
 }
 
 $('done-speaking').onclick = finishVoiceAnswer;
@@ -287,11 +288,19 @@ function resumeListening() {
   current.continuous = true;
   current.interimResults = true;
   let lastFinalResult = -1;
+  let speechEnded = false;
   current.onstart = () => {
     if (recognition === current) cupidState('listening');
   };
-  current.onspeechstart = current.onspeechend = () => {
-    if (recognition === current && !answerPause) waitForAnswerPause();
+  current.onspeechstart = () => {
+    if (recognition !== current) return;
+    speechEnded = false;
+    scheduleAnswer(RECOGNITION_FALLBACK_MS);
+  };
+  current.onspeechend = () => {
+    if (recognition !== current || speechEnded) return;
+    speechEnded = true;
+    scheduleAnswer(END_OF_SPEECH_GRACE_MS);
   };
   current.onresult = event => {
     if (recognition !== current) return;
@@ -312,8 +321,8 @@ function resumeListening() {
       }
     }
     interimTranscript = partial.join(' ');
-    if (previousLength !== voiceTranscript.length || previousPartial !== interimTranscript) {
-      waitForAnswerPause();
+    if (!speechEnded && (previousLength !== voiceTranscript.length || previousPartial !== interimTranscript)) {
+      scheduleAnswer(RECOGNITION_FALLBACK_MS);
     }
   };
   current.onerror = event => {
@@ -329,8 +338,8 @@ function resumeListening() {
     if (interimTranscript) voiceTranscript.push(interimTranscript);
     interimTranscript = '';
     if (voiceTranscript.length) {
-      // Some browsers close recognition early. Reopen it while the answer is settling.
-      if (!answerPause) waitForAnswerPause();
+      // Reopen the mic briefly so the participant can continue the same answer.
+      if (!speechEnded) scheduleAnswer(END_OF_SPEECH_GRACE_MS);
       listenRetry = setTimeout(resumeListening, 100);
     } else {
       clearTimeout(answerPause);
