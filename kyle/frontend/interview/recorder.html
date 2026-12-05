@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18191b">
+  <title>Fieldwork · Voice Interview</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./interview.js"></script>
+<link rel="stylesheet" href="/avatar.css">
+<script type="module" src="/avatar.js"></script>
+</head>
+<body>
+  <main aria-label="Voice interview">
+    <div class="studio">
+      <section class="camera" aria-label="Interviewer and recording">
+        <video id="preview" autoplay muted playsinline hidden></video>
+        <div id="placeholder" class="avatar">
+          <div class="orb-stage" aria-hidden="true">
+            <span class="wing left"><i></i><i></i><i></i></span>
+            <span class="wing right"><i></i><i></i><i></i></span>
+            <div class="orb"><span class="eyes"><i></i><i></i></span><span class="heart">♥</span></div>
+          </div>
+        </div>
+        <div class="camera-top">
+          <span class="pill" id="camera-status"><i></i> Camera off</span>
+          <span class="pill" id="timer" hidden>00:00</span>
+        </div>
+        <div class="camera-bottom"><button id="toggle-preview" class="secondary" type="button" aria-controls="preview" hidden>Show preview</button></div>
+      </section>
+      <section class="panel" aria-label="Conversation">
+        <p id="prompt" aria-live="polite"></p>
+        <p id="guidance">Your camera and mic record when you start.</p>
+        <p id="error" role="alert" hidden></p>
+        <details id="voice-settings">
+          <summary>Voice settings</summary>
+          <div class="voice-fields">
+            <label id="provider-setting" hidden>Voice engine
+              <select id="voice-provider"><option value="elevenlabs">ElevenLabs</option><option value="browser">Browser voice</option></select>
+            </label>
+            <label data-browser-voice>Voice <select id="voice"><option value="">Automatic</option></select></label>
+            <label data-browser-voice>Speed <output id="rate-value" for="rate">1.00×</output><input id="rate" type="range" min="0.7" max="1.3" step="0.05" value="1.00"></label>
+            <label data-browser-voice>Pitch <output id="pitch-value" for="pitch">1.00</output><input id="pitch" type="range" min="0.7" max="1.3" step="0.05" value="1"></label>
+            <button id="test-voice" type="button" class="secondary">Play sample</button>
+          </div>
+        </details>
+        <div class="actions">
+          <button id="primary" type="button">Enable camera &amp; mic <span aria-hidden="true">→</span></button>
+          <button id="secondary" type="button" class="secondary" hidden>Repeat question</button>
+          <a id="metadata" class="secondary" hidden>Download session notes</a>
+        </div>
+        <a id="download" class="download" hidden>Download video</a>
+<section id="avatar-panel" aria-label="Worldbox avatar" hidden>
+      <p>Use this recording. Kyle’s backend selects a portrait and sends it to OpenAI to make your Worldbox character.</p>
+      <button id="create-avatar" type="button">Create my avatar</button>
+      <p id="avatar-status" role="status"></p>
+      <img id="avatar-preview" width="240" height="240" alt="Your rendered Worldbox avatar" hidden>
+      <div id="avatar-files" hidden></div>
+    </section>
+      </section>
+    </div>
+    <footer><span id="status" class="sr-only" role="status">Waiting for camera and microphone</span><button id="finish" type="button" class="text-button" hidden>End interview</button></footer>
+  </main>
+</body>
+</html>

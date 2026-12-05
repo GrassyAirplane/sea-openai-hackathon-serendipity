@@ -23,6 +23,7 @@ from ..profiles import load_personas, parse_personas
 from ..run_logs import RUN_TYPES, run_path
 from ..season import simulate
 from ..worldbox import DATA
+from .avatars import AvatarJobs, RequestError
 from . import interview as interview_chat
 from .connections import Connections, LinkError, handle_page
 from .team import agent_context, approved_brief, require, strings
@@ -285,6 +286,8 @@ def main():
     api = Intake(sqlite3.connect(folder / "intake.sqlite"))
     api.db.execute("PRAGMA secure_delete=ON")
 
+    avatar_jobs = AvatarJobs(folder / "avatar-jobs")
+
     class Handler(BaseHTTPRequestHandler):
         def handle_request(self):
             if self.path.split("?", 1)[0].split("/")[:2] == ["", "connections"]:
@@ -293,17 +296,23 @@ def main():
                 self.send_error(401)
                 return
             try:
-                payload = {}
-                if self.command in {"POST", "PUT"}:
-                    require(self.headers.get_content_type() == "application/json", "Expected application/json")
-                    length = int(self.headers.get("Content-Length", "0"))
-                    limit = 192 * 1024 if self.path.endswith("/zoe-interview") else 32768
-                    require(0 < length <= limit, f"Expected a JSON body up to {limit // 1024} KiB")
-                    payload = json.loads(self.rfile.read(length))
-                    require(isinstance(payload, dict), "Expected a JSON object")
-                result = api.dispatch(self.command, self.path, payload)
-                status = 200
-            except LinkError as exc:
+                if self.path.split("/")[:3] == ["", "v1", "avatars"]:
+                    reply = avatar_jobs.route(self)
+                    if reply is None:
+                        return
+                    result, status = reply
+                else:
+                    payload = {}
+                    if self.command in {"POST", "PUT"}:
+                        require(self.headers.get_content_type() == "application/json", "Expected application/json")
+                        length = int(self.headers.get("Content-Length", "0"))
+                        limit = 192 * 1024 if self.path.endswith("/zoe-interview") else 32768
+                        require(0 < length <= limit, f"Expected a JSON body up to {limit // 1024} KiB")
+                        payload = json.loads(self.rfile.read(length))
+                        require(isinstance(payload, dict), "Expected a JSON object")
+                    result = api.dispatch(self.command, self.path, payload)
+                    status = 200
+            except (LinkError, RequestError) as exc:
                 result, status = {"error": str(exc)}, exc.status
             except ModelError as exc:
                 result, status = {"error": str(exc)}, exc.status
