@@ -84,7 +84,7 @@ async function kyleChat(session, finish = false) {
   return reply.content.trim();
 }
 const voiceKey = process.env.ELEVENLABS_API_KEY?.trim();
-const voiceId = process.env.ELEVENLABS_VOICE_ID?.trim() || 'OZ0L6eISlOejga3XjDFt';
+const voiceId = process.env.ELEVENLABS_VOICE_ID?.trim() || 'hpp4J3VqNfWAUOO0d1Us';
 
 async function synthesizeQuestion(text) {
   const url = new URL(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}/with-timestamps`);

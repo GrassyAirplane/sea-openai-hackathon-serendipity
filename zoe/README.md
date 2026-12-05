@@ -25,6 +25,6 @@ echo
 ELEVENLABS_API_KEY="$ELEVENLABS_API_KEY" node server.mjs
 ```
 
-Open http://127.0.0.1:8000 and use **Voice settings → Play sample**. Stop any previous server on port 8000 first, or start this one with `PORT=8001` and use that port in the browser. Set `ELEVENLABS_VOICE_ID` before launching to choose another ElevenLabs voice available to your account. The server defaults to the Multilingual v2 model and the George voice used in ElevenLabs' API examples.
+Open http://127.0.0.1:8000 and use **Voice settings → Play sample**. Stop any previous server on port 8000 first, or start this one with `PORT=8001` and use that port in the browser. Set `ELEVENLABS_VOICE_ID` before launching to choose another ElevenLabs voice available to your account. The server defaults to the Multilingual v2 model and the Bella voice.
 
 With a key configured, ElevenLabs is the default. You can select **Browser voice** in Voice settings or run the local server without a key. The server sends ElevenLabs only the selected script prompt or the voice-sample text. Webcam and microphone recordings stay in the browser. Each successfully generated line is reused until the server restarts, so replaying it does not spend credits again. Restart the server after editing the question list.

@@ -30,4 +30,4 @@ In this mode Kyle generates questions and the final summary. Zoe keeps the trans
 
 ## ElevenLabs voice
 
-Set `ELEVENLABS_API_KEY` when launching this server to speak Cupid’s questions with ElevenLabs. `ELEVENLABS_VOICE_ID` optionally overrides Talia (Warm Soft Guide). The server sends the current question text to ElevenLabs and reuses generated audio for replays within that interview. Browser speech is used when ElevenLabs is unavailable. Keep the API key in the server environment.
+Set `ELEVENLABS_API_KEY` when launching this server to speak Cupid’s questions with ElevenLabs. `ELEVENLABS_VOICE_ID` optionally overrides Bella. The server sends the current question text to ElevenLabs and reuses generated audio for replays within that interview. Browser speech is used when ElevenLabs is unavailable. Keep the API key in the server environment.
