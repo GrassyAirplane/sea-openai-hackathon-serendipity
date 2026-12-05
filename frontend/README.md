@@ -20,3 +20,8 @@ npm start
 ```
 
 App routes live in `src/app/`.
+
+## SIA platform
+
+The root Next.js frontend now includes the SIA platform walkthrough, floating navigation, daily interactions, orchestrator demo, and embedded interview. Start with `npm run dev -- --port 3000`; in a second terminal run `npm run sia` for Zoe's interview service on port 8787. The Next.js API forwards interview requests locally. Interview records stay in ignored `.sia-data/`. The earlier static `index.html` remains for Zoe's standalone server; the platform entry point is `src/app/page.tsx`.
+

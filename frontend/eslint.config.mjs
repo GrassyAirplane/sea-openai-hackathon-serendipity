@@ -12,7 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "public/cupid/cupid-view.bundle.js",
+    "public/sia/app.js",
   ]),
 ]);
 
 export default eslintConfig;
+

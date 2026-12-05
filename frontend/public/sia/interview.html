@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serendipity Interview</title>
+<link rel="stylesheet" href="/sia/style.css">
+<body>
+<main>
+<header><a href="/">Serendipity</a><nav><button id="interview-tab">Interview</button><button id="guide-tab">Question guide</button></nav></header>
+
+<section id="interview">
+    <figure id="cupid-stage" data-state="idle">
+      <div id="cupid-avatar" role="img" aria-label="SIA, a silver orb with white angel wings"><img src="/cupid-preview.png" alt=""></div>
+      <figcaption id="cupid-state">SIA</figcaption>
+    </figure>
+
+  <div id="welcome">
+    <h1 class="cupid-display">Let’s start with you.</h1>
+    <label><input id="consent" type="checkbox"> I’m 18 or older and agree to use my answers to draft a matchmaking brief.</label>
+    <p id="voice-disclosure" hidden>SIA’s questions are sent to ElevenLabs to generate speech.</p>
+    <button id="start" class="primary">Begin with SIA</button>
+  </div>
+  <div id="conversation" hidden>
+    <p id="timer" class="sr-only">00:00</p>
+    <h1 class="cupid-display" id="question" tabindex="-1"></h1>
+    <p id="question-announcement" class="sr-only" aria-live="polite"></p>
+    <form id="turn">
+      <div class="actions">
+        <button id="mic" aria-pressed="false" type="button">Pause microphone</button>
+        <button id="done-speaking" type="button">Done speaking</button>
+        <button id="type" type="button" aria-controls="composer" aria-expanded="false">Type instead</button>
+      </div>
+      <div id="composer" hidden>
+        <label for="answer" class="sr-only">Your answer</label>
+        <textarea id="answer" rows="2" maxlength="4000" placeholder="What would you like to share?"></textarea>
+        <button id="send" class="primary">Send answer</button>
+      </div>
+      <div class="actions secondary">
+        <button id="read" type="button">Replay question</button>
+        <button id="skip" type="button">Skip</button>
+        <button id="finish" type="button">Finish</button>
+      </div>
+    </form>
+  </div>
+  <div id="review" hidden>
+    <h1 id="review-title" tabindex="-1">A face to go with your story.</h1>
+    <div id="photo-frame" hidden>
+      <video id="camera-preview" autoplay playsinline muted hidden aria-label="Your camera preview"></video>
+      <img id="selfie-preview" alt="Your captured selfie" hidden>
+    </div>
+    <div class="actions">
+      <button id="open-camera" type="button" hidden>Retry camera</button>
+      <button id="capture-photo" class="primary" type="button" hidden>Take photo</button>
+      <button id="remove-photo" type="button" hidden>Remove photo</button>
+      <button id="approve" class="primary" hidden>Save and finish</button>
+    </div>
+    <details class="transcript">
+      <summary>Review interview transcript</summary>
+      <ol id="transcript"></ol>
+    </details>
+  </div>
+  <div id="saved" hidden>
+    <h1>Your agent context is ready.</h1>
+    <p id="agent-id"></p>
+    <a id="download" download="agent-context.json">Download profile and transcript</a>
+  </div>
+</section>
+<section id="guide-panel" hidden>
+  <h1>Question guide</h1>
+  <p id="status" role="status"></p>
+  <p>Add topics or sample prompts, one per line. AI mode chooses what to ask, in what order, and when to follow up. Changes apply to future interviews.</p>
+  <label for="guide">Interview guidance</label>
+  <textarea id="guide" rows="12" maxlength="8000"></textarea>
+  <button id="save-guide" class="primary">Save guide</button>
+</section>
+<p id="error" role="alert"></p>
+</main>
+<script type="module" src="/sia/app.js"></script>
+<script type="module" src="/cupid/cupid-view.bundle.js"></script>
+</body></html>

@@ -1,0 +1,10 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import styles from './FloatingIsland.module.css';
+export default function FloatingIsland({phases,active,onNavigate,onReset}:{phases:string[];active:number;onNavigate:(index:number)=>void;onReset:()=>void}){
+  const [open,setOpen]=useState(false);const root=useRef<HTMLDivElement>(null);const trigger=useRef<HTMLButtonElement>(null);
+  useEffect(()=>{if(!open)return;const pointer=(event:PointerEvent)=>{if(!root.current?.contains(event.target as Node))setOpen(false)};const key=(event:KeyboardEvent)=>{if(event.key==='Escape'){setOpen(false);trigger.current?.focus()}};document.addEventListener('pointerdown',pointer);document.addEventListener('keydown',key);return()=>{document.removeEventListener('pointerdown',pointer);document.removeEventListener('keydown',key)}},[open]);
+  function move(index:number){onNavigate(index);setOpen(false)}
+  return <div ref={root} className={styles.root}>{open?<div className={styles.panel} id="platform-stages"><nav aria-label="All platform stages">{phases.map((phase,index)=><button key={phase} aria-current={index===active?'step':undefined} onClick={()=>move(index)}>{phase}<span>{index===active?'●':'↗'}</span></button>)}</nav><button className={styles.reset} onClick={()=>{onReset();setOpen(false)}}>↺ Restart walkthrough</button></div>:null}<nav className={styles.island} aria-label="Platform navigation"><button className={styles.home} aria-label="Go to Meet SIA" title="Meet SIA" onClick={()=>move(0)}>✳</button><span className={styles.divider}/><button ref={trigger} className={styles.current} aria-label={'Choose screen, current: '+phases[active]} aria-expanded={open} aria-controls="platform-stages" onClick={()=>setOpen(!open)}><span>{phases[active]}</span><i>{open?'⌄':'⌃'}</i></button><button aria-label="Previous screen" disabled={active===0} onClick={()=>move(active-1)}>←</button><button aria-label="Next screen" disabled={active===phases.length-1} onClick={()=>move(active+1)}>→</button></nav></div>
+}
+
