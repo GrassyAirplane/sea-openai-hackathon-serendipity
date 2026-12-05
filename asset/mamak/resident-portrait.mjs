@@ -5,7 +5,11 @@ import {clone} from 'three/addons/utils/SkeletonUtils.js';
 export function residentPortrait(environment){
  const host=document.createElement('div');host.className='resident-portrait';
  let renderer;
- function show(avatar){
+ function show(avatar,profile){
+  if(profile?.portrait){
+   const p=profile.portrait,tile=document.createElement('div');tile.setAttribute('role','img');tile.setAttribute('aria-label',profile.name+' — AI-generated fictional portrait');tile.style.cssText='width:100%;height:100%;background-repeat:no-repeat;background-size:500% 200%;';tile.style.backgroundImage='url('+new URL(p.url,location.href).href+')';tile.style.backgroundPosition=((p.index%5)*25)+'% '+(Math.floor(p.index/5)*100)+'%';host.replaceChildren(tile);host.title=profile.portrait_note;return;
+  }
+  host.title='Low-poly character portrait';
   renderer??=new THREE.WebGLRenderer({alpha:false,antialias:true});
   renderer.setPixelRatio(1.5);renderer.setSize(128,148);renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.domElement.setAttribute('role','img');renderer.domElement.setAttribute('aria-label',avatar.person.name+' portrait / potret');
