@@ -1,0 +1,112 @@
+{
+  "units": "metres",
+  "assets": [
+    {
+      "name": "Platform_Tile_2m",
+      "file": "props/Platform_Tile_2m.glb",
+      "triangles": 12
+    },
+    {
+      "name": "Tactile_Strip_2m",
+      "file": "props/Tactile_Strip_2m.glb",
+      "triangles": 1452
+    },
+    {
+      "name": "Platform_ScreenDoor_3m",
+      "file": "props/Platform_ScreenDoor_3m.glb",
+      "triangles": 1860
+    },
+    {
+      "name": "Station_Column",
+      "file": "props/Station_Column.glb",
+      "triangles": 24
+    },
+    {
+      "name": "Canopy_Bay_4m",
+      "file": "props/Canopy_Bay_4m.glb",
+      "triangles": 52
+    },
+    {
+      "name": "Station_Name_Putrajaya",
+      "file": "props/Station_Name_Putrajaya.glb",
+      "triangles": 5760
+    },
+    {
+      "name": "Wayfinding_Sign",
+      "file": "props/Wayfinding_Sign.glb",
+      "triangles": 9096
+    },
+    {
+      "name": "Exit_Keluar",
+      "file": "props/Exit_Keluar.glb",
+      "triangles": 1008
+    },
+    {
+      "name": "Station_Bench",
+      "file": "props/Station_Bench.glb",
+      "triangles": 132
+    },
+    {
+      "name": "Fare_Gate",
+      "file": "props/Fare_Gate.glb",
+      "triangles": 2416
+    },
+    {
+      "name": "Ticket_Machine",
+      "file": "props/Ticket_Machine.glb",
+      "triangles": 1236
+    },
+    {
+      "name": "Train_Exterior",
+      "file": "props/Train_Exterior.glb",
+      "triangles": 868
+    },
+    {
+      "name": "Rail_Track_4m",
+      "file": "props/Rail_Track_4m.glb",
+      "triangles": 108
+    },
+    {
+      "name": "Carriage_Seat_3",
+      "file": "props/Carriage_Seat_3.glb",
+      "triangles": 84
+    },
+    {
+      "name": "Priority_Seat",
+      "file": "props/Priority_Seat.glb",
+      "triangles": 36
+    },
+    {
+      "name": "Grab_Pole",
+      "file": "props/Grab_Pole.glb",
+      "triangles": 28
+    },
+    {
+      "name": "Hanging_Grip",
+      "file": "props/Hanging_Grip.glb",
+      "triangles": 112
+    },
+    {
+      "name": "Route_Map_Panel",
+      "file": "props/Route_Map_Panel.glb",
+      "triangles": 12704
+    },
+    {
+      "name": "Carriage_Door_Pair",
+      "file": "props/Carriage_Door_Pair.glb",
+      "triangles": 4200
+    },
+    {
+      "name": "Interior_Cutaway_Shell",
+      "file": "props/Interior_Cutaway_Shell.glb",
+      "triangles": 260
+    }
+  ],
+  "scene": "MRT_Station.glb",
+  "interior": "MRT_Interior.glb",
+  "train": "MRT_Train.glb",
+  "references": [
+    "https://www.mymrt.com.my/projects/putrajaya-line/trains/",
+    "https://www.mymrt.com.my/projects/putrajaya-line/stations/putrajaya-sentral/"
+  ]
+}
