@@ -23,7 +23,7 @@ let cameraRequest = 0;
 let selfie;
 function cupidState(state) {
   $('cupid-stage').dataset.state = state;
-  $('cupid-state').textContent = { idle: 'Take your time', speaking: 'Cupid is speaking', listening: 'Cupid is listening', thinking: 'Cupid is thinking', preparing: 'Cupid is about to speak' }[state];
+  $('cupid-state').textContent = { idle: 'Take your time', speaking: 'Sia is speaking', listening: 'Sia is listening', thinking: 'Sia is thinking', preparing: 'Sia is about to speak' }[state];
 }
 function finishReveal() {
   revealTimers.forEach(clearTimeout);
