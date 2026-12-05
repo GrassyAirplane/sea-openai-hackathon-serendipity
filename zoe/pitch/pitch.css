@@ -206,27 +206,27 @@ figcaption { border-inline-start: 2px solid var(--accent); padding-inline-start:
   to { opacity: 1; translate: 0 0; }
 }
 
-.slide[data-slide="welcome"] {
+.slide.title-card {
   grid-template-columns: 1fr;
   justify-items: center;
 }
-.slide[data-slide="welcome"] .story {
+.slide.title-card .story {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
 }
-.slide[data-slide="welcome"] .feature {
+.slide.title-card .feature {
   display: none;
 }
-.slide[data-slide="welcome"] .signature {
+.slide.title-card .signature {
   position: static;
   gap: .3em;
   color: #fff5fa;
   font: 400 clamp(2.5rem, 5.5cqi, 6.5rem)/1 Georgia, serif;
 }
-.slide[data-slide="welcome"] .signature img {
+.slide.title-card .signature img {
   width: 1.3em;
   height: 1.3em;
   background: #f1c5dd20;

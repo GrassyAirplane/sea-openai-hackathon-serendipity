@@ -2,7 +2,7 @@ const ryanPortrait = ['tennis-photo.png', 'Ryan on the tennis court'];
 
 const slides = [
   {
-    id: 'welcome', phase: '', title: 'Sia', summary: '',
+    id: 'welcome', titleCard: true, phase: '', title: 'Sia', summary: '',
     label: '', example: ''
   },
   {
@@ -28,6 +28,10 @@ const slides = [
   },
   {
     id: 'pain-points', phase: '', title: 'Dating pain points',
+    summary: '', label: '', example: ''
+  },
+  {
+    id: 'serendipity-in-action', titleCard: true, phase: '', title: 'Serendipity in action',
     summary: '', label: '', example: ''
   }
 ];
@@ -56,6 +60,8 @@ function render(focus = false) {
     [art.src, art.alt] = slide.art;
   }
   stageSlide.dataset.slide = slide.id;
+  stageSlide.classList.toggle('title-card', Boolean(slide.titleCard));
+  get('signature-label').textContent = slide.titleCard ? slide.title : 'Sia';
   delete stageSlide.dataset.artRevealed;
   revealedNotes = 0;
   photoNotes.forEach(note => note.removeAttribute('data-revealed'));
