@@ -17,13 +17,7 @@ The automatic voice setting prefers a natural, premium, or enhanced on-device vo
 
 ## ElevenLabs voice
 
-From this directory on macOS (zsh), enter a Text to Speech API key from your ElevenLabs account at the hidden prompt:
-
-```zsh
-read -rs 'ELEVENLABS_API_KEY?ElevenLabs API key: '
-echo
-ELEVENLABS_API_KEY="$ELEVENLABS_API_KEY" node server.mjs
-```
+Put your Text to Speech key in an ignored `.env` file in this directory with the line `ELEVENLABS_API_KEY=your_text_to_speech_key`. Then run `node server.mjs` from this directory. The server loads the file automatically, and an existing environment variable takes precedence. The product server in `zoe/agent` uses the same file.
 
 Open http://127.0.0.1:8000 and use **Voice settings → Play sample**. Stop any previous server on port 8000 first, or start this one with `PORT=8001` and use that port in the browser. Set `ELEVENLABS_VOICE_ID` before launching to choose another ElevenLabs voice available to your account. The server defaults to the Multilingual v2 model and the Bella voice.
 

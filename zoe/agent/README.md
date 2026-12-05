@@ -3,7 +3,7 @@
 Run `node server.mjs` with Node 22 or later, then open http://127.0.0.1:8787. The server uses the page and shared stylesheet in [frontend](../../frontend). There is no install step for the Zoe server. Set `OPENAI_API_KEY` in the server environment for model-led interviews and structured drafts. `OPENAI_MODEL` optionally overrides the default. Without a key, the local demo uses guide prompts and a deterministic follow-up to exercise the flow.
 
 1. Paste guiding topics or sample prompts into **Question guide** and save.
-2. In **Interview**, consent and start. The browser reads questions aloud. Allow microphone access to answer hands-free. Cupid opens the microphone after its question and submits recognized speech when the browser detects the end of the answer. You can pause the microphone or type instead. Speech recognition requires browser support, and the browser may use its speech service.
+2. In **Interview**, consent and start. The browser reads questions aloud. Allow microphone access to answer hands-free. Sia opens the microphone after its question and submits recognized speech when the browser detects the end of the answer. You can pause the microphone or type instead. Speech recognition requires browser support, and the browser may use its speech service.
 3. Choose **Finish** to review the transcript and take a still selfie. The camera opens on the photo step with browser permission and closes after capture. Finishing saves the brief, the text transcript, and the photo. The participant can download their profile. The interview does not save audio or video. Each interview creates a distinct person ID and context record, ready to use in a future matching agent.
 4. Run `node --test e2e.test.mjs` for the local HTTP end-to-end test.
 
@@ -30,4 +30,17 @@ In this mode Kyle generates questions and the final summary. Zoe keeps the trans
 
 ## ElevenLabs voice
 
-Set `ELEVENLABS_API_KEY` when launching this server to speak Cupid’s questions with ElevenLabs. `ELEVENLABS_VOICE_ID` optionally overrides Bella. The server sends the current question text to ElevenLabs and reuses generated audio for replays within that interview. Browser speech is used when ElevenLabs is unavailable. Keep the API key in the server environment.
+Set `ELEVENLABS_API_KEY` when launching this server to speak Sia’s questions with ElevenLabs. `ELEVENLABS_VOICE_ID` optionally overrides Bella. The server sends the current question text to ElevenLabs and reuses generated audio for replays within that interview. Browser speech is used when ElevenLabs is unavailable. Transfer any real `.env` file privately and keep it out of Git. Everyone who has the file can spend credits on that key.
+
+## Share a password-protected team demo
+
+The repository's [Render Blueprint](../../render.yaml) deploys the Cupid web server as a free web service. In the [Render Dashboard](https://dashboard.render.com/), choose **New → Blueprint** and connect this repository. When prompted, enter:
+
+- `INTERVIEW_DEMO_PASSWORD` — a new team demo password of at least 16 characters.
+- `ELEVENLABS_API_KEY` — your ElevenLabs Text to Speech key. This stays in the service environment.
+
+After the deploy is healthy, open its HTTPS service URL. Sign in with username `cupid` and the demo password. Share the URL and provide the demo password separately. Everyone uses the server's ElevenLabs account and credit quota.
+
+By default, the hosted demo uses local guide prompts and Bella's voice. To use Kyle's adaptive backend, set `KYLE_INTERVIEW_URL` and `KYLE_INTERVIEW_TOKEN` in Render and point them to a reachable Kyle service. A localhost Kyle URL only works when both servers run together. Alternatively, set `OPENAI_API_KEY` for direct model-led interviews.
+
+Use synthetic answers and omit real selfies in the team demo. The free service can sleep and its filesystem is ephemeral. Download approved test records before the service restarts. Use a single server instance for the demo because active sessions are held in memory.

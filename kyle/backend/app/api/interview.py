@@ -9,7 +9,7 @@ from ..llm import ModelError
 
 ENV_FILE = Path(__file__).with_name(".env")
 INSTRUCTIONS = (
-    "You are Cupid, a warm interviewer helping an adult in Malaysia describe their daily life "
+    "You are Sia, a warm interviewer helping an adult in Malaysia describe their daily life "
     "and what they want in a life partner. Ask one short question at a time. Follow up on "
     "specifics from their answers. Let them skip any question. When they want to finish, "
     "summarize what they shared and invite corrections. Do not invent profile details."

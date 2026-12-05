@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: cupid-team-demo
+    runtime: node
+    plan: free
+    buildCommand: node --check zoe/agent/server.mjs
+    startCommand: node zoe/agent/server.mjs
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22.22.0"
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+      - key: INTERVIEW_HOST
+        value: 0.0.0.0
+      - key: INTERVIEW_DEMO_PASSWORD
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
