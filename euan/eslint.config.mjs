@@ -12,7 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    "public/cupid/cupid-view.bundle.js", // Vendored Three.js renderer from Zoe; lint its source in zoe/agent.
+    "public/cupid/cupid-view.bundle.js",
+    "public/sia/app.js", // Vendored Three.js renderer from Zoe; lint its source in zoe/agent.
   ]),
 ]);
 

@@ -21,3 +21,9 @@ All people, invitations, and world behavior are seeded or templated. No live AI 
 The daily experience follows `frontend/index.html` and `frontend/style.css`: centered serif prompt, one active response component, minimal controls, and the existing silver winged Cupid. The platform background is lavender/rose throughout. Longer interactions scroll naturally on small screens; answering advances back to the companion and next prompt.
 
 `public/cupid.glb`, `public/cupid-preview.png`, and `public/cupid/cupid-view.bundle.js` are local copies from `zoe/agent/`. The local iframe wrapper preserves Zoe's renderer and receives same-origin speaking/idle messages. `TalkingCupid.tsx` reads fixed prompts with browser speech synthesis after “Hear Cupid” is enabled; mute, replay, and a visible text fallback are available. It does not record a microphone, send answers to a voice model, or connect to Kyle's interview API. Refresh these copies when Zoe updates the model or renderer until shared asset serving is agreed.
+
+## SIA platform update
+
+The platform opens directly on Meet SIA, using Zoe's floating companion interview. The bottom floating island opens every phase. The review, quick question, opening, and plans also show SIA. The interview shares the platform background; occasional figure-eight flight respects reduced-motion preferences.
+
+Start the interview service from euan with `npm run sia` alongside the Next.js development server. This reuses `zoe/agent/server.mjs` and stores local records in ignored `.sia-data/`. It supports the upstream model and voice configuration. Approved literal interview answers become private profile notes in the walkthrough. Continue with the sample profile when the service is unavailable. Daily questions retain their existing local demo behavior.

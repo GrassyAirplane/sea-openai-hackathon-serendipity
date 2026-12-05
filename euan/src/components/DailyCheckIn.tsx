@@ -16,7 +16,7 @@ const questions = [
   { id:'priorities', type:'Priority sorting', prompt:'What matters most in a close connection?', category:'Connection priorities' },
   { id:'recharge', type:'Swipe a statement', prompt:'Does this sound like you?', category:'Social patterns' },
   { id:'reflection', type:'A moment from today', prompt:'What stayed with you today?', category:'A meaningful moment' },
-  { id:'calibration', type:'Correct Cupid', prompt:'Have I got this right?', category:'How you describe yourself' },
+  { id:'calibration', type:'Correct SIA', prompt:'Have I got this right?', category:'How you describe yourself' },
   { id:'inkblot', type:'An imagination prompt', prompt:'What do you see in this?', category:'Personal reflection' },
 ];
 const traits=['Trust','Humour','Independence','Curiosity'];
