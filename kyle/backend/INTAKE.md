@@ -2,6 +2,8 @@
 
 Zoe's interview service and Ryan's collection service share an opaque participant ID. They send structured, participant-approved fields to a trusted local backend. The participant must see the assembled draft and confirm its revision before the city can use it. Use a random ID such as a UUID. IDs appear beside dialogue, so keep email addresses and phone numbers out of them.
 
+For Zoe’s approved search brief, Euan’s versioned user-agent projection and match replay, follow the [team API handoff](TEAM_API.md).
+
 ## Start locally
 
 From `kyle/backend`, run `python3 -m app.api`. The base URL is `http://127.0.0.1:8767`. The first launch creates a service credential in `data/private-intake/service-token`, beside a private SQLite database. Both are excluded from Git. Send the credential as `Authorization: Bearer <token>` from a trusted server. Keep it out of browser bundles. Each teammate can run a local instance with synthetic data. A shared hosted deployment needs its own authenticated transport, service credentials, participant authorization, privacy notice and retention arrangements.
@@ -143,6 +145,38 @@ Every request starts a fresh world. Each tick has one model decision per residen
 The synchronous response includes `events[].agents` for movement, `events[].encounters[].turns` for dialogue, `relationships[].events` for score changes and cited quotes, and `matches` for the shortlist. It also includes the model name, call count and token usage. Results go to the authenticated caller. The public year replay is generated separately.
 
 `MODEL_FAST` defaults to `gpt-4.1-mini`. `MAX_LLM_CALLS_PER_RUN` defaults to 400. Before contacting OpenAI the server checks whether even the busiest possible grouping fits the budget. The two-resident, one-tick example uses two to six calls. SDK retries are disabled and requests set `store=false`. Missing configuration returns 503; a provider error or unusable output returns 502. A failed run can have incurred charges for requests already sent. [OpenAI structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
+
+## Three-minute year replay
+
+From `kyle/backend`, run `.venv/bin/python -m app.hybrid` for a retained test year with ten demo residents. Use `--run-type actual` to designate an experiment, or `--max-scenes 0` for a fully local timing baseline. The equivalent authenticated request to `POST /v1/runs` is:
+
+```json
+{"engine":"hybrid","source":"demo","days":365,"run_type":"test","max_scenes":50}
+```
+
+The city plans the season and samples up to 50 two-person encounters. One window in every four prioritizes a friend giving relationship advice when a suitable conversation occurs. For each selected encounter, the model writes the complete six-line exchange from the residents’ profiles, activities, venue, time, prior meeting facts and scheduled outing, if any. Scores cite the generated transcript. The viewer marks its first line. Other encounters in sampled mode use city dialogue.
+
+To generate every conversation in a short synthetic run, including groups, run `.venv/bin/python -m app.hybrid --provider codex --days 1 --dialogue all --max-scenes 20` from `kyle/backend`. Each encounter uses one request. A preflight check rejects runs exceeding the scene cap before sending requests. If generation fails or time runs out, this mode reports an incomplete run. Attempts already sent may consume allowance. Intake profiles require the same current OpenAI opt-in as GPT runs.
+
+The runner uses at most four simultaneous requests, single attempts, a 20-second per-request timeout and a shared deadline. It reserves at least 35 seconds of the 180-second target for replay and disk writes. Missing, late or unusable replies keep their baseline encounters. Total wall time can vary with machine load and disk speed.
+
+Budgeted model requests use standard GPT-4.1 mini pricing ($0.40 input and $1.60 output per million tokens). Before sending each request, the runner reserves for the serialized request size plus 1,024 framing tokens and all 512 allowed output tokens. It limits input reservations to 16,384 tokens. The shared $1 limit includes in-flight reservations. Failed or unmetered calls keep their full reservation. At 50 calls the maximum hybrid reservation is below $0.37. The separate interview endpoint has its own configuration and billing. [Model pricing](https://developers.openai.com/api/docs/models/gpt-4.1-mini)
+
+`manifest.json` records runtime, GPT scene count, provider issues, token usage, known cost at standard rates, and cost including unresolved reservations. The HTTP response and CLI also provide elapsed time, retained run ID and costs. Use `.venv/bin/python -m app.viewer --run-type test --run-id <id>` to replay a synthetic run.
+
+### Use your Codex allowance for a local synthetic run
+
+From `kyle/backend`, use a recent Codex CLI signed in with ChatGPT. Run `codex login status` to check the sign-in. If your terminal cannot find the CLI bundled with your IDE, set `CODEX_BIN` to its executable path.
+
+```sh
+.venv/bin/python -m app.hybrid --provider codex --days 365 --max-scenes 1
+```
+
+The city simulates five ticks per day. Each selected encounter requests six lines and a relationship assessment through the local CLI. The default is one selected encounter per run. Increase `--max-scenes` to request more, up to 50. Requests run sequentially until the time reserved for replay. The remaining encounters use the city simulation. The manifest records completed GPT scenes, provider errors and CLI-reported tokens. Codex usage counts against the signed-in account. Dollar cost fields are null because the CLI does not return a credit charge. Check your ChatGPT usage settings for the remaining allowance. This option is available from the synthetic simulation command. The interview and HTTP endpoints use their configured API credentials.
+
+### Friendship and relationship advice in synthetic replays
+
+After a one-to-one encounter at a public activity, a resident may ask another resident for perspective on meeting that person again. The advisor can mention a mutual acquaintance if they also met that person at a public activity. At a later one-to-one meeting, the seeker can recall the advisor’s words. Each note links to its source encounter. Resident view shows the private reminder to the seeker. Only the participants’ direct exchange can supply romantic evidence. This feature uses simulated residents and public activities in the KL city.
 
 ## Matching policy
 
