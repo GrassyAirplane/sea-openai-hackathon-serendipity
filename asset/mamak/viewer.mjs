@@ -128,7 +128,7 @@ try{
 
 }catch(e){document.querySelector('#error').textContent='Could not load: '+e.message;console.error(e);}
 
-interactions=cityInteractions({scene,camera,controls,canvas:renderer.domElement,cast:new Map([...cast,...staff.map(a=>[a.person.id,a])]),sim,targets,profiles,viewVenue:selected,onSelect:()=>{follow=false;controls.autoRotate=false;pressed('follow',false);pressed('rotate',false);if(panelOpen){panelOpen=false;resize();}}});if(isWorld&&worldRoot)interactions.enableFade(worldRoot);if(train)interactions.enableFade(train);
+interactions=cityInteractions({scene,camera,controls,canvas:renderer.domElement,cast:new Map([...cast,...staff.map(a=>[a.person.id,a])]),sim,targets,profiles,viewVenue:selected,onSelect:()=>{follow=false;controls.autoRotate=false;pressed('follow',false);pressed('rotate',false);if(panelOpen){panelOpen=false;resize();}}});if(isWorld&&worldRoot)interactions.enableFade(worldRoot);if(train)interactions.enableFade(train);if(isWorld&&params.get("resident"))interactions.selectResident(params.get("resident"));
 
 let down;renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);function hit(e){const rect=renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2),camera);for(const t of targets)t.updateMatrixWorld();return ray.intersectObjects(targets)[0]?.object;}
 
@@ -160,7 +160,7 @@ async function connectKyle(){
 
  const response=await fetch('/api/kyle/day?'+query);const data=await response.json();if(!response.ok)throw Error(data.error||'Kyle backend unavailable');
 
- Object.assign(profiles,data.profiles||{});kyle=new KylePlayback(sim,data);try{sessionStorage.setItem(storageKey+'-enabled','1');}catch{}scheduleLabel();save();
+ Object.assign(profiles,data.profiles||{});kyle=new KylePlayback(sim,data);if(isWorld&&params.get('resident'))interactions.selectResident(params.get('resident'));try{sessionStorage.setItem(storageKey+'-enabled','1');}catch{}scheduleLabel();save();
 
  }catch(error){kyle=null;sim.scheduleMode=false;scheduleLabel();kyleInfo.textContent=error.message;}
 
