@@ -1,0 +1,42 @@
+{
+  "contract_version": "0.1-proposal",
+  "synthetic": true,
+  "user_id": "demo-person-001",
+  "revision": 3,
+  "identity": { "chosen_name": "Alex", "timezone": "Asia/Kuala_Lumpur" },
+  "permissions": { "agent_active": false, "external_messaging": false, "bookings": false, "authorized_sources": ["interview", "check_in", "manual_edit"] },
+  "memories": [
+    {
+      "memory_id": "m-001",
+      "topic_tag": "interest.mamak",
+      "value": { "preference": "likes", "nuance": "A few friends, not a crowded gathering" },
+      "origin": "user_statement",
+      "status": "confirmed",
+      "source": { "event_id": "interview-001-turn-2", "quote": "A good evening is teh tarik with a few friends at the mamak." },
+      "created_at": "2026-12-05T10:00:00+08:00",
+      "visibility": "shareable"
+    },
+    {
+      "memory_id": "m-002",
+      "topic_tag": "social.group_size",
+      "value": { "preferred_min": 2, "preferred_max": 4 },
+      "origin": "inference",
+      "status": "pending_review",
+      "source": { "event_id": "interview-001-turn-2", "quote": "with a few friends" },
+      "created_at": "2026-12-05T10:00:00+08:00",
+      "visibility": "private"
+    }
+  ],
+  "current_state": {
+    "energy": { "value": "low", "source_event_id": "check-in-001", "expires_at": "2026-12-06T00:00:00+08:00" },
+    "availability": [{ "start": "2026-12-05T18:00:00+08:00", "end": "2026-12-05T20:00:00+08:00", "source_event_id": "check-in-001" }]
+  },
+  "knowledge_gaps": [{ "topic_tag": "interest.hiking", "status": "unknown", "clarification_request_id": "clarification-001" }],
+  "shareable_projection": {
+    "user_id": "demo-person-001",
+    "profile_revision": 3,
+    "facts": [{ "topic_tag": "interest.mamak", "preference": "likes", "public_evidence_id": "public-fact-001" }]
+  },
+  "simulation_history_reference": "separate-store/demo-person-001",
+  "note": "Pending inferences are excluded from active preferences until reviewed. This fixture does not meet the two-interest demonstration invitation rule and must not emit an eligible candidate."
+}
