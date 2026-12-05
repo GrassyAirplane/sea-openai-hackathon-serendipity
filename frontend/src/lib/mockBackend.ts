@@ -28,6 +28,7 @@ export async function mockBackend(request:NextRequest,route:string):Promise<Resp
  }
  if(route==='/connections/status')return json({providers:providers.map(id=>({id,configured:false,linked:false})),mode:'demo'});
  if(route.startsWith('/connections/'))return json({ok:true,mode:'demo'});
+ if(route==='/api/context/profiles')return json({error:'Live profile search needs the backend. Start the root app with npm run dev:full.'},503);
  if(route==='/api/context/web'){
   const query=String(body.query||body.url||'').trim().slice(0,300);if(!query)return json({error:'Enter your name or a public profile.'},400);
   let publicUrl='';try{const url=new URL(query);if(url.protocol==='https:'&&!['localhost','127.0.0.1'].includes(url.hostname))publicUrl=url.href}catch{}

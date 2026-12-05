@@ -11,7 +11,7 @@ npm run setup
 npm run dev
 ```
 
-Open http://localhost:3000. The default starts **only the frontend**, with local mock APIs: three-question SIA interviews and reflections, selectable connectors, and illustrative context feeds. No API keys or backend services are needed. Web links are not fetched in this mode. The world uses the committed synthetic Kyle simulation data.
+Open http://localhost:3000. The default starts **only the frontend**, with local mock APIs: three-question SIA interviews and reflections, selectable platforms, and a preview of the web search interface. No API keys or backend services are needed. Web links are not fetched in this mode. The world uses the committed synthetic Kyle simulation data.
 
 To run the native root backend and frontend together:
 

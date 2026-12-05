@@ -7,3 +7,13 @@
 .entries{max-width:500px;margin:26px auto 0;text-align:left;display:grid;gap:18px}.entry label{display:block;font:13px system-ui;color:#685473;margin-bottom:8px}.entry label span{font-size:11px;color:#9c87a7;margin-left:7px}.entry>div{display:flex;align-items:center;gap:10px}.entry input{min-width:0;flex:1;border:1px solid #bfa7cd55;background:#fff7;border-radius:12px;padding:13px 14px;font:14px system-ui;color:#685473}.entry input:focus-visible{outline:2px solid #b492c5;outline-offset:2px}.entry button{border:0;background:none;color:#967aa6;font:24px system-ui;cursor:pointer;min-width:40px;min-height:44px}.entry small{display:block;overflow-wrap:anywhere;font:11px system-ui;color:#9984a4;margin-top:7px}.entry input:disabled{opacity:.6}.shell :global(.primary:disabled){opacity:.45;cursor:default}@media(max-width:550px){.entries{margin-top:22px}.entry label span{display:block;margin:5px 0 0}.web>div{flex-wrap:wrap}.web input{flex-basis:200px}.entry input{font-size:16px}}
 
 .entryGroup{display:flex;align-items:flex-end;gap:14px;max-width:680px;margin:26px auto 0}.entryGroup .entries{flex:1;min-width:0;max-width:none;margin:0}.explore{display:inline-flex;align-items:center;justify-content:center;gap:16px;flex-shrink:0;min-height:46px;margin-bottom:1px;border:1px solid #c6add45c;border-radius:99px;background:#e6d7ef;color:#745585;padding:12px 20px;font:13px system-ui;white-space:nowrap;cursor:pointer;transition:background .2s}.explore:hover{background:#dcc9e8}.explore:disabled{opacity:.45;cursor:default}.explore:focus-visible{outline:2px solid #ad88bf;outline-offset:4px}@media(max-width:550px){.entryGroup{flex-wrap:wrap;gap:12px;margin-top:22px}.entryGroup .entries{flex-basis:100%}.explore{margin-left:auto;padding:11px 18px}}@media(prefers-reduced-motion:reduce){.explore{transition:none}}
+
+.connected{margin:32px auto 0;max-width:490px;border-top:1px solid #bbaac455;padding-top:22px;text-align:left}
+.connected h2{font:24px Georgia,serif;color:#685473;margin:0}
+.connected>p,.results small{font:12px/1.55 system-ui;color:#796a82}
+.results small{display:block;margin-bottom:6px}
+.results article .profileLink,.results li a{font:12px/1.6 system-ui;text-decoration:underline;overflow-wrap:anywhere}
+.results h4{font:600 12px system-ui;color:#685473;margin:12px 0 4px}
+.results ul{margin:4px 0}
+.results article>button{display:block;margin-top:10px;font-size:13px}
+.results button:disabled,.web button:disabled{opacity:.65;cursor:default}
