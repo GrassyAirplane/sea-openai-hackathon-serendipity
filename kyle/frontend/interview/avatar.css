@@ -1,0 +1,5 @@
+#avatar-panel { margin-top: 1.25rem; }
+#avatar-panel[hidden], #avatar-panel [hidden] { display: none; }
+#avatar-panel p { margin: .65rem 0; }
+#avatar-preview { display: block; max-width: 100%; height: auto; border-radius: .5rem; }
+#avatar-files { display: flex; gap: .9rem; flex-wrap: wrap; margin-top: .7rem; }

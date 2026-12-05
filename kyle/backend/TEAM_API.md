@@ -97,3 +97,55 @@ For HTTPS callbacks, run `python -m app.api --port 8767 --connections-origin htt
 | Discord | Register an OAuth2 application and its redirect URI. The page requests `identify`. |
 
 Each OAuth exchange looks up one identifier and discards tokens. SQLite retains the participant ID, provider, external account or channel ID, and link time. Disconnect removes the local record, and profile deletion removes all its links. An intake confirmation and an LLM run do not gain access to these records. A linked YouTube account must have a channel. This version provides account linking only. It does not import histories or enrich matching profiles.
+
+## Interview video avatar preview
+
+Kyle's local backend command maps one video frame onto the cast's photo-ready head. From the repository root, install the optional OpenCV dependency into a virtual environment and download the public YuNet detector once. The video and resulting GLB stay on the machine.
+
+```sh
+python3 -m venv /tmp/serendipity-avatar
+/tmp/serendipity-avatar/bin/pip install 'opencv-python-headless>=4.10,<5'
+curl -fL https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx -o /tmp/serendipity-yunet.onnx
+mkdir -p kyle/backend/data/private-intake/avatar-previews
+/tmp/serendipity-avatar/bin/python kyle/backend/app/interview_avatar.py \
+  'Interview Videos/IMG_4832.MOV' kyle/backend/data/private-intake/avatar-previews/my-avatar.glb \
+  --detector /tmp/serendipity-yunet.onnx
+```
+
+The command samples up to 16 frames, considers frames with one detected face, and uses the eyes and mouth to align the face. Add `--at 4.5` to choose the frame at 4.5 seconds. Supply a fresh output filename for each attempt. Import the GLB via Blender’s **File → Import → glTF 2.0** menu. Hair, clothing, head geometry, and animations come from the `photo_03` template.
+
+## Interview avatars
+
+Kyle's local studio provides two copies of the interview pages. The SIA page adds **Create my avatar** after saving a selfie. The recorder adds the same action after recording a clip. The action sends the media to Kyle, then the worker sends one cropped portrait to OpenAI. Audio, transcript and raw video are excluded from the image edit. Each completed job produces a modeling reference, a rendered preview, a packed Blender scene and an animated Worldbox GLB. All jobs use the charcoal hoodie body and wider neck. Hair below the head and side profiles are approximations.
+
+### Start the studio
+
+Use Python 3.12 and Blender 4.5 LTS. From the repository root:
+
+```sh
+python3.12 -m venv kyle/backend/.venv
+kyle/backend/.venv/bin/pip install -r kyle/backend/avatar-requirements.txt
+mkdir -p kyle/backend/data/private-intake/avatar-models
+curl -fL https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx -o kyle/backend/data/private-intake/avatar-models/yunet.onnx
+curl -fL https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task -o kyle/backend/data/private-intake/avatar-models/face_landmarker.task
+```
+
+Set `OPENAI_API_KEY` in `kyle/backend/.env`. If Blender is outside PATH, set `BLENDER_BIN` there to its executable, e.g. `/Applications/Blender.app/Contents/MacOS/Blender`. The default image model is `gpt-image-2`. Override it with `AVATAR_IMAGE_MODEL` when your API project uses another image-edit model. Optional `AVATAR_YUNET` and `AVATAR_LANDMARKER` override the two model paths.
+
+Run each service in its own terminal from the repository root:
+
+```sh
+(cd kyle/backend && .venv/bin/python -m app.api)
+node zoe/agent/server.mjs
+node kyle/frontend/interview/server.mjs
+```
+
+Open **http://127.0.0.1:8791/** for SIA or **http://127.0.0.1:8791/recorder/** for the video recorder. The recorder works with browser speech. Start `node zoe/server.mjs` on port 8000 to use its optional ElevenLabs configuration. The local studio forwards job requests using the server-side intake token. The original Zoe pages and Render deployment keep their existing behavior.
+
+### Server integration
+
+`POST /v1/avatars` on Kyle’s intake API (loopback port 8767). Send raw JPEG, PNG, WebM, MP4 or MOV bytes, up to 64 MiB. Headers are `Authorization: Bearer <service token>`, the matching `Content-Type`, `X-Avatar-Consent: openai-portrait`, and a fresh UUIDv4 in `Idempotency-Key`. Reuse that UUID when retrying the same upload. A different input under the same UUID returns 409. Confirm the participant’s choice before submitting. A job makes one image edit request, with automatic provider retries disabled.
+
+The 202 response includes `id`, `status`, and `status_url`. Use the same bearer token with `GET` on that URL. States are `queued`, `processing`, `ready` and `failed`. A ready result includes the four authenticated paths under `artifacts` and a selected frame time in seconds for video. A failed result includes `error`. The studio downloads the files through its same-origin proxy. To associate an avatar with a participant in another client, save the returned job ID alongside the participant’s approved record.
+
+The single-process worker runs one job at a time and accepts up to four outstanding jobs. Uploads are deleted after portrait extraction. Successful artifacts stay under the Git-ignored `data/private-intake/avatar-jobs/<job-id>/` until the operator removes that job folder. Restarting the worker marks interrupted jobs as failed so a client can decide whether to spend another image edit. Keys, interview videos, photos and generated participant assets stay outside the branch.
