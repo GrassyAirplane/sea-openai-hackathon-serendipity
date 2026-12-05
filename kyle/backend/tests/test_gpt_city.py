@@ -175,7 +175,7 @@ class GPTRunTests(unittest.TestCase):
     def test_sdk_request_and_usage(self):
         try:
             import httpx
-            from openai import OpenAI
+            from openai import AsyncOpenAI
         except ImportError:
             self.skipTest("Install backend requirements for the SDK transport test")
 
@@ -191,8 +191,8 @@ class GPTRunTests(unittest.TestCase):
                 "usage": {"input_tokens": 35, "output_tokens": 8, "total_tokens": 43}
             })
 
-        sdk = OpenAI(api_key="test", http_client=httpx.Client(transport=httpx.MockTransport(respond)))
-        with patch.dict(os.environ, {"OPENAI_API_KEY": "test"}), patch("openai.OpenAI", return_value=sdk):
+        sdk = AsyncOpenAI(api_key="test", http_client=httpx.AsyncClient(transport=httpx.MockTransport(respond)))
+        with patch.dict(os.environ, {"OPENAI_API_KEY": "test"}), patch("openai.AsyncOpenAI", return_value=sdk):
             model = ResponsesModel(CallBudget())
             self.addCleanup(model.close)
             self.assertEqual(model.ask("speak", "Speak", {}, {"line": {"type": "string"}}), {"line": "Hello"})

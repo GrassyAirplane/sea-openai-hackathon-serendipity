@@ -9,6 +9,7 @@ from pathlib import Path
 from time import monotonic
 
 from .worldbox import DATA, compatible
+from .social import visible_context
 
 
 RUN_TYPES = ("test", "actual")
@@ -41,7 +42,7 @@ class RunLog:
     def __init__(self, directory, world, run_type, engine, requested_ticks, files):
         self.directory = directory
         self.world = world
-        self.started = monotonic()
+        self.started = world.budget.started
         self.events = files.enter_context((directory / "events.jsonl").open("x", encoding="utf-8"))
         self.metrics = files.enter_context((directory / "metrics.jsonl").open("x", encoding="utf-8"))
         self.chats = {}
@@ -76,8 +77,11 @@ class RunLog:
             planned += int(party in bookings)
             conversation = dict(stamp, encounter_id=event["id"], venue=event["venue_id"],
                                 participants=event["participants"], turns=event["turns"])
+            if "gpt_from_turn" in event:
+                conversation["gpt_from_turn"] = event["gpt_from_turn"]
             for pid in event["participants"]:
-                append_line(self.chats[pid], conversation)
+                cue = visible_context(event.get("social_context"), pid)
+                append_line(self.chats[pid], dict(conversation, social_context=cue) if cue else conversation)
             for pair in combinations(sorted(event["participants"]), 2):
                 if party not in bookings and pair in self.eligible and pair not in self.met:
                     discoveries.append(dict(pair=pair, encounter_id=event["id"]))
@@ -117,6 +121,12 @@ def run_log(directory, world, run_type, engine, requested_ticks):
             log.manifest.update(status="failed", error_type=type(exc).__name__)
             raise
         finally:
+            budget = world.budget
+            log.manifest.update(runtime_seconds=round(monotonic() - budget.started, 3), target_seconds=180,
+                                budget_usd=budget.usd_limit, known_cost_usd=round(budget.known_usd, 6),
+                                reserved_or_used_usd=round(budget.committed_usd, 6))
+            if hasattr(world, "hybrid_stats"):
+                log.manifest.update(world.hybrid_stats)
             log.manifest.update(finished_at=datetime.now(timezone.utc).isoformat(), llm_calls=world.budget.calls)
             model = getattr(world, "model", None)
             if model:
