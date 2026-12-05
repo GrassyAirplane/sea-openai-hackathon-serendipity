@@ -17,3 +17,7 @@ Performance: one static world export with 103 material batches and 221,870 trian
 All locations are original, compressed game interpretations. The plan is not a geographically accurate KL map or a replica of real businesses. Editable packed Blender sources and original texture prompts are supplied in the sibling kits; reproducible scripts are in ../builders/.
 
 The viewer defaults to 100 residents (use `?scene=world&people=10` for the original small cast). Ninety additional synthetic neighbours walk between venues on their own bank; the original ten retain the cross-river shuttle journeys. All use the existing textured civilian rigs, with shared source assets. Live performance remains visible under Controls. These are local scripted residents, not 100 model/API agents.
+
+Camera: WASD or arrow keys pan along the ground relative to the camera view. Hold Shift for faster travel. Movement also works while the simulation is paused and cancels shuttle follow; text inputs retain normal typing.
+
+Hover a venue or train for a mint outline and subtle screen-door transparency. Click a resident to frame and follow them, and open their live fact card. Controls also has a Residents directory. Original resident profiles are copied only from Kyle's synthetic NPC fixtures; ambient crowd has no invented profile. WASD, dragging, or Stop following returns manual camera control.

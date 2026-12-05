@@ -1,0 +1,202 @@
+{
+  "aina": {
+    "name": "Aina",
+    "age": 28,
+    "bio": "Aina draws old kopitiam signs over breakfast.",
+    "values": [
+      "curiosity",
+      "kindness"
+    ],
+    "interests": [
+      "sketching",
+      "coffee",
+      "books"
+    ],
+    "conversation_style": "asks about tiny details",
+    "daily_rhythm": "early riser",
+    "occupation": "Sign painter and lettering designer",
+    "project": "Paint the old coffee-shop signs before their owners replace them.",
+    "habits": "Keeps pencil rubbings in a battered tin. Protects Sunday breakfast with her sister.",
+    "voice": "My ruler stays home on weekends."
+  },
+  "mei": {
+    "name": "Mei",
+    "age": 31,
+    "bio": "Mei trades annotated novels at a PJ book swap.",
+    "values": [
+      "curiosity",
+      "patience"
+    ],
+    "interests": [
+      "books",
+      "poetry",
+      "coffee"
+    ],
+    "conversation_style": "takes time before replying",
+    "daily_rhythm": "night owl",
+    "occupation": "Independent bookseller and reading-group host",
+    "project": "Put together a lending shelf for readers who work late shifts.",
+    "habits": "Tucks paper receipts into books as bookmarks. Saves Monday afternoons for the wholesale book run.",
+    "voice": "I have a bookmark for exactly this emergency."
+  },
+  "dev": {
+    "name": "Dev",
+    "age": 27,
+    "bio": "Dev stops his KLCC training watch for kingfishers.",
+    "values": [
+      "curiosity",
+      "creativity"
+    ],
+    "interests": [
+      "running",
+      "coffee",
+      "birds"
+    ],
+    "conversation_style": "starts with a question",
+    "daily_rhythm": "early riser",
+    "occupation": "Civil engineer and volunteer run leader",
+    "project": "Make his Saturday running group welcoming to the person who finishes last.",
+    "habits": "Pauses his watch for birds. Chooses a social doubles game over keeping score.",
+    "voice": "Timing us? Give me a second to find my watch."
+  },
+  "hafiz": {
+    "name": "Hafiz",
+    "age": 30,
+    "bio": "Hafiz keeps a photo diary of birds along the Klang River.",
+    "values": [
+      "curiosity",
+      "kindness"
+    ],
+    "interests": [
+      "photography",
+      "birds",
+      "running"
+    ],
+    "conversation_style": "shares a story then listens",
+    "daily_rhythm": "night owl",
+    "occupation": "Wildlife photo editor",
+    "project": "Print a little field guide to birds seen from KL footbridges.",
+    "habits": "Carries a lens cloth in every pocket. Won't move a branch for a cleaner photograph.",
+    "voice": "I'll believe it when I see the contact sheet."
+  },
+  "priya": {
+    "name": "Priya",
+    "age": 29,
+    "bio": "Priya plays keys at a Sunday jam in Bangsar.",
+    "values": [
+      "curiosity",
+      "patience"
+    ],
+    "interests": [
+      "music",
+      "jazz",
+      "books"
+    ],
+    "conversation_style": "likes an enthusiastic tangent",
+    "daily_rhythm": "early riser",
+    "occupation": "Piano teacher and rehearsal accompanist",
+    "project": "Write a tune her beginner ensemble can play together.",
+    "habits": "Taps odd time signatures on cups. Keeps Sundays for a jam and a family lunch.",
+    "voice": "Hang on, there's a rhythm in that."
+  },
+  "jin": {
+    "name": "Jin",
+    "age": 32,
+    "bio": "Jin plans supper stops around the last jazz set.",
+    "values": [
+      "curiosity",
+      "creativity"
+    ],
+    "interests": [
+      "food",
+      "jazz",
+      "coffee"
+    ],
+    "conversation_style": "lets a pause breathe",
+    "daily_rhythm": "night owl",
+    "occupation": "Restaurant cook and supper-club organiser",
+    "project": "Serve one small supper built around recipes from the night shift.",
+    "habits": "Tastes broth before touching the salt. Monday is for laundry and a long coffee.",
+    "voice": "Save me the corner piece."
+  },
+  "farah": {
+    "name": "Farah",
+    "age": 26,
+    "bio": "Farah brings a sketchbook to Chow Kit on Saturdays.",
+    "values": [
+      "curiosity",
+      "kindness"
+    ],
+    "interests": [
+      "poetry",
+      "sketching",
+      "food"
+    ],
+    "conversation_style": "builds on another person's story",
+    "daily_rhythm": "early riser",
+    "occupation": "Community illustrator and print workshop tutor",
+    "project": "Turn market conversations into a hand-printed neighbourhood zine.",
+    "habits": "Works in two ink colours to keep prints affordable. Leaves a spare pencil at every table.",
+    "voice": "Give me a pencil and thirty seconds."
+  },
+  "arun": {
+    "name": "Arun",
+    "age": 30,
+    "bio": "Arun photographs Brickfields family recipes for his nieces.",
+    "values": [
+      "curiosity",
+      "patience"
+    ],
+    "interests": [
+      "food",
+      "photography",
+      "books"
+    ],
+    "conversation_style": "asks follow-up questions",
+    "daily_rhythm": "night owl",
+    "occupation": "Museum archive photographer",
+    "project": "Make a family recipe book his nieces can actually cook from.",
+    "habits": "Labels every photo twice. Moves the tripod away when someone wants to eat.",
+    "voice": "You can eat first. The camera will survive."
+  },
+  "sam": {
+    "name": "Sam",
+    "age": 28,
+    "bio": "Sam collects running playlists on the Ampang line.",
+    "values": [
+      "curiosity",
+      "creativity"
+    ],
+    "interests": [
+      "running",
+      "music",
+      "coffee"
+    ],
+    "conversation_style": "offers small challenges",
+    "daily_rhythm": "early riser",
+    "occupation": "Audio technician and community fitness coach",
+    "project": "Make a running mix with transitions gentle enough for a first five-kilometre run.",
+    "habits": "Tests playlists on the train with the volume down. Calls a water break before anyone asks.",
+    "voice": "Bet we can do that in one take."
+  },
+  "ren": {
+    "name": "Ren",
+    "age": 29,
+    "bio": "Ren draws the crowd between sets at KL gigs.",
+    "values": [
+      "curiosity",
+      "kindness"
+    ],
+    "interests": [
+      "jazz",
+      "coffee",
+      "sketching"
+    ],
+    "conversation_style": "notices what others miss",
+    "daily_rhythm": "night owl",
+    "occupation": "Stage designer and gig poster illustrator",
+    "project": "Build a portable backdrop that fits into a single train carriage.",
+    "habits": "Draws silhouettes before faces. Keeps Friday nights for stage setup and tea with the crew.",
+    "voice": "That deserves a better poster."
+  }
+}
