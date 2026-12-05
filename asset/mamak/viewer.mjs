@@ -8,7 +8,10 @@ import {SCENES} from './scene-config.mjs';
 import {CitySimulation} from './city-sim.mjs';
 const params=new URLSearchParams(location.search),key=params.get('scene')||'world',isWorld=key==='world',isTrain=key==='interior',isStop=key==='station';
 const [plan,roster,catalog,kyleReplay]=await Promise.all(['/outdoor/city-plan.json','./city-residents.json','/venues/catalog.json','./kyle-demo-ticks.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json();})));
+const crowdCount=Math.min(150,Math.max(10,Math.floor(Number(params.get('people'))||100)));
+for(let i=roster.length;i<crowdCount;i++)roster.push({id:'neighbour-'+i,name:'Neighbour '+(i+1)+' / Jiran',avatarId:roster[i%10].avatarId,crowd:true});
 let saved;try{saved=JSON.parse(sessionStorage.getItem('malaysia2-city-v2'));}catch{}
+if(saved?.people?.length!==roster.length)saved=null;
 const sim=new CitySimulation(plan,roster,saved);if(saved&&!sim.paused)sim.step(Math.min(45,Math.max(0,(Date.now()-saved.savedAt)/1000)));
 const selected=key==='mamak'?plan.venues.find(v=>v.id==='mamak-original'):plan.venues.find(v=>v.id===params.get('id'));
 const outside=key==='venue'&&params.get('view')==='outside',stop=plan.stops.find(s=>s.id===params.get('stop'))||plan.stops[0];
