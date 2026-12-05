@@ -107,13 +107,13 @@ async function spawn(person){const a=await library.spawn({personId:person.id,ava
 
 function play(a,clip){if(a.clip!==clip){a.play(clip,{fade:.15});a.clip=clip;}}
 
-function target(p,size,url,label){const box=new THREE.Mesh(new THREE.BoxGeometry(...size));box.position.fromArray(p);box.userData={url,label};targets.push(box);return box;}
+function target(p,size,url,label,meta={}){const box=new THREE.Mesh(new THREE.BoxGeometry(...size));box.position.fromArray(p);box.userData={url,label,...meta};targets.push(box);return box;}
 
 try{
 
  const g=await loader.loadAsync(config.url);worldRoot=g.scene;cheapMaterials(g.scene);if(key==='mamak')g.scene.traverse(o=>{if(o.type==='Object3D'&&o.name.startsWith('Chair'))o.rotateY(Math.PI);});scene.add(g.scene);radius=new THREE.Box3().setFromObject(g.scene).getBoundingSphere(new THREE.Sphere()).radius;view(...config.overview,true);
 
- if(isWorld||isStop){train=(await loader.loadAsync('/outdoor/Malaysia2_Shuttle.glb')).scene;train.traverse(o=>{if(o.userData.slide!==undefined)doors.push({o,base:o.position.x,slide:o.userData.slide});});cheapMaterials(train);batchStatic(train);scene.add(train);if(isWorld){train.userData.target=target([0,2,0],[15,3.4,3.2],'?scene=interior','Ride inside / Dalam tren');for(const v of plan.venues)target([v.position[0],v.position[1]+(v.kind==='tower'?7:v.upperStorey?3.4:1.8),v.position[2]],[v.footprint[0],v.kind==='tower'?16:v.upperStorey?7:4.5,v.footprint[1]],v.id==='mamak-original'?'?scene=mamak':'?scene=venue&id='+encodeURIComponent(v.id),v.name);for(const s of plan.stops)target([s.position[0],s.position[1]+1.2,s.position[2]],[15,4,2.5],'?scene=station&stop='+s.id,s.name);}}
+ if(isWorld||isStop){train=(await loader.loadAsync('/outdoor/Malaysia2_Shuttle.glb')).scene;train.traverse(o=>{if(o.userData.slide!==undefined)doors.push({o,base:o.position.x,slide:o.userData.slide});});cheapMaterials(train);batchStatic(train);scene.add(train);if(isWorld){train.userData.target=target([0,2,0],[15,3.4,3.2],'?scene=interior','River shuttle / Tren ulang alik',{kind:'train'});for(const v of plan.venues)target([v.position[0],v.position[1]+(v.kind==='tower'?7:v.upperStorey?3.4:1.8),v.position[2]],[v.footprint[0],v.kind==='tower'?16:v.upperStorey?7:4.5,v.footprint[1]],v.id==='mamak-original'?'?scene=mamak':'?scene=venue&id='+encodeURIComponent(v.id),v.name,{kind:v.kind,district:v.district});for(const s of plan.stops)target([s.position[0],s.position[1]+1.2,s.position[2]],[15,4,2.5],'?scene=station&stop='+s.id,s.name,{kind:'station'});}}
 
  document.querySelector("#status").textContent="Loading residents / Memuatkan penduduk…";
 
