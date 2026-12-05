@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node city-sim.test.mjs && node motion.test.mjs && node check-scene.mjs"
+    "test": "node city-sim.test.mjs && node motion.test.mjs && node check-scene.mjs",
+    "test:kyle": "node kyle-integration.test.mjs",
+    "test:population": "node kyle-population.test.mjs"
   },
   "dependencies": {
     "three": "0.187.0"

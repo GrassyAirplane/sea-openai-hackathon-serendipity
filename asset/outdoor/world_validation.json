@@ -1,6 +1,6 @@
 {
-  "static_batches": 103,
-  "triangles": 221870,
+  "static_batches": 106,
+  "triangles": 238458,
   "walk_graph_components": 2,
   "river_crossing": "shuttle only"
 }

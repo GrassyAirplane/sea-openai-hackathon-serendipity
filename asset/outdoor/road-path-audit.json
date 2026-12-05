@@ -1,0 +1,13 @@
+{
+  "build": "v3-roads2-20261205",
+  "road_width_m": 6.4,
+  "path_width_m": 1.7,
+  "unintended_road_path_overlaps": [],
+  "minimum_corridor_clearance_m": 0.592,
+  "road_join": "continuous mitred ribbons",
+  "path_road_height_m": [
+    0.175,
+    0.015
+  ],
+  "benches": 34
+}

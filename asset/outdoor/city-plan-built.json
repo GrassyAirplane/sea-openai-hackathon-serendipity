@@ -1,0 +1,1574 @@
+{
+  "name": "Malaysia 2",
+  "revision": 3,
+  "units": "metres",
+  "bounds": [
+    [
+      -80,
+      -2,
+      -70
+    ],
+    [
+      108,
+      15,
+      70
+    ]
+  ],
+  "river": {
+    "xMin": -9.5,
+    "xMax": 9.5
+  },
+  "venues": [
+    {
+      "id": "telawi-terraces",
+      "name": "Telawi Terraces",
+      "district": "Bangsar",
+      "malay": "Rumah teres",
+      "kind": "home",
+      "position": [
+        -54,
+        2.4,
+        -40
+      ],
+      "interior": "interiors/telawi-terraces.glb",
+      "exterior": "exteriors/telawi-terraces.glb",
+      "kyleId": "terraces",
+      "zone": "west",
+      "entry": [
+        -54,
+        2.58,
+        -33.8
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": false
+    },
+    {
+      "id": "brickfields-flats",
+      "name": "Brickfields Flats",
+      "district": "Brickfields",
+      "malay": "Kediaman",
+      "kind": "tower",
+      "position": [
+        -31,
+        2.4,
+        -40
+      ],
+      "interior": "interiors/brickfields-flats.glb",
+      "exterior": "exteriors/brickfields-flats.glb",
+      "kyleId": "flats",
+      "zone": "west",
+      "entry": [
+        -31,
+        2.58,
+        -33.8
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": false
+    },
+    {
+      "id": "central-market-print-studio",
+      "name": "Central Market Print Studio",
+      "district": "Pasar Seni",
+      "malay": "Studio cetakan",
+      "kind": "print",
+      "position": [
+        24,
+        0,
+        -23
+      ],
+      "interior": "interiors/central-market-print-studio.glb",
+      "exterior": "exteriors/central-market-print-studio.glb",
+      "kyleId": "market",
+      "zone": "east",
+      "entry": [
+        24,
+        0.18,
+        -16.8
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": true
+    },
+    {
+      "id": "pavilion-food-court",
+      "name": "Pavilion Food Court",
+      "district": "Bukit Bintang",
+      "malay": "Kedai makan",
+      "kind": "food",
+      "position": [
+        39,
+        0,
+        18
+      ],
+      "interior": "interiors/pavilion-food-court.glb",
+      "exterior": "exteriors/pavilion-food-court.glb",
+      "kyleId": "pavilion",
+      "zone": "east",
+      "entry": [
+        39,
+        0.18,
+        24.2
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": false
+    },
+    {
+      "id": "suria-food-hall",
+      "name": "Suria Food Hall",
+      "district": "KLCC",
+      "malay": "Kedai makan",
+      "kind": "food",
+      "position": [
+        75,
+        1.4,
+        25
+      ],
+      "interior": "interiors/suria-food-hall.glb",
+      "exterior": "exteriors/suria-food-hall.glb",
+      "kyleId": "suria",
+      "zone": "east",
+      "entry": [
+        75,
+        1.5799999999999998,
+        31.2
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": false
+    },
+    {
+      "id": "village-grocery-aisle",
+      "name": "Village Grocery Aisle",
+      "district": "Bangsar",
+      "malay": "Kedai runcit",
+      "kind": "grocery",
+      "position": [
+        -56,
+        0,
+        -20
+      ],
+      "interior": "interiors/village-grocery-aisle.glb",
+      "exterior": "exteriors/village-grocery-aisle.glb",
+      "kyleId": "grocer",
+      "zone": "west",
+      "entry": [
+        -56,
+        0.18,
+        -13.8
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": true
+    },
+    {
+      "id": "sentral-design-office",
+      "name": "Sentral Design Office",
+      "district": "Brickfields",
+      "malay": "Pejabat reka bentuk",
+      "kind": "office",
+      "position": [
+        -28,
+        0.6,
+        31
+      ],
+      "interior": "interiors/sentral-design-office.glb",
+      "exterior": "exteriors/sentral-design-office.glb",
+      "kyleId": "office",
+      "zone": "west",
+      "entry": [
+        -28,
+        0.78,
+        37.2
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": true
+    },
+    {
+      "id": "chinatown-kopitiam",
+      "name": "Chinatown Kopitiam",
+      "district": "Pasar Seni",
+      "malay": "Kedai makan",
+      "kind": "food",
+      "position": [
+        37,
+        0,
+        -23
+      ],
+      "interior": "interiors/chinatown-kopitiam.glb",
+      "exterior": "exteriors/chinatown-kopitiam.glb",
+      "kyleId": "kopi",
+      "zone": "east",
+      "entry": [
+        37,
+        0.18,
+        -16.8
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": true
+    },
+    {
+      "id": "alor-grill-stall",
+      "name": "Alor Grill Stall",
+      "district": "Bukit Bintang",
+      "malay": "Gerai panggang",
+      "kind": "grill",
+      "position": [
+        24,
+        0,
+        18
+      ],
+      "interior": "interiors/alor-grill-stall.glb",
+      "exterior": "exteriors/alor-grill-stall.glb",
+      "kyleId": "alor",
+      "zone": "east",
+      "entry": [
+        24,
+        0.18,
+        24.2
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": false
+    },
+    {
+      "id": "klcc-park",
+      "name": "KLCC Park",
+      "district": "KLCC",
+      "malay": "Taman",
+      "kind": "park",
+      "position": [
+        76,
+        0,
+        -30
+      ],
+      "interior": "interiors/klcc-park.glb",
+      "exterior": "exteriors/klcc-park.glb",
+      "kyleId": "park",
+      "zone": "east",
+      "entry": [
+        76,
+        0.18,
+        -23.8
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": false
+    },
+    {
+      "id": "telawi-clinic",
+      "name": "Telawi Clinic",
+      "district": "Bangsar",
+      "malay": "Klinik",
+      "kind": "clinic",
+      "position": [
+        -43,
+        0,
+        -20
+      ],
+      "interior": "interiors/telawi-clinic.glb",
+      "exterior": "exteriors/telawi-clinic.glb",
+      "kyleId": "clinic",
+      "zone": "west",
+      "entry": [
+        -43,
+        0.18,
+        -13.8
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": true
+    },
+    {
+      "id": "banana-leaf-canteen",
+      "name": "Banana-leaf Canteen",
+      "district": "Brickfields",
+      "malay": "Kedai makan",
+      "kind": "food",
+      "position": [
+        -41,
+        0.6,
+        31
+      ],
+      "interior": "interiors/banana-leaf-canteen.glb",
+      "exterior": "exteriors/banana-leaf-canteen.glb",
+      "kyleId": "mamak",
+      "zone": "west",
+      "entry": [
+        -41,
+        0.78,
+        37.2
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": true
+    },
+    {
+      "id": "petaling-book-exchange",
+      "name": "Petaling Book Exchange",
+      "district": "Pasar Seni",
+      "malay": "Kedai buku",
+      "kind": "books",
+      "position": [
+        50,
+        0,
+        -23
+      ],
+      "interior": "interiors/petaling-book-exchange.glb",
+      "exterior": "exteriors/petaling-book-exchange.glb",
+      "kyleId": "books",
+      "zone": "east",
+      "entry": [
+        50,
+        0.18,
+        -16.8
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": true
+    },
+    {
+      "id": "changkat-jazz-room",
+      "name": "Changkat Jazz Room",
+      "district": "Bukit Bintang",
+      "malay": "Ruang muzik",
+      "kind": "jazz",
+      "position": [
+        53,
+        1.4,
+        35
+      ],
+      "interior": "interiors/changkat-jazz-room.glb",
+      "exterior": "exteriors/changkat-jazz-room.glb",
+      "kyleId": "music",
+      "zone": "east",
+      "entry": [
+        53,
+        1.5799999999999998,
+        41.2
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": true
+    },
+    {
+      "id": "klcc-residences",
+      "name": "KLCC Residences",
+      "district": "KLCC",
+      "malay": "Kediaman",
+      "kind": "tower",
+      "position": [
+        76,
+        1.4,
+        43
+      ],
+      "interior": "interiors/klcc-residences.glb",
+      "exterior": "exteriors/klcc-residences.glb",
+      "kyleId": "pool",
+      "zone": "east",
+      "entry": [
+        76,
+        1.5799999999999998,
+        49.2
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": false
+    },
+    {
+      "id": "bangsar-badminton-hall",
+      "name": "Bangsar Badminton Hall",
+      "district": "Bangsar",
+      "malay": "Dewan badminton",
+      "kind": "badminton",
+      "position": [
+        -56,
+        0,
+        10
+      ],
+      "interior": "interiors/bangsar-badminton-hall.glb",
+      "exterior": "exteriors/bangsar-badminton-hall.glb",
+      "kyleId": "court",
+      "zone": "west",
+      "entry": [
+        -56,
+        0.18,
+        16.2
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": false
+    },
+    {
+      "id": "anytime-fitness",
+      "name": "Anytime Fitness",
+      "district": "Brickfields",
+      "malay": "Gim kejiranan",
+      "kind": "gym",
+      "position": [
+        -30,
+        0,
+        -20
+      ],
+      "interior": "interiors/anytime-fitness.glb",
+      "exterior": "exteriors/anytime-fitness.glb",
+      "kyleId": "gym",
+      "zone": "west",
+      "entry": [
+        -30,
+        0.18,
+        -13.8
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": true
+    },
+    {
+      "id": "forest-loop-trail",
+      "name": "Forest Loop Trail",
+      "district": "Pasar Seni",
+      "malay": "Denai hutan",
+      "kind": "trail",
+      "position": [
+        27,
+        2.4,
+        -43
+      ],
+      "interior": "interiors/forest-loop-trail.glb",
+      "exterior": "exteriors/forest-loop-trail.glb",
+      "kyleId": "trail",
+      "zone": "east",
+      "entry": [
+        27,
+        2.58,
+        -36.8
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": false
+    },
+    {
+      "id": "wok-&-broth",
+      "name": "Wok & Broth",
+      "district": "Bukit Bintang",
+      "malay": "Kedai makan",
+      "kind": "food",
+      "position": [
+        40,
+        1.4,
+        35
+      ],
+      "interior": "interiors/wok-&-broth.glb",
+      "exterior": "exteriors/wok-&-broth.glb",
+      "kyleId": "noodles",
+      "zone": "east",
+      "entry": [
+        40,
+        1.5799999999999998,
+        41.2
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": true
+    },
+    {
+      "id": "community-arts-studio",
+      "name": "Community Arts Studio",
+      "district": "KLCC",
+      "malay": "Studio seni",
+      "kind": "art",
+      "position": [
+        52,
+        2.4,
+        -43
+      ],
+      "interior": "interiors/community-arts-studio.glb",
+      "exterior": "exteriors/community-arts-studio.glb",
+      "kyleId": "studio",
+      "zone": "east",
+      "entry": [
+        52,
+        2.58,
+        -36.8
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0,
+      "upperStorey": false
+    },
+    {
+      "id": "mamak-original",
+      "name": "Lepak Mamak",
+      "malay": "Kedai mamak",
+      "district": "Bangsar",
+      "kind": "food",
+      "kyleId": "mamak-original",
+      "zone": "west",
+      "position": [
+        -42,
+        0,
+        10
+      ],
+      "entry": [
+        -42,
+        0.18,
+        16.2
+      ],
+      "footprint": [
+        7,
+        6
+      ],
+      "interior": null,
+      "exterior": null,
+      "upperStorey": false
+    }
+  ],
+  "stops": [
+    {
+      "id": "west",
+      "name": "West Quay / Jeti Barat",
+      "zone": "west",
+      "x": -28,
+      "position": [
+        -28,
+        0.85,
+        2.8
+      ],
+      "entry": [
+        -34.5,
+        0.16,
+        4.7
+      ],
+      "rampFoot": [
+        -34.5,
+        0,
+        3.6
+      ],
+      "rampTop": [
+        -30.5,
+        0.85,
+        3.6
+      ]
+    },
+    {
+      "id": "east",
+      "name": "East Quay / Jeti Timur",
+      "zone": "east",
+      "x": 28,
+      "position": [
+        28,
+        0.85,
+        2.8
+      ],
+      "entry": [
+        21.5,
+        0.16,
+        4.7
+      ],
+      "rampFoot": [
+        21.5,
+        0,
+        3.6
+      ],
+      "rampTop": [
+        25.5,
+        0.85,
+        3.6
+      ]
+    }
+  ],
+  "walkGraph": {
+    "nodes": [
+      {
+        "id": "west-inner-0",
+        "zone": "west",
+        "p": [
+          -16,
+          0.78,
+          45
+        ]
+      },
+      {
+        "id": "west-outer-0",
+        "zone": "west",
+        "p": [
+          -61,
+          0.78,
+          45
+        ]
+      },
+      {
+        "id": "west-inner-1",
+        "zone": "west",
+        "p": [
+          -16,
+          0.78,
+          37.2
+        ]
+      },
+      {
+        "id": "west-outer-1",
+        "zone": "west",
+        "p": [
+          -61,
+          0.78,
+          37.2
+        ]
+      },
+      {
+        "id": "west-inner-2",
+        "zone": "west",
+        "p": [
+          -16,
+          0.18,
+          20
+        ]
+      },
+      {
+        "id": "west-outer-2",
+        "zone": "west",
+        "p": [
+          -61,
+          0.18,
+          20
+        ]
+      },
+      {
+        "id": "west-inner-3",
+        "zone": "west",
+        "p": [
+          -16,
+          0.18,
+          16.2
+        ]
+      },
+      {
+        "id": "west-outer-3",
+        "zone": "west",
+        "p": [
+          -61,
+          0.18,
+          16.2
+        ]
+      },
+      {
+        "id": "west-inner-4",
+        "zone": "west",
+        "p": [
+          -16,
+          0.18,
+          -7
+        ]
+      },
+      {
+        "id": "west-outer-4",
+        "zone": "west",
+        "p": [
+          -61,
+          0.18,
+          -7
+        ]
+      },
+      {
+        "id": "west-inner-5",
+        "zone": "west",
+        "p": [
+          -16,
+          0.18,
+          -13.8
+        ]
+      },
+      {
+        "id": "west-outer-5",
+        "zone": "west",
+        "p": [
+          -61,
+          0.18,
+          -13.8
+        ]
+      },
+      {
+        "id": "west-inner-6",
+        "zone": "west",
+        "p": [
+          -16,
+          1.38,
+          -30
+        ]
+      },
+      {
+        "id": "west-outer-6",
+        "zone": "west",
+        "p": [
+          -61,
+          1.38,
+          -30
+        ]
+      },
+      {
+        "id": "west-inner-7",
+        "zone": "west",
+        "p": [
+          -16,
+          2.58,
+          -33.8
+        ]
+      },
+      {
+        "id": "west-outer-7",
+        "zone": "west",
+        "p": [
+          -61,
+          2.58,
+          -33.8
+        ]
+      },
+      {
+        "id": "west-inner-8",
+        "zone": "west",
+        "p": [
+          -16,
+          2.58,
+          -51
+        ]
+      },
+      {
+        "id": "west-outer-8",
+        "zone": "west",
+        "p": [
+          -61,
+          2.58,
+          -51
+        ]
+      },
+      {
+        "id": "entry-telawi-terraces",
+        "zone": "west",
+        "p": [
+          -54,
+          2.58,
+          -33.8
+        ]
+      },
+      {
+        "id": "entry-brickfields-flats",
+        "zone": "west",
+        "p": [
+          -31,
+          2.58,
+          -33.8
+        ]
+      },
+      {
+        "id": "entry-village-grocery-aisle",
+        "zone": "west",
+        "p": [
+          -56,
+          0.18,
+          -13.8
+        ]
+      },
+      {
+        "id": "entry-sentral-design-office",
+        "zone": "west",
+        "p": [
+          -28,
+          0.78,
+          37.2
+        ]
+      },
+      {
+        "id": "entry-telawi-clinic",
+        "zone": "west",
+        "p": [
+          -43,
+          0.18,
+          -13.8
+        ]
+      },
+      {
+        "id": "entry-banana-leaf-canteen",
+        "zone": "west",
+        "p": [
+          -41,
+          0.78,
+          37.2
+        ]
+      },
+      {
+        "id": "entry-bangsar-badminton-hall",
+        "zone": "west",
+        "p": [
+          -56,
+          0.18,
+          16.2
+        ]
+      },
+      {
+        "id": "entry-anytime-fitness",
+        "zone": "west",
+        "p": [
+          -30,
+          0.18,
+          -13.8
+        ]
+      },
+      {
+        "id": "entry-mamak-original",
+        "zone": "west",
+        "p": [
+          -42,
+          0.18,
+          16.2
+        ]
+      },
+      {
+        "id": "stop-west",
+        "zone": "west",
+        "p": [
+          -34.5,
+          0.16,
+          4.7
+        ]
+      },
+      {
+        "id": "east-inner-0",
+        "zone": "east",
+        "p": [
+          15,
+          1.58,
+          51
+        ]
+      },
+      {
+        "id": "east-outer-0",
+        "zone": "east",
+        "p": [
+          83.5,
+          1.58,
+          51
+        ]
+      },
+      {
+        "id": "east-inner-1",
+        "zone": "east",
+        "p": [
+          15,
+          1.58,
+          41.2
+        ]
+      },
+      {
+        "id": "east-outer-1",
+        "zone": "east",
+        "p": [
+          83.5,
+          1.58,
+          41.2
+        ]
+      },
+      {
+        "id": "east-inner-2",
+        "zone": "east",
+        "p": [
+          15,
+          1.58,
+          31.2
+        ]
+      },
+      {
+        "id": "east-outer-2",
+        "zone": "east",
+        "p": [
+          83.5,
+          1.58,
+          31.2
+        ]
+      },
+      {
+        "id": "east-inner-3",
+        "zone": "east",
+        "p": [
+          15,
+          0.18,
+          24.2
+        ]
+      },
+      {
+        "id": "east-outer-3",
+        "zone": "east",
+        "p": [
+          83.5,
+          0.18,
+          24.2
+        ]
+      },
+      {
+        "id": "east-inner-4",
+        "zone": "east",
+        "p": [
+          15,
+          0.18,
+          9
+        ]
+      },
+      {
+        "id": "east-outer-4",
+        "zone": "east",
+        "p": [
+          83.5,
+          0.18,
+          9
+        ]
+      },
+      {
+        "id": "east-inner-5",
+        "zone": "east",
+        "p": [
+          15,
+          0.18,
+          -8
+        ]
+      },
+      {
+        "id": "east-outer-5",
+        "zone": "east",
+        "p": [
+          83.5,
+          0.18,
+          -8
+        ]
+      },
+      {
+        "id": "east-inner-6",
+        "zone": "east",
+        "p": [
+          15,
+          0.18,
+          -16.8
+        ]
+      },
+      {
+        "id": "east-outer-6",
+        "zone": "east",
+        "p": [
+          83.5,
+          0.18,
+          -16.8
+        ]
+      },
+      {
+        "id": "east-inner-7",
+        "zone": "east",
+        "p": [
+          15,
+          1.38,
+          -33
+        ]
+      },
+      {
+        "id": "east-outer-7",
+        "zone": "east",
+        "p": [
+          83.5,
+          1.38,
+          -33
+        ]
+      },
+      {
+        "id": "east-inner-8",
+        "zone": "east",
+        "p": [
+          15,
+          2.58,
+          -36.8
+        ]
+      },
+      {
+        "id": "east-outer-8",
+        "zone": "east",
+        "p": [
+          83.5,
+          2.58,
+          -36.8
+        ]
+      },
+      {
+        "id": "east-inner-9",
+        "zone": "east",
+        "p": [
+          15,
+          2.58,
+          -52
+        ]
+      },
+      {
+        "id": "east-outer-9",
+        "zone": "east",
+        "p": [
+          83.5,
+          2.58,
+          -52
+        ]
+      },
+      {
+        "id": "entry-central-market-print-studio",
+        "zone": "east",
+        "p": [
+          24,
+          0.18,
+          -16.8
+        ]
+      },
+      {
+        "id": "entry-pavilion-food-court",
+        "zone": "east",
+        "p": [
+          39,
+          0.18,
+          24.2
+        ]
+      },
+      {
+        "id": "entry-suria-food-hall",
+        "zone": "east",
+        "p": [
+          75,
+          1.5799999999999998,
+          31.2
+        ]
+      },
+      {
+        "id": "entry-chinatown-kopitiam",
+        "zone": "east",
+        "p": [
+          37,
+          0.18,
+          -16.8
+        ]
+      },
+      {
+        "id": "entry-alor-grill-stall",
+        "zone": "east",
+        "p": [
+          24,
+          0.18,
+          24.2
+        ]
+      },
+      {
+        "id": "entry-klcc-park",
+        "zone": "east",
+        "p": [
+          76,
+          0.18,
+          -23.8
+        ]
+      },
+      {
+        "id": "entry-petaling-book-exchange",
+        "zone": "east",
+        "p": [
+          50,
+          0.18,
+          -16.8
+        ]
+      },
+      {
+        "id": "entry-changkat-jazz-room",
+        "zone": "east",
+        "p": [
+          53,
+          1.5799999999999998,
+          41.2
+        ]
+      },
+      {
+        "id": "entry-klcc-residences",
+        "zone": "east",
+        "p": [
+          76,
+          1.5799999999999998,
+          49.2
+        ]
+      },
+      {
+        "id": "entry-forest-loop-trail",
+        "zone": "east",
+        "p": [
+          27,
+          2.58,
+          -36.8
+        ]
+      },
+      {
+        "id": "entry-wok-&-broth",
+        "zone": "east",
+        "p": [
+          40,
+          1.5799999999999998,
+          41.2
+        ]
+      },
+      {
+        "id": "entry-community-arts-studio",
+        "zone": "east",
+        "p": [
+          52,
+          2.58,
+          -36.8
+        ]
+      },
+      {
+        "id": "stop-east",
+        "zone": "east",
+        "p": [
+          21.5,
+          0.16,
+          4.7
+        ]
+      }
+    ],
+    "edges": [
+      [
+        "west-inner-0",
+        "west-inner-1"
+      ],
+      [
+        "west-outer-0",
+        "west-outer-1"
+      ],
+      [
+        "west-inner-1",
+        "west-inner-2"
+      ],
+      [
+        "west-outer-1",
+        "west-outer-2"
+      ],
+      [
+        "west-inner-2",
+        "west-inner-3"
+      ],
+      [
+        "west-outer-2",
+        "west-outer-3"
+      ],
+      [
+        "west-inner-3",
+        "west-inner-4"
+      ],
+      [
+        "west-outer-3",
+        "west-outer-4"
+      ],
+      [
+        "west-inner-4",
+        "west-inner-5"
+      ],
+      [
+        "west-outer-4",
+        "west-outer-5"
+      ],
+      [
+        "west-inner-5",
+        "west-inner-6"
+      ],
+      [
+        "west-outer-5",
+        "west-outer-6"
+      ],
+      [
+        "west-inner-6",
+        "west-inner-7"
+      ],
+      [
+        "west-outer-6",
+        "west-outer-7"
+      ],
+      [
+        "west-inner-7",
+        "west-inner-8"
+      ],
+      [
+        "west-outer-7",
+        "west-outer-8"
+      ],
+      [
+        "stop-west",
+        "west-inner-4"
+      ],
+      [
+        "east-inner-0",
+        "east-inner-1"
+      ],
+      [
+        "east-outer-0",
+        "east-outer-1"
+      ],
+      [
+        "east-inner-1",
+        "east-inner-2"
+      ],
+      [
+        "east-outer-1",
+        "east-outer-2"
+      ],
+      [
+        "east-inner-2",
+        "east-inner-3"
+      ],
+      [
+        "east-outer-2",
+        "east-outer-3"
+      ],
+      [
+        "east-inner-3",
+        "east-inner-4"
+      ],
+      [
+        "east-outer-3",
+        "east-outer-4"
+      ],
+      [
+        "east-inner-4",
+        "east-inner-5"
+      ],
+      [
+        "east-outer-4",
+        "east-outer-5"
+      ],
+      [
+        "east-inner-5",
+        "east-inner-6"
+      ],
+      [
+        "east-outer-5",
+        "east-outer-6"
+      ],
+      [
+        "east-inner-6",
+        "east-inner-7"
+      ],
+      [
+        "east-outer-6",
+        "east-outer-7"
+      ],
+      [
+        "east-inner-7",
+        "east-inner-8"
+      ],
+      [
+        "east-outer-7",
+        "east-outer-8"
+      ],
+      [
+        "east-inner-8",
+        "east-inner-9"
+      ],
+      [
+        "east-outer-8",
+        "east-outer-9"
+      ],
+      [
+        "stop-east",
+        "east-inner-4"
+      ],
+      [
+        "west-outer-0",
+        "west-inner-0"
+      ],
+      [
+        "west-outer-1",
+        "entry-banana-leaf-canteen"
+      ],
+      [
+        "entry-banana-leaf-canteen",
+        "entry-sentral-design-office"
+      ],
+      [
+        "entry-sentral-design-office",
+        "west-inner-1"
+      ],
+      [
+        "west-outer-2",
+        "west-inner-2"
+      ],
+      [
+        "west-outer-3",
+        "entry-bangsar-badminton-hall"
+      ],
+      [
+        "entry-bangsar-badminton-hall",
+        "entry-mamak-original"
+      ],
+      [
+        "entry-mamak-original",
+        "west-inner-3"
+      ],
+      [
+        "west-outer-4",
+        "west-inner-4"
+      ],
+      [
+        "west-outer-5",
+        "entry-village-grocery-aisle"
+      ],
+      [
+        "entry-village-grocery-aisle",
+        "entry-telawi-clinic"
+      ],
+      [
+        "entry-telawi-clinic",
+        "entry-anytime-fitness"
+      ],
+      [
+        "entry-anytime-fitness",
+        "west-inner-5"
+      ],
+      [
+        "west-outer-6",
+        "west-inner-6"
+      ],
+      [
+        "west-outer-7",
+        "entry-telawi-terraces"
+      ],
+      [
+        "entry-telawi-terraces",
+        "entry-brickfields-flats"
+      ],
+      [
+        "entry-brickfields-flats",
+        "west-inner-7"
+      ],
+      [
+        "west-outer-8",
+        "west-inner-8"
+      ],
+      [
+        "east-inner-0",
+        "entry-klcc-residences"
+      ],
+      [
+        "entry-klcc-residences",
+        "east-outer-0"
+      ],
+      [
+        "east-inner-1",
+        "entry-wok-&-broth"
+      ],
+      [
+        "entry-wok-&-broth",
+        "entry-changkat-jazz-room"
+      ],
+      [
+        "entry-changkat-jazz-room",
+        "east-outer-1"
+      ],
+      [
+        "east-inner-2",
+        "entry-suria-food-hall"
+      ],
+      [
+        "entry-suria-food-hall",
+        "east-outer-2"
+      ],
+      [
+        "east-inner-3",
+        "entry-alor-grill-stall"
+      ],
+      [
+        "entry-alor-grill-stall",
+        "entry-pavilion-food-court"
+      ],
+      [
+        "entry-pavilion-food-court",
+        "east-outer-3"
+      ],
+      [
+        "east-inner-4",
+        "east-outer-4"
+      ],
+      [
+        "east-inner-5",
+        "east-outer-5"
+      ],
+      [
+        "east-inner-6",
+        "entry-central-market-print-studio"
+      ],
+      [
+        "entry-central-market-print-studio",
+        "entry-chinatown-kopitiam"
+      ],
+      [
+        "entry-chinatown-kopitiam",
+        "entry-petaling-book-exchange"
+      ],
+      [
+        "entry-petaling-book-exchange",
+        "entry-klcc-park"
+      ],
+      [
+        "entry-klcc-park",
+        "east-outer-6"
+      ],
+      [
+        "east-inner-7",
+        "east-outer-7"
+      ],
+      [
+        "east-inner-8",
+        "entry-forest-loop-trail"
+      ],
+      [
+        "entry-forest-loop-trail",
+        "entry-community-arts-studio"
+      ],
+      [
+        "entry-community-arts-studio",
+        "east-outer-8"
+      ],
+      [
+        "east-inner-9",
+        "east-outer-9"
+      ]
+    ]
+  },
+  "rail": {
+    "y": 0.85,
+    "z": 0,
+    "travelSeconds": 18,
+    "dwellSeconds": 14
+  },
+  "rule": "Walking graphs are disconnected across the river. Only the shuttle transports residents between banks.",
+  "references": "Kyle KLCity venue IDs and synthetic fixture roster; original fictional layout.",
+  "layout": "Kaki lima market rows, terraced neighbourhoods, riverside promenades and two independent station precincts.",
+  "roads": [
+    [
+      [
+        -62,
+        -55
+      ],
+      [
+        -68,
+        -40
+      ],
+      [
+        -69,
+        -18
+      ],
+      [
+        -69,
+        8
+      ],
+      [
+        -69,
+        30
+      ],
+      [
+        -69,
+        51
+      ]
+    ],
+    [
+      [
+        18,
+        -61
+      ],
+      [
+        40,
+        -61
+      ],
+      [
+        65,
+        -61
+      ],
+      [
+        99,
+        -57
+      ],
+      [
+        97,
+        -31
+      ],
+      [
+        97,
+        -4
+      ],
+      [
+        97,
+        22
+      ],
+      [
+        97,
+        47
+      ]
+    ]
+  ],
+  "buildId": "v3-roads2-20261205"
+}

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malaysia 2 layout v3 proposal</title>
+<style>
+:root{--bg:#ece9e2;--ink:#22392f;--muted:#5f6b64;--card:#f7f5f0;--line:#d5d0c5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:28px 16px 60px}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+h1{font:400 38px/1.1 Georgia,serif;margin:4px 0 6px}
+h2{font:400 22px/1.2 Georgia,serif;margin:30px 0 8px}
+p{margin:6px 0;max-width:78ch}
+.muted{color:var(--muted)}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:14px;overflow:hidden}
+svg{display:block;width:100%;height:auto;border-radius:8px}
+svg text{font-family:system-ui,Segoe UI,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h3{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.card ul,.card ol{margin:0;padding-left:20px}
+.card li{margin:2px 0}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:12px;border-radius:3px;display:inline-block;border:1px solid #0002}
+.n{display:inline-block;min-width:20px;height:20px;border-radius:10px;background:#22392f;color:#fff;font-size:11px;text-align:center;line-height:20px;margin-right:4px}
+.n.new{background:#7a4fa3}
+b.lv{font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Serendipity / Worldbox / proposal</div>
+<h1>Malaysia 2, layout v3</h1>
+<p class="muted">Concept plan, not built yet. Same 168 × 120 m box, same two banks, the river still only crossed by the MRT. Roads curve, the land has four levels, and the venues move into connected two-storey shoplot rows linked to the stations by overhead walkways.</p>
+
+<div class="frame"><svg id="map" viewBox="-72 -60 168 120" role="img" aria-label="Top-down plan of the proposed layout"></svg>
+<div class="key">
+<span><i class="sw" style="background:#d9a48f"></i>Two-storey shoplot row (new kit)</span>
+<span><i class="sw" style="background:#f3ead6"></i>Existing venue exterior, reused</span>
+<span><i class="sw" style="background:#cdb8e3"></i>New filler space</span>
+<span><i class="sw" style="background:#1f8f8a"></i>Covered overhead walkway, +5 m</span>
+<span><i class="sw" style="background:#8f949b"></i>Elevated MRT viaduct, +6 m</span>
+<span><i class="sw" style="background:#c9b089"></i>Pedestrian street / riverside promenade</span>
+<span><i class="sw" style="background:#9cc48a"></i>Raised ground (darker = higher)</span>
+</div></div>
+
+<h2>Section: how the levels stack</h2>
+<p class="muted">Composite cut, west to east, vertical scale ×1.5.</p>
+<div class="frame"><svg id="section" viewBox="-72 -44 168 52" role="img" aria-label="Cross-section showing elevation levels"></svg></div>
+
+<div class="grid">
+<div class="card"><h3>West bank venues</h3><ol id="west"></ol></div>
+<div class="card"><h3>East bank venues</h3><ol id="east" start="11"></ol></div>
+<div class="card"><h3>New non-venue spaces</h3><ul id="fill" style="list-style:none;padding-left:0"></ul></div>
+</div>
+
+<div class="grid">
+<div class="card"><h3>Levels</h3><ul>
+<li><b class="lv">−1.2 m</b> riverside promenade, steps down from the street, sampan jetties</li>
+<li><b class="lv">0 m</b> streets, kaki lima arcades, padang</li>
+<li><b class="lv">+1.5 m</b> KLCC podium and the Changkat rise</li>
+<li><b class="lv">+3 to +5 m</b> Bukit Bangsar terraces, forest hill</li>
+<li><b class="lv">+5 m</b> overhead walkways, station concourse, shoplot upper floors</li>
+<li><b class="lv">+6 m</b> MRT track and platforms</li></ul></div>
+<div class="card"><h3>Already in the repo, unused</h3><ul>
+<li>MRT_T_Pier, MRT_Double_Track_8m, MRT_Curve_30deg: the whole viaduct</li>
+<li>Station_Stair_6m: station and walkway stairs</li>
+<li>MRT_Station.glb: the elevated station shell</li>
+<li>Storm_Drain_2m: longkang along back lanes</li>
+<li>Roadside_Tree, Street_Lamp, Zebra_Crossing</li>
+<li>Mamak kit props: shutters, tiled walls, terrazzo for shoplot bays</li></ul></div>
+<div class="card"><h3>New Malaysian assets to build</h3><ul>
+<li>Rumah kedai kit: mid bay, corner bay, end bay, kaki lima arcade, louvred upper windows, back-lane spiral stair</li>
+<li>Jejantas: covered overhead bridge span, stair tower, lift tower</li>
+<li>Curved road and footway pieces, bulatan with fountain</li>
+<li>Retaining wall, hill stair, riverside steps and railing, jetty</li>
+<li>Gerai stalls and pasar malam canopies, medan selera roof</li>
+<li>Kampung house on stilts, surau, wakaf, bus stop, padang goalposts</li>
+<li>Rain tree and palm, to break up the single tree model</li></ul></div>
+</div>
+</main>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(svg,tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;svg.appendChild(e);return e;}
+const map=document.getElementById('map');
+const P=(d,a)=>el(map,'path',{d,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',...a});
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+// ground
+el(map,'rect',{x:-72,y:-60,width:168,height:120,fill:'#b9d6a3'});
+
+// raised ground
+const blob=(cx,cy,rx,ry,fill,rot=0)=>el(map,'ellipse',{cx,cy,rx,ry,fill,transform:`rotate(${rot} ${cx} ${cy})`});
+blob(-52,-37,17,16,'#a5cb8f',20);blob(-52,-38,12,10.5,'#93bf7d',20);blob(-55,-42,6,5,'#83b36d',20);
+blob(23,38,9.5,17,'#a5cb8f');blob(23,39,6.5,12,'#93bf7d');blob(23,40,3.5,7,'#83b36d');
+el(map,'rect',{x:67.5,y:-30,width:27,height:17,rx:2.5,fill:'#d9d4c6',stroke:'#b9b3a2','stroke-width':.3});
+blob(60,50.5,13,8,'#a5cb8f',-24.6);
+// KLCC park and padang
+el(map,'rect',{x:75,y:-58,width:20,height:25,rx:4,fill:'#9cc98a'});
+el(map,'ellipse',{cx:83,cy:-45,rx:6.5,ry:4,fill:'#8fc7d6',stroke:'#fff','stroke-width':.3});
+P('M 77,-36 C 76,-46 78,-54 85,-54 S 93,-46 91,-38 S 80,-34 77,-36',{stroke:'#c9b089','stroke-width':1.3});
+el(map,'rect',{x:-63,y:39,width:19,height:17,rx:2,fill:'#9cc98a',stroke:'#fff','stroke-width':.25});
+el(map,'line',{x1:-53.5,y1:39,x2:-53.5,y2:56,stroke:'#fff','stroke-width':.2});
+el(map,'circle',{cx:-53.5,cy:47.5,r:2.5,fill:'none',stroke:'#fff','stroke-width':.2});
+
+// river with promenade
+const river='M -8,-60 C -13,-48 -13,-38 -11,-28 S -5,-10 -7,2 S -12,22 -11,34 S -8,52 -7,60 L 9,60 C 8,50 6,40 7,30 S 13,10 12,0 S 5,-22 6,-32 S 11,-50 10,-60 Z';
+el(map,'path',{d:river,fill:'none',stroke:'#c9b089','stroke-width':9,'stroke-linejoin':'round'});
+el(map,'path',{d:river,fill:'#8fc7d6',stroke:'#8a8f8c','stroke-width':.6});
+el(map,'text',{x:0,y:-44,'font-size':2.2,fill:'#2d6f80','text-anchor':'middle',transform:'rotate(90 0 -44)','letter-spacing':.5},'SUNGAI');
+el(map,'rect',{x:-72,y:-60,width:168,height:120,fill:'none',stroke:'#7a6a55','stroke-width':.8});
+
+// roads
+const road=d=>{P(d,{stroke:'#c98f7a','stroke-width':11.5});return d;};
+const roads=[
+ 'M -72,8 C -58,6 -50,12 -40,12 S -22,18 -19,32 S -20,50 -18,60',
+ 'M -40,12 C -38,0 -34,-14 -27,-24 S -20,-46 -22,-60',
+ 'M 96,-6 C 80,-8 70,-2 58,2 S 46,18 43,28 S 38,48 40,60',
+ 'M 20,-60 C 22,-44 26,-34 34,-26 S 52,-12 58,2',
+ 'M 70,-60 C 68,-48 64,-40 62,-30 S 60,-10 58,2',
+ 'M 39.6,43.4 C 50,46 60,36 72,34 S 88,38 96,36'];
+const lanes=['M -33,-16 C -42,-20 -50,-26 -64,-31','M -50,11 C -49,22 -42,24 -39.5,30 L -39.5,58','M -69,-10.5 L -44,-10.5'];
+roads.forEach(road);lanes.forEach(d=>P(d,{stroke:'#c98f7a','stroke-width':6.5}));
+roads.forEach(d=>P(d,{stroke:'#4d4e52','stroke-width':8}));
+lanes.forEach(d=>P(d,{stroke:'#5b5c60','stroke-width':4}));
+roads.forEach(d=>P(d,{stroke:'#e8c657','stroke-width':.22,'stroke-dasharray':'1.6 2.4'}));
+el(map,'circle',{cx:-64,cy:-31,r:4,fill:'#5b5c60',stroke:'#c98f7a','stroke-width':1.2});
+// roundabout
+el(map,'circle',{cx:58,cy:2,r:8.5,fill:'#4d4e52',stroke:'#c98f7a','stroke-width':1.7});
+el(map,'circle',{cx:58,cy:2,r:3.6,fill:'#9cc98a',stroke:'#fff','stroke-width':.3});
+el(map,'circle',{cx:58,cy:2,r:1.3,fill:'#8fc7d6'});
+
+// pedestrian streets and stairs
+const ped=d=>{P(d,{stroke:'#c9b089','stroke-width':4});P(d,{stroke:'#f4e7c8','stroke-width':.35,'stroke-dasharray':'.4 1.2'});};
+ped('M 27,0 C 28,-8 27.5,-18 29,-27');
+ped('M 53,13 C 58,19 62,22 70,22 S 76,26 78,33');
+const stair=d=>P(d,{stroke:'#f4e7c8','stroke-width':2.2,'stroke-dasharray':'.35 .5','stroke-linecap':'butt'});
+stair('M -58,-27 L -58,-12');stair('M 27,24 C 25,28 24,32 23,38');
+stair('M -14.5,10 L -10.5,10');stair('M -15,-36 L -11.5,-36');stair('M 15.5,-8 L 11,-8');stair('M 11.5,46 L 7.5,46');
+P('M 19,26 C 17,32 18,46 23,50 S 29,40 27,30 S 22,22 19,26',{stroke:'#b98c5a','stroke-width':.9,'stroke-dasharray':'1 .6'});
+
+// buildings
+const T=(cx,cy,rot,lx,ly)=>{const r=rot*Math.PI/180;return[cx+lx*Math.cos(r)-ly*Math.sin(r),cy+lx*Math.sin(r)+ly*Math.cos(r)];};
+const marks=[];
+function bldg(cx,cy,w,d,rot,fill,n,opts={}){el(map,'rect',{x:cx-w/2,y:cy-d/2,width:w,height:d,rx:opts.rx??.6,fill,stroke:opts.stroke||'#8a6f55','stroke-width':.3,'stroke-dasharray':opts.dash||'',transform:`rotate(${rot} ${cx} ${cy})`});if(n!=null)marks.push([cx,cy,n,opts.isNew]);}
+function row(cx,cy,bays,rot,labels){const w=bays*6;const g=el(map,'g',{transform:`translate(${cx} ${cy}) rotate(${rot})`});
+ el(g,'rect',{x:-w/2,y:-5,width:w,height:8,fill:'#d9a48f',stroke:'#8a5a45','stroke-width':.3});
+ el(g,'rect',{x:-w/2,y:3,width:w,height:2,fill:'#f1dcc9',stroke:'#8a5a45','stroke-width':.2});
+ el(g,'line',{x1:-w/2,y1:-1.2,x2:w/2,y2:-1.2,stroke:'#b9785f','stroke-width':.25});
+ for(let i=0;i<=bays;i++){const x=-w/2+i*6;el(g,'line',{x1:x,y1:-5,x2:x,y2:5,stroke:'#8a5a45','stroke-width':.25});if(i<bays)for(const dx of[1.5,4.5])el(g,'circle',{cx:x+dx,cy:4.6,r:.22,fill:'#8a5a45'});}
+ labels.forEach((n,i)=>{if(n==null)return;const[x,y]=T(cx,cy,rot,-w/2+i*6+3,-1);marks.push([x,y,n,typeof n==='string']);});}
+const reuse='#f3ead6',fresh='#cdb8e3';
+// west
+row(-57,-3.3,4,0,[11,6,null,21]);
+row(-30.6,39,5,-90,[7,'B',null,12,17]);
+for(let i=0;i<5;i++){const[x,y]=T(-49,-37.5,28,-10+i*5,0);bldg(x,y,5,8,28,reuse);}marks.push([-49,-37.5,1]);
+bldg(-33.5,-50,10,10,0,reuse,2);
+bldg(-59,27,16,12,0,reuse,16);
+bldg(-66,48,5,5,0,fresh,'A',{isNew:true,dash:'.6 .4',stroke:'#7a4fa3'});
+// east
+row(38,-7.7,3,-135,[8,13,null]);
+row(59.7,50.2,3,155.4,[14,19,null]);
+bldg(20,-22,12,10,0,reuse,3);
+bldg(69,12,14,10,0,reuse,4);
+bldg(75,-21.5,13,9,0,reuse,5);
+bldg(88.5,-21.5,8,11,0,reuse,15);
+bldg(55,26.5,10,7,20,reuse,9);
+bldg(90,-52,8,6,0,reuse,20);
+marks.push([83,-39,10],[23,33,18]);
+// new filler spaces
+const filler=(cx,cy,w,d,rot,n)=>bldg(cx,cy,w,d,rot,fresh,n,{isNew:true,dash:'.6 .4',stroke:'#7a4fa3'});
+filler(67,28,11,5,-8,'C');
+for(const[x,y,r]of[[80,48,10],[88,52,-12],[82,56,4]])bldg(x,y,6,5,r,fresh,null,{dash:'.6 .4',stroke:'#7a4fa3'});marks.push([85,51,'D',true]);
+filler(92,45,5,5,0,'E');
+filler(18,14,10,6,0,'F');
+filler(-66,14.5,6,3,0,'G');
+
+// station plazas under the viaduct
+for(const[x,y,r]of[[-28,-4.3,5.4],[28,4.7,5.4]])el(map,'rect',{x:x-9,y:y-5,width:18,height:10,rx:1,fill:'#e2dccd',stroke:'#b9b3a2','stroke-width':.25,transform:`rotate(${r} ${x} ${y})`});
+// viaduct
+const via='M -40,-6 C -38,-5.5 -37,-5.2 -36,-5 L -20,-3.5 C -5,-2 5,2.5 20,4 L 36,5.5 C 37,5.6 38,5.8 40,6.2';
+P(via,{stroke:'#6f747b','stroke-width':3.6,'stroke-linecap':'butt'});P(via,{stroke:'#aeb3ba','stroke-width':2.8,'stroke-linecap':'butt'});
+P(via,{stroke:'#5c6168','stroke-width':1.5,'stroke-dasharray':'.25 1','stroke-linecap':'butt'});
+for(const[x,y]of[[-9,-2.2],[0,.3],[9,2.6]])el(map,'rect',{x:x-.8,y:y-1.6,width:1.6,height:3.2,fill:'#6f747b'});
+for(const[x,y,r,name]of[[-28,-4.3,5.4,'JETI BARAT'],[28,4.7,5.4,'JETI TIMUR']]){const g=el(map,'g',{transform:`translate(${x} ${y}) rotate(${r})`});
+ el(g,'rect',{x:-8,y:-3.6,width:16,height:7.2,rx:.8,fill:'#eef0f2',stroke:'#2c4a6e','stroke-width':.4,opacity:.93});
+ el(g,'rect',{x:-8,y:-.9,width:16,height:1.8,fill:'#aeb3ba'});
+ el(g,'text',{x:0,y:-1.7,'font-size':1.35,'text-anchor':'middle',fill:'#2c4a6e','font-weight':700,'letter-spacing':.15},'MRT '+name);}
+// train
+el(map,'rect',{x:-4,y:-.3,width:8,height:2,rx:.5,fill:'#fff',stroke:'#c0392b','stroke-width':.3,transform:'rotate(13 0 .7)'});
+
+// overhead walkways
+const walk=d=>{P(d,{stroke:'#12605c','stroke-width':3,'stroke-linecap':'butt'});P(d,{stroke:'#1f8f8a','stroke-width':2.3,'stroke-linecap':'butt'});P(d,{stroke:'#d8f3ef','stroke-width':.25,'stroke-dasharray':'1 1','stroke-linecap':'butt'});};
+walk('M -36,-5 L -45,-3.3');
+walk('M -28,-.8 L -28.5,20 L -30.6,24');
+walk('M 36,5.5 C 42,7 50,10 56,11 L 62,11.5');
+walk('M 70,7 C 70,0 71,-6 72,-13');
+for(const[x,y]of[[-25.5,12],[45.5,4.5],[73,-1]])el(map,'rect',{x:x-1,y:y-2,width:2,height:4,fill:'#12605c'});
+
+// trees
+const tree=(x,y,r=1.1)=>{el(map,'circle',{cx:x,cy:y,r,fill:'#4f8f4a',opacity:.9});el(map,'circle',{cx:x-.25,cy:y-.25,r:r*.55,fill:'#6fae62'});};
+const along=(d,n,off)=>{const p=el(map,'path',{d,fill:'none'});const L=p.getTotalLength();for(let i=0;i<n;i++){const a=p.getPointAtLength((i+.5)*L/n),b=p.getPointAtLength(Math.min(L,(i+.5)*L/n+.5));const nx=-(b.y-a.y),ny=b.x-a.x,m=Math.hypot(nx,ny)||1;tree(a.x+nx/m*off,a.y+ny/m*off,.9+rnd()*.4);}p.remove();};
+along('M -8,-60 C -13,-48 -13,-38 -11,-28 S -5,-10 -7,2 S -12,22 -11,34 S -8,52 -7,60',13,5.6);
+along('M 10,-60 C 11,-50 5,-42 6,-32 S 13,-10 12,0 S 6,20 7,30 S 8,50 9,60',13,-5.6);
+for(let i=0;i<26;i++){const a=rnd()*6.28,r=rnd();tree(23+Math.cos(a)*r*7.5,39+Math.sin(a)*r*14,1+rnd()*.5);}
+for(let i=0;i<12;i++){const a=rnd()*6.28;tree(-54+Math.cos(a)*(9+rnd()*5),-46+Math.sin(a)*(3+rnd()*4));}
+for(let i=0;i<12;i++)tree(76+rnd()*18,-57+rnd()*23,1+rnd()*.4);
+for(const[x,y]of[[-66,39],[-44,39],[-66,56],[-44,56],[-70,-52],[-68,20],[-46,20],[50,-40],[44,-48],[52,-52],[36,-46],[86,6],[92,12],[84,18],[92,24],[76,44],[94,56],[16,-40],[15,-50],[48,36],[30,56],[44,54]])tree(x,y,1.3);
+
+// labels
+const label=(x,y,t,o={})=>el(map,'text',{x,y,'font-size':o.s||1.7,fill:o.c||'#22392f','text-anchor':'middle','font-weight':o.w||600,'letter-spacing':o.ls??.25,transform:o.r?`rotate(${o.r} ${x} ${y})`:'','paint-order':'stroke',stroke:o.halo||'#ffffffb0','stroke-width':.5},t);
+label(-56,-55,'BANGSAR',{s:2.6,ls:.6});label(-45,57.5,'BRICKFIELDS',{s:2.6,ls:.6});label(34,-55,'PASAR SENI',{s:2.6,ls:.6});label(55,57.8,'BUKIT BINTANG',{s:2.2,ls:.5});label(84,-9.5,'KLCC',{s:2.6,ls:.6});
+const small={s:1.25,w:500,c:'#3b3f3c',ls:.05};
+label(-62,-50,'Bukit Bangsar +3 m',small);label(23,53,'Forest hill +5 m',small);label(81,-28.2,'Podium +1.5 m',small);label(66,56.5,'Changkat rise +1.5 m',small);
+label(-56,13.3,'Jalan Telawi',{...small,c:'#f4e7c8',halo:'none',r:4});label(-29.5,-33,'Jalan Sentral',{...small,c:'#f4e7c8',halo:'none',r:-66});
+label(80,-1.8,'Jalan Bukit Bintang',{...small,c:'#f4e7c8',halo:'none',r:-12});label(42.8,-15.8,'Jalan Petaling',{...small,c:'#f4e7c8',halo:'none',r:42});
+label(62,25,'Jalan Alor (walking street)',{...small,r:8});label(31.5,-14,'Kasturi Walk',{...small,r:-88});
+label(-57,-11.6,'back lane + longkang',{s:1,w:500,c:'#f4e7c8',halo:'none',ls:0});
+label(-14.5,22,'promenade −1.2 m',{...small,r:84});label(15,24,'promenade',{...small,r:-84});
+label(-23,10.5,'jejantas',{s:1.2,c:'#0d4f4b',ls:.05});label(47,12.5,'covered walkway',{s:1.2,c:'#0d4f4b',ls:.05,r:10});label(-40.5,-1.2,'jejantas',{s:1.2,c:'#0d4f4b',ls:.05,r:-10});
+label(-53.5,48,'padang',small);label(58,-8.8,'bulatan',small);
+
+// venue markers
+for(const[x,y,n,isNew]of marks){el(map,'circle',{cx:x,cy:y,r:1.75,fill:isNew?'#7a4fa3':'#22392f',stroke:'#fff','stroke-width':.3});el(map,'text',{x,y:y+.68,'font-size':1.9,'text-anchor':'middle',fill:'#fff','font-weight':700},n);}
+
+// lists
+const west=[[1,'Telawi Terraces','terrace row on the hill, cul-de-sac lane'],[2,'Brickfields Flats','tower at the foot of the hill'],[6,'Village Grocery Aisle','two bays, Telawi row'],[7,'Sentral Design Office','three-storey end block, riverside row'],[11,'Telawi Clinic','Telawi row'],[12,'Banana Leaf Canteen','riverside row, ground floor'],[16,'Bangsar Badminton Hall','big shed beside the padang'],[17,'Anytime Fitness','upper floor, walk in straight off the jejantas'],[21,'Lepak Mamak','open corner lot, spills onto the kaki lima']];
+const east=[[3,'Central Market Print Studio','riverfront, on Kasturi Walk'],[4,'Pavilion Food Court','hub of the covered walkway'],[5,'Suria Food Hall','KLCC podium'],[8,'Chinatown Kopitiam','corner bay, Petaling row'],[9,'Alor Grill Stall','open canopy on Jalan Alor'],[10,'KLCC Park','lake and loop path'],[13,'Petaling Book Exchange','Petaling row'],[14,'Changkat Jazz Room','Changkat row, on the rise'],[15,'KLCC Residences','towers on the podium'],[18,'Forest Loop Trail','riverside hill, stair up from the street'],[19,'Wok & Broth','Changkat row'],[20,'Community Arts Studio','pavilion in the park']];
+const fill=[['A','Wakaf and playground by the padang'],['B','Kedai runcit / dobi filler bays (shutters down at night)'],['C','Medan selera: open hawker roof with gerai stalls'],['D','Kampung pocket: stilt houses under the towers'],['E','Surau'],['F','Pasar malam square under the station'],['G','Bus stop']];
+const li=(id,items,cls)=>items.forEach(([n,a,b])=>{const e=document.createElement('li');e.innerHTML=cls?`<span class="n new">${n}</span>${a}`:`<b>${a}</b> <span class="muted">${b}</span>`;if(!cls)e.value=n;document.getElementById(id).appendChild(e);});
+li('west',west);li('east',east);li('fill',fill,true);
+
+// ---- section ----
+const S=document.getElementById('section');const Y=m=>-m*1.5;
+const R=(x1,x2,lo,hi,fill,o={})=>el(S,'rect',{x:x1,y:Y(hi),width:x2-x1,height:Y(lo)-Y(hi),fill,stroke:o.stroke||'none','stroke-width':.25,rx:o.rx||0});
+const SL=(x,m,t,o={})=>el(S,'text',{x,y:Y(m),'font-size':o.s||1.6,'text-anchor':o.a||'middle',fill:o.c||'#22392f','font-weight':o.w||500},t);
+el(S,'rect',{x:-72,y:-44,width:168,height:52,fill:'#e6eef0'});
+// ground profile
+el(S,'path',{d:`M -72,8 L -72,${Y(3)} L -52,${Y(3)} L -51,${Y(0)} L -18,${Y(0)} L -17,${Y(-1.2)} L -11,${Y(-1.2)} L -10.5,${Y(-2.6)} L 10.5,${Y(-2.6)} L 11,${Y(-1.2)} L 16,${Y(-1.2)} L 17,${Y(0)} L 67,${Y(0)} L 67.5,${Y(1.5)} L 96,${Y(1.5)} L 96,8 Z`,fill:'#b89f7c'});
+el(S,'path',{d:`M -72,${Y(3)} L -52,${Y(3)} L -51,${Y(0)} L -18,${Y(0)}`,fill:'none',stroke:'#6fae62','stroke-width':.5});
+el(S,'path',{d:`M 17,${Y(0)} L 67,${Y(0)} L 67.5,${Y(1.5)} L 96,${Y(1.5)}`,fill:'none',stroke:'#6fae62','stroke-width':.5});
+R(-10.5,10.5,-2.6,-1.6,'#8fc7d6');
+R(-52.3,-51,0,3,'#9a9a94');
+// terraces on hill
+for(let i=0;i<3;i++){R(-68+i*5.2,-63.2+i*5.2,3,9,'#f3ead6',{stroke:'#8a6f55'});el(S,'path',{d:`M ${-68.4+i*5.2},${Y(9)} L ${-65.6+i*5.2},${Y(11)} L ${-62.8+i*5.2},${Y(9)} Z`,fill:'#c0563a'});}
+// shoplot row
+R(-56,-45,0,8,'#d9a48f',{stroke:'#8a5a45'});R(-47,-45,0,3.6,'#f1dcc9',{stroke:'#8a5a45'});el(S,'line',{x1:-56,x2:-45,y1:Y(4),y2:Y(4),stroke:'#8a5a45','stroke-width':.25});
+el(S,'path',{d:`M -56.5,${Y(8)} L -50.5,${Y(10)} L -44.5,${Y(8)} Z`,fill:'#c0563a'});
+// roads
+R(-43,-37,-.05,.25,'#4d4e52');R(41,53,-.05,.25,'#4d4e52');
+// jejantas west
+R(-45,-36,5,5.4,'#1f8f8a');R(-45,-36,7.6,7.9,'#12605c');for(const x of[-45,-40.5,-36])R(x-.12,x+.12,5.4,7.6,'#12605c');
+// stations and viaduct
+for(const[a,b]of[[-36,-20],[20,36]]){for(const x of[a+2,(a+b)/2,b-2])R(x-.6,x+.6,0,5,'#8f949b');R(a,b,5,5.5,'#aeb3ba');R(a,b,5.5,6,'#6f747b');R(a-.5,b+.5,10,10.5,'#2c4a6e');for(const x of[a+.3,b-.3])R(x-.15,x+.15,6,10,'#2c4a6e');R(a+3,a+5.5,0,2.2,'#cdb8e3',{stroke:'#7a4fa3'});R(a+8,a+10.5,0,2.2,'#cdb8e3',{stroke:'#7a4fa3'});}
+R(-20,20,5.5,6,'#6f747b');for(const x of[-9,0,9])R(x-.6,x+.6,-2.6,5.5,'#8f949b');
+R(-5,5,6,9,'#fff',{stroke:'#c0392b',rx:.6});for(let i=0;i<5;i++)R(-4.3+i*1.8,-3.1+i*1.8,7.2,8.4,'#3d566e');
+// east walkway and Pavilion, podium towers
+R(36,62,5,5.4,'#1f8f8a');R(36,62,7.6,7.9,'#12605c');for(let x=36;x<=62;x+=6.5)R(x-.12,x+.12,5.4,7.6,'#12605c');for(const x of[40,54])R(x-.3,x+.3,0,5,'#12605c');
+R(62,76,0,10,'#f3ead6',{stroke:'#8a6f55'});el(S,'line',{x1:62,x2:76,y1:Y(5),y2:Y(5),stroke:'#8a6f55','stroke-width':.25});
+R(80,85,1.5,24,'#eef0f2',{stroke:'#8a8f8c'});R(87,92,1.5,21,'#eef0f2',{stroke:'#8a8f8c'});
+// labels
+SL(-63,13.6,'Bukit Bangsar terraces');SL(-62,-2.6,'+3 m',{c:'#fff',w:700});
+SL(-49,11.2,'rumah kedai');SL(-50.5,5.3,'upper floor',{s:1.15});SL(-51.5,1.3,'shop',{s:1.15});SL(-46,-1.6,'kaki lima',{s:1.15,c:'#fff'});
+SL(-40.5,8.6,'jejantas',{s:1.3,c:'#0d4f4b',w:700});SL(-40,-1.6,'road',{s:1.15,c:'#fff'});
+SL(-28,12.2,'MRT Jeti Barat');SL(-28,3.2,'stalls under the viaduct',{s:1.15});
+SL(-14,1,'promenade',{s:1.15});SL(-14,-3.2,'−1.2 m',{s:1.15,c:'#fff',w:700});SL(0,-4.2,'river',{s:1.15,c:'#fff'});SL(0,10.3,'track +6 m');
+SL(28,12.2,'MRT Jeti Timur');SL(49,9.2,'covered walkway +5 m',{c:'#0d4f4b',w:700});SL(47,-1.6,'road',{s:1.15,c:'#fff'});
+SL(69,11.5,'Pavilion');SL(69,6.6,'walkway level',{s:1.15});SL(86,25.5,'KLCC Residences');SL(82,-.7,'podium +1.5 m',{s:1.15,c:'#fff',w:700});SL(30,-2.6,'street 0 m',{s:1.15,c:'#fff',w:700});
+</script>
+</body>
+</html>

@@ -1,17 +1,17 @@
 {
   "name": "Malaysia 2",
-  "revision": 2,
+  "revision": 3,
   "units": "metres",
   "bounds": [
     [
-      -72,
+      -80,
       -2,
-      -60
+      -70
     ],
     [
-      96,
+      108,
       15,
-      60
+      70
     ]
   ],
   "river": {
@@ -26,8 +26,8 @@
       "malay": "Rumah teres",
       "kind": "home",
       "position": [
-        -52,
-        0,
+        -54,
+        2.4,
         -40
       ],
       "interior": "interiors/telawi-terraces.glb",
@@ -35,15 +35,16 @@
       "kyleId": "terraces",
       "zone": "west",
       "entry": [
-        -52,
-        0.16,
-        -35.3
+        -54,
+        2.58,
+        -33.8
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": false
     },
     {
       "id": "brickfields-flats",
@@ -52,8 +53,8 @@
       "malay": "Kediaman",
       "kind": "tower",
       "position": [
-        -28,
-        0,
+        -31,
+        2.4,
         -40
       ],
       "interior": "interiors/brickfields-flats.glb",
@@ -61,15 +62,16 @@
       "kyleId": "flats",
       "zone": "west",
       "entry": [
-        -28,
-        0.16,
-        -35.3
+        -31,
+        2.58,
+        -33.8
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": false
     },
     {
       "id": "central-market-print-studio",
@@ -78,24 +80,25 @@
       "malay": "Studio cetakan",
       "kind": "print",
       "position": [
-        28,
+        24,
         0,
-        -40
+        -23
       ],
       "interior": "interiors/central-market-print-studio.glb",
       "exterior": "exteriors/central-market-print-studio.glb",
       "kyleId": "market",
       "zone": "east",
       "entry": [
-        28,
-        0.16,
-        -35.3
+        24,
+        0.18,
+        -16.8
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": true
     },
     {
       "id": "pavilion-food-court",
@@ -104,24 +107,25 @@
       "malay": "Kedai makan",
       "kind": "food",
       "position": [
-        52,
+        39,
         0,
-        -40
+        18
       ],
       "interior": "interiors/pavilion-food-court.glb",
       "exterior": "exteriors/pavilion-food-court.glb",
       "kyleId": "pavilion",
       "zone": "east",
       "entry": [
-        52,
-        0.16,
-        -35.3
+        39,
+        0.18,
+        24.2
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": false
     },
     {
       "id": "suria-food-hall",
@@ -130,24 +134,25 @@
       "malay": "Kedai makan",
       "kind": "food",
       "position": [
-        76,
-        0,
-        -40
+        75,
+        1.4,
+        25
       ],
       "interior": "interiors/suria-food-hall.glb",
       "exterior": "exteriors/suria-food-hall.glb",
       "kyleId": "suria",
       "zone": "east",
       "entry": [
-        76,
-        0.16,
-        -35.3
+        75,
+        1.5799999999999998,
+        31.2
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": false
     },
     {
       "id": "village-grocery-aisle",
@@ -156,7 +161,7 @@
       "malay": "Kedai runcit",
       "kind": "grocery",
       "position": [
-        -52,
+        -56,
         0,
         -20
       ],
@@ -165,15 +170,16 @@
       "kyleId": "grocer",
       "zone": "west",
       "entry": [
-        -52,
-        0.16,
-        -15.3
+        -56,
+        0.18,
+        -13.8
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": true
     },
     {
       "id": "sentral-design-office",
@@ -183,8 +189,8 @@
       "kind": "office",
       "position": [
         -28,
-        0,
-        -20
+        0.6,
+        31
       ],
       "interior": "interiors/sentral-design-office.glb",
       "exterior": "exteriors/sentral-design-office.glb",
@@ -192,14 +198,15 @@
       "zone": "west",
       "entry": [
         -28,
-        0.16,
-        -15.3
+        0.78,
+        37.2
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": true
     },
     {
       "id": "chinatown-kopitiam",
@@ -208,24 +215,25 @@
       "malay": "Kedai makan",
       "kind": "food",
       "position": [
-        28,
+        37,
         0,
-        -20
+        -23
       ],
       "interior": "interiors/chinatown-kopitiam.glb",
       "exterior": "exteriors/chinatown-kopitiam.glb",
       "kyleId": "kopi",
       "zone": "east",
       "entry": [
-        28,
-        0.16,
-        -15.3
+        37,
+        0.18,
+        -16.8
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": true
     },
     {
       "id": "alor-grill-stall",
@@ -234,24 +242,25 @@
       "malay": "Gerai panggang",
       "kind": "grill",
       "position": [
-        52,
+        24,
         0,
-        -20
+        18
       ],
       "interior": "interiors/alor-grill-stall.glb",
       "exterior": "exteriors/alor-grill-stall.glb",
       "kyleId": "alor",
       "zone": "east",
       "entry": [
-        52,
-        0.16,
-        -15.3
+        24,
+        0.18,
+        24.2
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": false
     },
     {
       "id": "klcc-park",
@@ -262,7 +271,7 @@
       "position": [
         76,
         0,
-        -20
+        -30
       ],
       "interior": "interiors/klcc-park.glb",
       "exterior": "exteriors/klcc-park.glb",
@@ -270,14 +279,15 @@
       "zone": "east",
       "entry": [
         76,
-        0.16,
-        -15.3
+        0.18,
+        -23.8
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": false
     },
     {
       "id": "telawi-clinic",
@@ -286,24 +296,25 @@
       "malay": "Klinik",
       "kind": "clinic",
       "position": [
-        -52,
+        -43,
         0,
-        20
+        -20
       ],
       "interior": "interiors/telawi-clinic.glb",
       "exterior": "exteriors/telawi-clinic.glb",
       "kyleId": "clinic",
       "zone": "west",
       "entry": [
-        -52,
-        0.16,
-        24.7
+        -43,
+        0.18,
+        -13.8
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": true
     },
     {
       "id": "banana-leaf-canteen",
@@ -312,24 +323,25 @@
       "malay": "Kedai makan",
       "kind": "food",
       "position": [
-        -28,
-        0,
-        20
+        -41,
+        0.6,
+        31
       ],
       "interior": "interiors/banana-leaf-canteen.glb",
       "exterior": "exteriors/banana-leaf-canteen.glb",
       "kyleId": "mamak",
       "zone": "west",
       "entry": [
-        -28,
-        0.16,
-        24.7
+        -41,
+        0.78,
+        37.2
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": true
     },
     {
       "id": "petaling-book-exchange",
@@ -338,24 +350,25 @@
       "malay": "Kedai buku",
       "kind": "books",
       "position": [
-        28,
+        50,
         0,
-        20
+        -23
       ],
       "interior": "interiors/petaling-book-exchange.glb",
       "exterior": "exteriors/petaling-book-exchange.glb",
       "kyleId": "books",
       "zone": "east",
       "entry": [
-        28,
-        0.16,
-        24.7
+        50,
+        0.18,
+        -16.8
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": true
     },
     {
       "id": "changkat-jazz-room",
@@ -364,24 +377,25 @@
       "malay": "Ruang muzik",
       "kind": "jazz",
       "position": [
-        52,
-        0,
-        20
+        53,
+        1.4,
+        35
       ],
       "interior": "interiors/changkat-jazz-room.glb",
       "exterior": "exteriors/changkat-jazz-room.glb",
       "kyleId": "music",
       "zone": "east",
       "entry": [
-        52,
-        0.16,
-        24.7
+        53,
+        1.5799999999999998,
+        41.2
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": true
     },
     {
       "id": "klcc-residences",
@@ -391,8 +405,8 @@
       "kind": "tower",
       "position": [
         76,
-        0,
-        20
+        1.4,
+        43
       ],
       "interior": "interiors/klcc-residences.glb",
       "exterior": "exteriors/klcc-residences.glb",
@@ -400,14 +414,15 @@
       "zone": "east",
       "entry": [
         76,
-        0.16,
-        24.7
+        1.5799999999999998,
+        49.2
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": false
     },
     {
       "id": "bangsar-badminton-hall",
@@ -416,24 +431,25 @@
       "malay": "Dewan badminton",
       "kind": "badminton",
       "position": [
-        -52,
+        -56,
         0,
-        40
+        10
       ],
       "interior": "interiors/bangsar-badminton-hall.glb",
       "exterior": "exteriors/bangsar-badminton-hall.glb",
       "kyleId": "court",
       "zone": "west",
       "entry": [
-        -52,
-        0.16,
-        44.7
+        -56,
+        0.18,
+        16.2
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": false
     },
     {
       "id": "anytime-fitness",
@@ -442,24 +458,25 @@
       "malay": "Gim kejiranan",
       "kind": "gym",
       "position": [
-        -28,
+        -30,
         0,
-        40
+        -20
       ],
       "interior": "interiors/anytime-fitness.glb",
       "exterior": "exteriors/anytime-fitness.glb",
       "kyleId": "gym",
       "zone": "west",
       "entry": [
-        -28,
-        0.16,
-        44.7
+        -30,
+        0.18,
+        -13.8
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": true
     },
     {
       "id": "forest-loop-trail",
@@ -468,24 +485,25 @@
       "malay": "Denai hutan",
       "kind": "trail",
       "position": [
-        28,
-        0,
-        40
+        27,
+        2.4,
+        -43
       ],
       "interior": "interiors/forest-loop-trail.glb",
       "exterior": "exteriors/forest-loop-trail.glb",
       "kyleId": "trail",
       "zone": "east",
       "entry": [
-        28,
-        0.16,
-        44.7
+        27,
+        2.58,
+        -36.8
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": false
     },
     {
       "id": "wok-&-broth",
@@ -494,24 +512,25 @@
       "malay": "Kedai makan",
       "kind": "food",
       "position": [
-        52,
-        0,
-        40
+        40,
+        1.4,
+        35
       ],
       "interior": "interiors/wok-&-broth.glb",
       "exterior": "exteriors/wok-&-broth.glb",
       "kyleId": "noodles",
       "zone": "east",
       "entry": [
-        52,
-        0.16,
-        44.7
+        40,
+        1.5799999999999998,
+        41.2
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": true
     },
     {
       "id": "community-arts-studio",
@@ -520,24 +539,25 @@
       "malay": "Studio seni",
       "kind": "art",
       "position": [
-        76,
-        0,
-        40
+        52,
+        2.4,
+        -43
       ],
       "interior": "interiors/community-arts-studio.glb",
       "exterior": "exteriors/community-arts-studio.glb",
       "kyleId": "studio",
       "zone": "east",
       "entry": [
-        76,
-        0.16,
-        44.7
+        52,
+        2.58,
+        -36.8
       ],
       "footprint": [
         12,
         10
       ],
-      "rotation": 0
+      "rotation": 0,
+      "upperStorey": false
     },
     {
       "id": "mamak-original",
@@ -548,21 +568,22 @@
       "kyleId": "mamak-original",
       "zone": "west",
       "position": [
-        -52,
+        -42,
         0,
-        -1
+        10
       ],
       "entry": [
-        -52,
-        0.16,
-        4.7
+        -42,
+        0.18,
+        16.2
       ],
       "footprint": [
         7,
         6
       ],
       "interior": null,
-      "exterior": null
+      "exterior": null,
+      "upperStorey": false
     }
   ],
   "stops": [
@@ -622,1232 +643,859 @@
   "walkGraph": {
     "nodes": [
       {
-        "id": "west-0-0",
+        "id": "west-inner-0",
         "zone": "west",
         "p": [
-          -58.7,
-          0.16,
-          44.7
+          -16,
+          0.78,
+          45
         ]
       },
       {
-        "id": "west-0-1",
+        "id": "west-outer-0",
         "zone": "west",
         "p": [
-          -58.7,
-          0.16,
-          24.7
+          -61,
+          0.78,
+          45
         ]
       },
       {
-        "id": "west-0-2",
+        "id": "west-inner-1",
         "zone": "west",
         "p": [
-          -58.7,
+          -16,
+          0.78,
+          37.2
+        ]
+      },
+      {
+        "id": "west-outer-1",
+        "zone": "west",
+        "p": [
+          -61,
+          0.78,
+          37.2
+        ]
+      },
+      {
+        "id": "west-inner-2",
+        "zone": "west",
+        "p": [
+          -16,
+          0.18,
+          20
+        ]
+      },
+      {
+        "id": "west-outer-2",
+        "zone": "west",
+        "p": [
+          -61,
+          0.18,
+          20
+        ]
+      },
+      {
+        "id": "west-inner-3",
+        "zone": "west",
+        "p": [
+          -16,
+          0.18,
+          16.2
+        ]
+      },
+      {
+        "id": "west-outer-3",
+        "zone": "west",
+        "p": [
+          -61,
+          0.18,
+          16.2
+        ]
+      },
+      {
+        "id": "west-inner-4",
+        "zone": "west",
+        "p": [
+          -16,
+          0.18,
+          -7
+        ]
+      },
+      {
+        "id": "west-outer-4",
+        "zone": "west",
+        "p": [
+          -61,
+          0.18,
+          -7
+        ]
+      },
+      {
+        "id": "west-inner-5",
+        "zone": "west",
+        "p": [
+          -16,
+          0.18,
+          -13.8
+        ]
+      },
+      {
+        "id": "west-outer-5",
+        "zone": "west",
+        "p": [
+          -61,
+          0.18,
+          -13.8
+        ]
+      },
+      {
+        "id": "west-inner-6",
+        "zone": "west",
+        "p": [
+          -16,
+          1.38,
+          -30
+        ]
+      },
+      {
+        "id": "west-outer-6",
+        "zone": "west",
+        "p": [
+          -61,
+          1.38,
+          -30
+        ]
+      },
+      {
+        "id": "west-inner-7",
+        "zone": "west",
+        "p": [
+          -16,
+          2.58,
+          -33.8
+        ]
+      },
+      {
+        "id": "west-outer-7",
+        "zone": "west",
+        "p": [
+          -61,
+          2.58,
+          -33.8
+        ]
+      },
+      {
+        "id": "west-inner-8",
+        "zone": "west",
+        "p": [
+          -16,
+          2.58,
+          -51
+        ]
+      },
+      {
+        "id": "west-outer-8",
+        "zone": "west",
+        "p": [
+          -61,
+          2.58,
+          -51
+        ]
+      },
+      {
+        "id": "entry-telawi-terraces",
+        "zone": "west",
+        "p": [
+          -54,
+          2.58,
+          -33.8
+        ]
+      },
+      {
+        "id": "entry-brickfields-flats",
+        "zone": "west",
+        "p": [
+          -31,
+          2.58,
+          -33.8
+        ]
+      },
+      {
+        "id": "entry-village-grocery-aisle",
+        "zone": "west",
+        "p": [
+          -56,
+          0.18,
+          -13.8
+        ]
+      },
+      {
+        "id": "entry-sentral-design-office",
+        "zone": "west",
+        "p": [
+          -28,
+          0.78,
+          37.2
+        ]
+      },
+      {
+        "id": "entry-telawi-clinic",
+        "zone": "west",
+        "p": [
+          -43,
+          0.18,
+          -13.8
+        ]
+      },
+      {
+        "id": "entry-banana-leaf-canteen",
+        "zone": "west",
+        "p": [
+          -41,
+          0.78,
+          37.2
+        ]
+      },
+      {
+        "id": "entry-bangsar-badminton-hall",
+        "zone": "west",
+        "p": [
+          -56,
+          0.18,
+          16.2
+        ]
+      },
+      {
+        "id": "entry-anytime-fitness",
+        "zone": "west",
+        "p": [
+          -30,
+          0.18,
+          -13.8
+        ]
+      },
+      {
+        "id": "entry-mamak-original",
+        "zone": "west",
+        "p": [
+          -42,
+          0.18,
+          16.2
+        ]
+      },
+      {
+        "id": "stop-west",
+        "zone": "west",
+        "p": [
+          -34.5,
           0.16,
           4.7
         ]
       },
       {
-        "id": "west-0-3",
-        "zone": "west",
+        "id": "east-inner-0",
+        "zone": "east",
         "p": [
-          -58.7,
-          0.16,
-          -15.3
+          15,
+          1.58,
+          51
         ]
       },
       {
-        "id": "west-0-4",
-        "zone": "west",
+        "id": "east-outer-0",
+        "zone": "east",
         "p": [
-          -58.7,
-          0.16,
-          -35.3
+          83.5,
+          1.58,
+          51
         ]
       },
       {
-        "id": "west-0-5",
-        "zone": "west",
+        "id": "east-inner-1",
+        "zone": "east",
         "p": [
-          -58.7,
-          0.16,
-          -55.3
+          15,
+          1.58,
+          41.2
         ]
       },
       {
-        "id": "west-1-0",
-        "zone": "west",
+        "id": "east-outer-1",
+        "zone": "east",
         "p": [
-          -45.3,
-          0.16,
-          44.7
+          83.5,
+          1.58,
+          41.2
         ]
       },
       {
-        "id": "west-1-1",
-        "zone": "west",
+        "id": "east-inner-2",
+        "zone": "east",
         "p": [
-          -45.3,
-          0.16,
-          24.7
+          15,
+          1.58,
+          31.2
         ]
       },
       {
-        "id": "west-1-2",
-        "zone": "west",
+        "id": "east-outer-2",
+        "zone": "east",
         "p": [
-          -45.3,
+          83.5,
+          1.58,
+          31.2
+        ]
+      },
+      {
+        "id": "east-inner-3",
+        "zone": "east",
+        "p": [
+          15,
+          0.18,
+          24.2
+        ]
+      },
+      {
+        "id": "east-outer-3",
+        "zone": "east",
+        "p": [
+          83.5,
+          0.18,
+          24.2
+        ]
+      },
+      {
+        "id": "east-inner-4",
+        "zone": "east",
+        "p": [
+          15,
+          0.18,
+          9
+        ]
+      },
+      {
+        "id": "east-outer-4",
+        "zone": "east",
+        "p": [
+          83.5,
+          0.18,
+          9
+        ]
+      },
+      {
+        "id": "east-inner-5",
+        "zone": "east",
+        "p": [
+          15,
+          0.18,
+          -8
+        ]
+      },
+      {
+        "id": "east-outer-5",
+        "zone": "east",
+        "p": [
+          83.5,
+          0.18,
+          -8
+        ]
+      },
+      {
+        "id": "east-inner-6",
+        "zone": "east",
+        "p": [
+          15,
+          0.18,
+          -16.8
+        ]
+      },
+      {
+        "id": "east-outer-6",
+        "zone": "east",
+        "p": [
+          83.5,
+          0.18,
+          -16.8
+        ]
+      },
+      {
+        "id": "east-inner-7",
+        "zone": "east",
+        "p": [
+          15,
+          1.38,
+          -33
+        ]
+      },
+      {
+        "id": "east-outer-7",
+        "zone": "east",
+        "p": [
+          83.5,
+          1.38,
+          -33
+        ]
+      },
+      {
+        "id": "east-inner-8",
+        "zone": "east",
+        "p": [
+          15,
+          2.58,
+          -36.8
+        ]
+      },
+      {
+        "id": "east-outer-8",
+        "zone": "east",
+        "p": [
+          83.5,
+          2.58,
+          -36.8
+        ]
+      },
+      {
+        "id": "east-inner-9",
+        "zone": "east",
+        "p": [
+          15,
+          2.58,
+          -52
+        ]
+      },
+      {
+        "id": "east-outer-9",
+        "zone": "east",
+        "p": [
+          83.5,
+          2.58,
+          -52
+        ]
+      },
+      {
+        "id": "entry-central-market-print-studio",
+        "zone": "east",
+        "p": [
+          24,
+          0.18,
+          -16.8
+        ]
+      },
+      {
+        "id": "entry-pavilion-food-court",
+        "zone": "east",
+        "p": [
+          39,
+          0.18,
+          24.2
+        ]
+      },
+      {
+        "id": "entry-suria-food-hall",
+        "zone": "east",
+        "p": [
+          75,
+          1.5799999999999998,
+          31.2
+        ]
+      },
+      {
+        "id": "entry-chinatown-kopitiam",
+        "zone": "east",
+        "p": [
+          37,
+          0.18,
+          -16.8
+        ]
+      },
+      {
+        "id": "entry-alor-grill-stall",
+        "zone": "east",
+        "p": [
+          24,
+          0.18,
+          24.2
+        ]
+      },
+      {
+        "id": "entry-klcc-park",
+        "zone": "east",
+        "p": [
+          76,
+          0.18,
+          -23.8
+        ]
+      },
+      {
+        "id": "entry-petaling-book-exchange",
+        "zone": "east",
+        "p": [
+          50,
+          0.18,
+          -16.8
+        ]
+      },
+      {
+        "id": "entry-changkat-jazz-room",
+        "zone": "east",
+        "p": [
+          53,
+          1.5799999999999998,
+          41.2
+        ]
+      },
+      {
+        "id": "entry-klcc-residences",
+        "zone": "east",
+        "p": [
+          76,
+          1.5799999999999998,
+          49.2
+        ]
+      },
+      {
+        "id": "entry-forest-loop-trail",
+        "zone": "east",
+        "p": [
+          27,
+          2.58,
+          -36.8
+        ]
+      },
+      {
+        "id": "entry-wok-&-broth",
+        "zone": "east",
+        "p": [
+          40,
+          1.5799999999999998,
+          41.2
+        ]
+      },
+      {
+        "id": "entry-community-arts-studio",
+        "zone": "east",
+        "p": [
+          52,
+          2.58,
+          -36.8
+        ]
+      },
+      {
+        "id": "stop-east",
+        "zone": "east",
+        "p": [
+          21.5,
           0.16,
           4.7
-        ]
-      },
-      {
-        "id": "west-1-3",
-        "zone": "west",
-        "p": [
-          -45.3,
-          0.16,
-          -15.3
-        ]
-      },
-      {
-        "id": "west-1-4",
-        "zone": "west",
-        "p": [
-          -45.3,
-          0.16,
-          -35.3
-        ]
-      },
-      {
-        "id": "west-1-5",
-        "zone": "west",
-        "p": [
-          -45.3,
-          0.16,
-          -55.3
-        ]
-      },
-      {
-        "id": "west-2-0",
-        "zone": "west",
-        "p": [
-          -34.7,
-          0.16,
-          44.7
-        ]
-      },
-      {
-        "id": "west-2-1",
-        "zone": "west",
-        "p": [
-          -34.7,
-          0.16,
-          24.7
-        ]
-      },
-      {
-        "id": "west-2-2",
-        "zone": "west",
-        "p": [
-          -34.7,
-          0.16,
-          4.7
-        ]
-      },
-      {
-        "id": "west-2-3",
-        "zone": "west",
-        "p": [
-          -34.7,
-          0.16,
-          -15.3
-        ]
-      },
-      {
-        "id": "west-2-4",
-        "zone": "west",
-        "p": [
-          -34.7,
-          0.16,
-          -35.3
-        ]
-      },
-      {
-        "id": "west-2-5",
-        "zone": "west",
-        "p": [
-          -34.7,
-          0.16,
-          -55.3
-        ]
-      },
-      {
-        "id": "west-3-0",
-        "zone": "west",
-        "p": [
-          -21.3,
-          0.16,
-          44.7
-        ]
-      },
-      {
-        "id": "west-3-1",
-        "zone": "west",
-        "p": [
-          -21.3,
-          0.16,
-          24.7
-        ]
-      },
-      {
-        "id": "west-3-2",
-        "zone": "west",
-        "p": [
-          -21.3,
-          0.16,
-          4.7
-        ]
-      },
-      {
-        "id": "west-3-3",
-        "zone": "west",
-        "p": [
-          -21.3,
-          0.16,
-          -15.3
-        ]
-      },
-      {
-        "id": "west-3-4",
-        "zone": "west",
-        "p": [
-          -21.3,
-          0.16,
-          -35.3
-        ]
-      },
-      {
-        "id": "west-3-5",
-        "zone": "west",
-        "p": [
-          -21.3,
-          0.16,
-          -55.3
-        ]
-      },
-      {
-        "id": "west-4-0",
-        "zone": "west",
-        "p": [
-          -10.7,
-          0.16,
-          44.7
-        ]
-      },
-      {
-        "id": "west-4-1",
-        "zone": "west",
-        "p": [
-          -10.7,
-          0.16,
-          24.7
-        ]
-      },
-      {
-        "id": "west-4-2",
-        "zone": "west",
-        "p": [
-          -10.7,
-          0.16,
-          4.7
-        ]
-      },
-      {
-        "id": "west-4-3",
-        "zone": "west",
-        "p": [
-          -10.7,
-          0.16,
-          -15.3
-        ]
-      },
-      {
-        "id": "west-4-4",
-        "zone": "west",
-        "p": [
-          -10.7,
-          0.16,
-          -35.3
-        ]
-      },
-      {
-        "id": "west-4-5",
-        "zone": "west",
-        "p": [
-          -10.7,
-          0.16,
-          -55.3
-        ]
-      },
-      {
-        "id": "east-0-0",
-        "zone": "east",
-        "p": [
-          10.7,
-          0.16,
-          44.7
-        ]
-      },
-      {
-        "id": "east-0-1",
-        "zone": "east",
-        "p": [
-          10.7,
-          0.16,
-          24.7
-        ]
-      },
-      {
-        "id": "east-0-2",
-        "zone": "east",
-        "p": [
-          10.7,
-          0.16,
-          4.7
-        ]
-      },
-      {
-        "id": "east-0-3",
-        "zone": "east",
-        "p": [
-          10.7,
-          0.16,
-          -15.3
-        ]
-      },
-      {
-        "id": "east-0-4",
-        "zone": "east",
-        "p": [
-          10.7,
-          0.16,
-          -35.3
-        ]
-      },
-      {
-        "id": "east-0-5",
-        "zone": "east",
-        "p": [
-          10.7,
-          0.16,
-          -55.3
-        ]
-      },
-      {
-        "id": "east-1-0",
-        "zone": "east",
-        "p": [
-          21.3,
-          0.16,
-          44.7
-        ]
-      },
-      {
-        "id": "east-1-1",
-        "zone": "east",
-        "p": [
-          21.3,
-          0.16,
-          24.7
-        ]
-      },
-      {
-        "id": "east-1-2",
-        "zone": "east",
-        "p": [
-          21.3,
-          0.16,
-          4.7
-        ]
-      },
-      {
-        "id": "east-1-3",
-        "zone": "east",
-        "p": [
-          21.3,
-          0.16,
-          -15.3
-        ]
-      },
-      {
-        "id": "east-1-4",
-        "zone": "east",
-        "p": [
-          21.3,
-          0.16,
-          -35.3
-        ]
-      },
-      {
-        "id": "east-1-5",
-        "zone": "east",
-        "p": [
-          21.3,
-          0.16,
-          -55.3
-        ]
-      },
-      {
-        "id": "east-2-0",
-        "zone": "east",
-        "p": [
-          34.7,
-          0.16,
-          44.7
-        ]
-      },
-      {
-        "id": "east-2-1",
-        "zone": "east",
-        "p": [
-          34.7,
-          0.16,
-          24.7
-        ]
-      },
-      {
-        "id": "east-2-2",
-        "zone": "east",
-        "p": [
-          34.7,
-          0.16,
-          4.7
-        ]
-      },
-      {
-        "id": "east-2-3",
-        "zone": "east",
-        "p": [
-          34.7,
-          0.16,
-          -15.3
-        ]
-      },
-      {
-        "id": "east-2-4",
-        "zone": "east",
-        "p": [
-          34.7,
-          0.16,
-          -35.3
-        ]
-      },
-      {
-        "id": "east-2-5",
-        "zone": "east",
-        "p": [
-          34.7,
-          0.16,
-          -55.3
-        ]
-      },
-      {
-        "id": "east-3-0",
-        "zone": "east",
-        "p": [
-          45.3,
-          0.16,
-          44.7
-        ]
-      },
-      {
-        "id": "east-3-1",
-        "zone": "east",
-        "p": [
-          45.3,
-          0.16,
-          24.7
-        ]
-      },
-      {
-        "id": "east-3-2",
-        "zone": "east",
-        "p": [
-          45.3,
-          0.16,
-          4.7
-        ]
-      },
-      {
-        "id": "east-3-3",
-        "zone": "east",
-        "p": [
-          45.3,
-          0.16,
-          -15.3
-        ]
-      },
-      {
-        "id": "east-3-4",
-        "zone": "east",
-        "p": [
-          45.3,
-          0.16,
-          -35.3
-        ]
-      },
-      {
-        "id": "east-3-5",
-        "zone": "east",
-        "p": [
-          45.3,
-          0.16,
-          -55.3
-        ]
-      },
-      {
-        "id": "east-4-0",
-        "zone": "east",
-        "p": [
-          58.7,
-          0.16,
-          44.7
-        ]
-      },
-      {
-        "id": "east-4-1",
-        "zone": "east",
-        "p": [
-          58.7,
-          0.16,
-          24.7
-        ]
-      },
-      {
-        "id": "east-4-2",
-        "zone": "east",
-        "p": [
-          58.7,
-          0.16,
-          4.7
-        ]
-      },
-      {
-        "id": "east-4-3",
-        "zone": "east",
-        "p": [
-          58.7,
-          0.16,
-          -15.3
-        ]
-      },
-      {
-        "id": "east-4-4",
-        "zone": "east",
-        "p": [
-          58.7,
-          0.16,
-          -35.3
-        ]
-      },
-      {
-        "id": "east-4-5",
-        "zone": "east",
-        "p": [
-          58.7,
-          0.16,
-          -55.3
-        ]
-      },
-      {
-        "id": "east-5-0",
-        "zone": "east",
-        "p": [
-          69.3,
-          0.16,
-          44.7
-        ]
-      },
-      {
-        "id": "east-5-1",
-        "zone": "east",
-        "p": [
-          69.3,
-          0.16,
-          24.7
-        ]
-      },
-      {
-        "id": "east-5-2",
-        "zone": "east",
-        "p": [
-          69.3,
-          0.16,
-          4.7
-        ]
-      },
-      {
-        "id": "east-5-3",
-        "zone": "east",
-        "p": [
-          69.3,
-          0.16,
-          -15.3
-        ]
-      },
-      {
-        "id": "east-5-4",
-        "zone": "east",
-        "p": [
-          69.3,
-          0.16,
-          -35.3
-        ]
-      },
-      {
-        "id": "east-5-5",
-        "zone": "east",
-        "p": [
-          69.3,
-          0.16,
-          -55.3
-        ]
-      },
-      {
-        "id": "east-6-0",
-        "zone": "east",
-        "p": [
-          82.7,
-          0.16,
-          44.7
-        ]
-      },
-      {
-        "id": "east-6-1",
-        "zone": "east",
-        "p": [
-          82.7,
-          0.16,
-          24.7
-        ]
-      },
-      {
-        "id": "east-6-2",
-        "zone": "east",
-        "p": [
-          82.7,
-          0.16,
-          4.7
-        ]
-      },
-      {
-        "id": "east-6-3",
-        "zone": "east",
-        "p": [
-          82.7,
-          0.16,
-          -15.3
-        ]
-      },
-      {
-        "id": "east-6-4",
-        "zone": "east",
-        "p": [
-          82.7,
-          0.16,
-          -35.3
-        ]
-      },
-      {
-        "id": "east-6-5",
-        "zone": "east",
-        "p": [
-          82.7,
-          0.16,
-          -55.3
-        ]
-      },
-      {
-        "id": "east-7-0",
-        "zone": "east",
-        "p": [
-          93.3,
-          0.16,
-          44.7
-        ]
-      },
-      {
-        "id": "east-7-1",
-        "zone": "east",
-        "p": [
-          93.3,
-          0.16,
-          24.7
-        ]
-      },
-      {
-        "id": "east-7-2",
-        "zone": "east",
-        "p": [
-          93.3,
-          0.16,
-          4.7
-        ]
-      },
-      {
-        "id": "east-7-3",
-        "zone": "east",
-        "p": [
-          93.3,
-          0.16,
-          -15.3
-        ]
-      },
-      {
-        "id": "east-7-4",
-        "zone": "east",
-        "p": [
-          93.3,
-          0.16,
-          -35.3
-        ]
-      },
-      {
-        "id": "east-7-5",
-        "zone": "east",
-        "p": [
-          93.3,
-          0.16,
-          -55.3
         ]
       }
     ],
     "edges": [
       [
-        "west-0-0",
-        "west-1-0"
+        "west-inner-0",
+        "west-inner-1"
       ],
       [
-        "west-0-0",
-        "west-0-1"
+        "west-outer-0",
+        "west-outer-1"
       ],
       [
-        "west-0-1",
-        "west-1-1"
+        "west-inner-1",
+        "west-inner-2"
       ],
       [
-        "west-0-1",
-        "west-0-2"
+        "west-outer-1",
+        "west-outer-2"
       ],
       [
-        "west-0-2",
-        "west-1-2"
+        "west-inner-2",
+        "west-inner-3"
       ],
       [
-        "west-0-2",
-        "west-0-3"
+        "west-outer-2",
+        "west-outer-3"
       ],
       [
-        "west-0-3",
-        "west-1-3"
+        "west-inner-3",
+        "west-inner-4"
       ],
       [
-        "west-0-3",
-        "west-0-4"
+        "west-outer-3",
+        "west-outer-4"
       ],
       [
-        "west-0-4",
-        "west-1-4"
+        "west-inner-4",
+        "west-inner-5"
       ],
       [
-        "west-0-4",
-        "west-0-5"
+        "west-outer-4",
+        "west-outer-5"
       ],
       [
-        "west-0-5",
-        "west-1-5"
+        "west-inner-5",
+        "west-inner-6"
       ],
       [
-        "west-1-0",
-        "west-2-0"
+        "west-outer-5",
+        "west-outer-6"
       ],
       [
-        "west-1-0",
-        "west-1-1"
+        "west-inner-6",
+        "west-inner-7"
       ],
       [
-        "west-1-1",
-        "west-2-1"
+        "west-outer-6",
+        "west-outer-7"
       ],
       [
-        "west-1-1",
-        "west-1-2"
+        "west-inner-7",
+        "west-inner-8"
       ],
       [
-        "west-1-2",
-        "west-2-2"
+        "west-outer-7",
+        "west-outer-8"
       ],
       [
-        "west-1-2",
-        "west-1-3"
+        "stop-west",
+        "west-inner-4"
       ],
       [
-        "west-1-3",
-        "west-2-3"
+        "east-inner-0",
+        "east-inner-1"
       ],
       [
-        "west-1-3",
-        "west-1-4"
+        "east-outer-0",
+        "east-outer-1"
       ],
       [
-        "west-1-4",
-        "west-2-4"
+        "east-inner-1",
+        "east-inner-2"
       ],
       [
-        "west-1-4",
-        "west-1-5"
+        "east-outer-1",
+        "east-outer-2"
       ],
       [
-        "west-1-5",
-        "west-2-5"
+        "east-inner-2",
+        "east-inner-3"
       ],
       [
-        "west-2-0",
-        "west-3-0"
+        "east-outer-2",
+        "east-outer-3"
       ],
       [
-        "west-2-0",
-        "west-2-1"
+        "east-inner-3",
+        "east-inner-4"
       ],
       [
-        "west-2-1",
-        "west-3-1"
+        "east-outer-3",
+        "east-outer-4"
       ],
       [
-        "west-2-1",
-        "west-2-2"
+        "east-inner-4",
+        "east-inner-5"
       ],
       [
-        "west-2-2",
-        "west-3-2"
+        "east-outer-4",
+        "east-outer-5"
       ],
       [
-        "west-2-2",
-        "west-2-3"
+        "east-inner-5",
+        "east-inner-6"
       ],
       [
-        "west-2-3",
-        "west-3-3"
+        "east-outer-5",
+        "east-outer-6"
       ],
       [
-        "west-2-3",
-        "west-2-4"
+        "east-inner-6",
+        "east-inner-7"
       ],
       [
-        "west-2-4",
-        "west-3-4"
+        "east-outer-6",
+        "east-outer-7"
       ],
       [
-        "west-2-4",
-        "west-2-5"
+        "east-inner-7",
+        "east-inner-8"
       ],
       [
-        "west-2-5",
-        "west-3-5"
+        "east-outer-7",
+        "east-outer-8"
       ],
       [
-        "west-3-0",
-        "west-4-0"
+        "east-inner-8",
+        "east-inner-9"
       ],
       [
-        "west-3-0",
-        "west-3-1"
+        "east-outer-8",
+        "east-outer-9"
       ],
       [
-        "west-3-1",
-        "west-4-1"
+        "stop-east",
+        "east-inner-4"
       ],
       [
-        "west-3-1",
-        "west-3-2"
+        "west-outer-0",
+        "west-inner-0"
       ],
       [
-        "west-3-2",
-        "west-4-2"
+        "west-outer-1",
+        "entry-banana-leaf-canteen"
       ],
       [
-        "west-3-2",
-        "west-3-3"
+        "entry-banana-leaf-canteen",
+        "entry-sentral-design-office"
       ],
       [
-        "west-3-3",
-        "west-4-3"
+        "entry-sentral-design-office",
+        "west-inner-1"
       ],
       [
-        "west-3-3",
-        "west-3-4"
+        "west-outer-2",
+        "west-inner-2"
       ],
       [
-        "west-3-4",
-        "west-4-4"
+        "west-outer-3",
+        "entry-bangsar-badminton-hall"
       ],
       [
-        "west-3-4",
-        "west-3-5"
+        "entry-bangsar-badminton-hall",
+        "entry-mamak-original"
       ],
       [
-        "west-3-5",
-        "west-4-5"
+        "entry-mamak-original",
+        "west-inner-3"
       ],
       [
-        "west-4-0",
-        "west-4-1"
+        "west-outer-4",
+        "west-inner-4"
       ],
       [
-        "west-4-1",
-        "west-4-2"
+        "west-outer-5",
+        "entry-village-grocery-aisle"
       ],
       [
-        "west-4-2",
-        "west-4-3"
+        "entry-village-grocery-aisle",
+        "entry-telawi-clinic"
       ],
       [
-        "west-4-3",
-        "west-4-4"
+        "entry-telawi-clinic",
+        "entry-anytime-fitness"
       ],
       [
-        "west-4-4",
-        "west-4-5"
+        "entry-anytime-fitness",
+        "west-inner-5"
       ],
       [
-        "east-0-0",
-        "east-1-0"
+        "west-outer-6",
+        "west-inner-6"
       ],
       [
-        "east-0-0",
-        "east-0-1"
+        "west-outer-7",
+        "entry-telawi-terraces"
       ],
       [
-        "east-0-1",
-        "east-1-1"
+        "entry-telawi-terraces",
+        "entry-brickfields-flats"
       ],
       [
-        "east-0-1",
-        "east-0-2"
+        "entry-brickfields-flats",
+        "west-inner-7"
       ],
       [
-        "east-0-2",
-        "east-1-2"
+        "west-outer-8",
+        "west-inner-8"
       ],
       [
-        "east-0-2",
-        "east-0-3"
+        "east-inner-0",
+        "entry-klcc-residences"
       ],
       [
-        "east-0-3",
-        "east-1-3"
+        "entry-klcc-residences",
+        "east-outer-0"
       ],
       [
-        "east-0-3",
-        "east-0-4"
+        "east-inner-1",
+        "entry-wok-&-broth"
       ],
       [
-        "east-0-4",
-        "east-1-4"
+        "entry-wok-&-broth",
+        "entry-changkat-jazz-room"
       ],
       [
-        "east-0-4",
-        "east-0-5"
+        "entry-changkat-jazz-room",
+        "east-outer-1"
       ],
       [
-        "east-0-5",
-        "east-1-5"
+        "east-inner-2",
+        "entry-suria-food-hall"
       ],
       [
-        "east-1-0",
-        "east-2-0"
+        "entry-suria-food-hall",
+        "east-outer-2"
       ],
       [
-        "east-1-0",
-        "east-1-1"
+        "east-inner-3",
+        "entry-alor-grill-stall"
       ],
       [
-        "east-1-1",
-        "east-2-1"
+        "entry-alor-grill-stall",
+        "entry-pavilion-food-court"
       ],
       [
-        "east-1-1",
-        "east-1-2"
+        "entry-pavilion-food-court",
+        "east-outer-3"
       ],
       [
-        "east-1-2",
-        "east-2-2"
+        "east-inner-4",
+        "east-outer-4"
       ],
       [
-        "east-1-2",
-        "east-1-3"
+        "east-inner-5",
+        "east-outer-5"
       ],
       [
-        "east-1-3",
-        "east-2-3"
+        "east-inner-6",
+        "entry-central-market-print-studio"
       ],
       [
-        "east-1-3",
-        "east-1-4"
+        "entry-central-market-print-studio",
+        "entry-chinatown-kopitiam"
       ],
       [
-        "east-1-4",
-        "east-2-4"
+        "entry-chinatown-kopitiam",
+        "entry-petaling-book-exchange"
       ],
       [
-        "east-1-4",
-        "east-1-5"
+        "entry-petaling-book-exchange",
+        "entry-klcc-park"
       ],
       [
-        "east-1-5",
-        "east-2-5"
+        "entry-klcc-park",
+        "east-outer-6"
       ],
       [
-        "east-2-0",
-        "east-3-0"
+        "east-inner-7",
+        "east-outer-7"
       ],
       [
-        "east-2-0",
-        "east-2-1"
+        "east-inner-8",
+        "entry-forest-loop-trail"
       ],
       [
-        "east-2-1",
-        "east-3-1"
+        "entry-forest-loop-trail",
+        "entry-community-arts-studio"
       ],
       [
-        "east-2-1",
-        "east-2-2"
+        "entry-community-arts-studio",
+        "east-outer-8"
       ],
       [
-        "east-2-2",
-        "east-3-2"
-      ],
-      [
-        "east-2-2",
-        "east-2-3"
-      ],
-      [
-        "east-2-3",
-        "east-3-3"
-      ],
-      [
-        "east-2-3",
-        "east-2-4"
-      ],
-      [
-        "east-2-4",
-        "east-3-4"
-      ],
-      [
-        "east-2-4",
-        "east-2-5"
-      ],
-      [
-        "east-2-5",
-        "east-3-5"
-      ],
-      [
-        "east-3-0",
-        "east-4-0"
-      ],
-      [
-        "east-3-0",
-        "east-3-1"
-      ],
-      [
-        "east-3-1",
-        "east-4-1"
-      ],
-      [
-        "east-3-1",
-        "east-3-2"
-      ],
-      [
-        "east-3-2",
-        "east-4-2"
-      ],
-      [
-        "east-3-2",
-        "east-3-3"
-      ],
-      [
-        "east-3-3",
-        "east-4-3"
-      ],
-      [
-        "east-3-3",
-        "east-3-4"
-      ],
-      [
-        "east-3-4",
-        "east-4-4"
-      ],
-      [
-        "east-3-4",
-        "east-3-5"
-      ],
-      [
-        "east-3-5",
-        "east-4-5"
-      ],
-      [
-        "east-4-0",
-        "east-5-0"
-      ],
-      [
-        "east-4-0",
-        "east-4-1"
-      ],
-      [
-        "east-4-1",
-        "east-5-1"
-      ],
-      [
-        "east-4-1",
-        "east-4-2"
-      ],
-      [
-        "east-4-2",
-        "east-5-2"
-      ],
-      [
-        "east-4-2",
-        "east-4-3"
-      ],
-      [
-        "east-4-3",
-        "east-5-3"
-      ],
-      [
-        "east-4-3",
-        "east-4-4"
-      ],
-      [
-        "east-4-4",
-        "east-5-4"
-      ],
-      [
-        "east-4-4",
-        "east-4-5"
-      ],
-      [
-        "east-4-5",
-        "east-5-5"
-      ],
-      [
-        "east-5-0",
-        "east-6-0"
-      ],
-      [
-        "east-5-0",
-        "east-5-1"
-      ],
-      [
-        "east-5-1",
-        "east-6-1"
-      ],
-      [
-        "east-5-1",
-        "east-5-2"
-      ],
-      [
-        "east-5-2",
-        "east-6-2"
-      ],
-      [
-        "east-5-2",
-        "east-5-3"
-      ],
-      [
-        "east-5-3",
-        "east-6-3"
-      ],
-      [
-        "east-5-3",
-        "east-5-4"
-      ],
-      [
-        "east-5-4",
-        "east-6-4"
-      ],
-      [
-        "east-5-4",
-        "east-5-5"
-      ],
-      [
-        "east-5-5",
-        "east-6-5"
-      ],
-      [
-        "east-6-0",
-        "east-7-0"
-      ],
-      [
-        "east-6-0",
-        "east-6-1"
-      ],
-      [
-        "east-6-1",
-        "east-7-1"
-      ],
-      [
-        "east-6-1",
-        "east-6-2"
-      ],
-      [
-        "east-6-2",
-        "east-7-2"
-      ],
-      [
-        "east-6-2",
-        "east-6-3"
-      ],
-      [
-        "east-6-3",
-        "east-7-3"
-      ],
-      [
-        "east-6-3",
-        "east-6-4"
-      ],
-      [
-        "east-6-4",
-        "east-7-4"
-      ],
-      [
-        "east-6-4",
-        "east-6-5"
-      ],
-      [
-        "east-6-5",
-        "east-7-5"
-      ],
-      [
-        "east-7-0",
-        "east-7-1"
-      ],
-      [
-        "east-7-1",
-        "east-7-2"
-      ],
-      [
-        "east-7-2",
-        "east-7-3"
-      ],
-      [
-        "east-7-3",
-        "east-7-4"
-      ],
-      [
-        "east-7-4",
-        "east-7-5"
+        "east-inner-9",
+        "east-outer-9"
       ]
     ]
   },
@@ -1858,5 +1506,69 @@
     "dwellSeconds": 14
   },
   "rule": "Walking graphs are disconnected across the river. Only the shuttle transports residents between banks.",
-  "references": "Kyle KLCity venue IDs and synthetic fixture roster; original fictional layout."
+  "references": "Kyle KLCity venue IDs and synthetic fixture roster; original fictional layout.",
+  "layout": "Kaki lima market rows, terraced neighbourhoods, riverside promenades and two independent station precincts.",
+  "roads": [
+    [
+      [
+        -62,
+        -55
+      ],
+      [
+        -68,
+        -40
+      ],
+      [
+        -69,
+        -18
+      ],
+      [
+        -69,
+        8
+      ],
+      [
+        -69,
+        30
+      ],
+      [
+        -69,
+        51
+      ]
+    ],
+    [
+      [
+        18,
+        -61
+      ],
+      [
+        40,
+        -61
+      ],
+      [
+        65,
+        -61
+      ],
+      [
+        99,
+        -57
+      ],
+      [
+        97,
+        -31
+      ],
+      [
+        97,
+        -4
+      ],
+      [
+        97,
+        22
+      ],
+      [
+        97,
+        47
+      ]
+    ]
+  ],
+  "buildId": "v3-roads2-20261205"
 }

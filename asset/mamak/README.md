@@ -1,14 +1,16 @@
 # Malaysia 2
 
+Kyle's simulation is connected to these assets. Open `?scene=world&people=10&kyle=1` to run fresh offline KLCity decisions and original dialogue through the physical walking and shuttle system. See [KYLE_INTEGRATION.md](KYLE_INTEGRATION.md) for setup, saved model-run playback, layout compatibility and tests.
+
 Run `npm install` and `npm start` here, then open http://127.0.0.1:4317/?scene=world. This is the shared asset viewer; it is not embedded in the Next.js app yet.
 
-The boxed world has two walkable banks separated by a river. There is no road or walking bridge. One bidirectional shuttle carries residents between West Quay / Jeti Barat and East Quay / Jeti Timur. Roads, pavement paths, plot entrances, low platforms and access ramps follow `../outdoor/city-plan.json`.
+The boxed world has two walkable banks separated by a river. There is no road or walking bridge. One bidirectional shuttle carries residents between West Quay / Jeti Barat and East Quay / Jeti Timur. The viewer uses `../outdoor/city-plan-built.json`, saved alongside the exported models, so an unbuilt `city-plan.json` draft cannot misalign the scenery and movement.
 
 Click a building to enter its room, a stop to watch the platform, or the shuttle to see its interior. The city, platform and train views share one continuous simulation in the tab. The same passengers board, ride and alight. People walk to their destinations, visit venues, and stroll in the park. Staff and regular customers keep venue interiors occupied. English/Malay speech bubbles are scripted.
 
-Controls include full map, west/east bank views, follow shuttle, pause, people, speech, orbit and 1x/2x/4x speed. The city defaults to a full-width map; open Controls / Kawalan for the panel. The review page at /venues/review.html shows all twenty planned exteriors and interiors.
+Controls include full map, west/east bank views, follow shuttle, pause, people, speech, orbit and 1x/2x/4x/8x/16x speed. The city defaults to a full-width map; open Controls / Kawalan for the panel. The review page at /venues/review.html shows all twenty planned exteriors and interiors.
 
-The ten display identities and canonical venue IDs come from Kyle's synthetic fixtures and KLCity model. The optional **Kyle offline schedule** applies five exported KLCity decision ticks, three simulated minutes apart. It makes no GPT/API calls. `CitySimulation.applyKyleTick` accepts Kyle's actual `agents: [{persona_id, location}]` tick format and routes those intentions physically instead of changing venue instantly. The viewer is not connected to a live model service.
+The ten display identities and canonical venue IDs come from Kyle's synthetic fixtures and KLCity model. **Connect Kyle simulation** loads fresh decisions and original dialogue from Kyle's Python engine, or a completed saved synthetic run. Each tick waits for actual arrival and conversation playback before advancing. The default is offline and makes no GPT calls. See `KYLE_INTEGRATION.md` for the Python setup and saved model-run option.
 
 Performance: one static world export with 103 material batches and 221,870 triangles; active interiors load on demand; shared civilian fabric texture, cloned rigs, WebP scene textures, capped city pixel ratio, no world shadows, and a 30 fps render target. The FPS/draw-call counter reports actual runtime values. Counts vary with camera and visible people.
 

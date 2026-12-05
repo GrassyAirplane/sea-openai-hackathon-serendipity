@@ -1,0 +1,1 @@
+Original generated material: seamless top-down PSX pixel asphalt inspired by rain-worn Malaysian roads. Charcoal grey aggregate, restrained pixel palette, subtle repair patches and cracks. No markings, objects, text, curb or directional shadows. Whole-image repeating UVs, nearest filtering; compressed into the world GLB. This is a generated material, not an operator photograph.
