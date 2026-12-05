@@ -1,0 +1,322 @@
+[
+  {
+    "id": "aina",
+    "name": "Aina",
+    "is_real_user": false,
+    "age": 28,
+    "gender": "woman",
+    "seeking": [
+      "woman"
+    ],
+    "bio": "Aina draws old kopitiam signs over breakfast.",
+    "values": [
+      "curiosity",
+      "kindness"
+    ],
+    "interests": [
+      "sketching",
+      "coffee",
+      "books"
+    ],
+    "humour": "dry",
+    "conversation_style": "asks about tiny details",
+    "deal_breakers": [],
+    "daily_rhythm": "early riser",
+    "answers": {},
+    "consent_share": [
+      "name",
+      "interests"
+    ],
+    "feedback_notes": [],
+    "relationship_goal": "life_partner",
+    "matching_opt_in": true
+  },
+  {
+    "id": "mei",
+    "name": "Mei",
+    "is_real_user": false,
+    "age": 31,
+    "gender": "woman",
+    "seeking": [
+      "woman"
+    ],
+    "bio": "Mei trades annotated novels at a PJ book swap.",
+    "values": [
+      "curiosity",
+      "patience"
+    ],
+    "interests": [
+      "books",
+      "poetry",
+      "coffee"
+    ],
+    "humour": "wordplay",
+    "conversation_style": "takes time before replying",
+    "deal_breakers": [],
+    "daily_rhythm": "night owl",
+    "answers": {},
+    "consent_share": [
+      "name",
+      "interests"
+    ],
+    "feedback_notes": [],
+    "relationship_goal": "life_partner",
+    "matching_opt_in": true
+  },
+  {
+    "id": "dev",
+    "name": "Dev",
+    "is_real_user": false,
+    "age": 27,
+    "gender": "man",
+    "seeking": [
+      "man"
+    ],
+    "bio": "Dev stops his KLCC training watch for kingfishers.",
+    "values": [
+      "curiosity",
+      "creativity"
+    ],
+    "interests": [
+      "running",
+      "coffee",
+      "birds"
+    ],
+    "humour": "playful",
+    "conversation_style": "starts with a question",
+    "deal_breakers": [],
+    "daily_rhythm": "early riser",
+    "answers": {},
+    "consent_share": [
+      "name",
+      "interests"
+    ],
+    "feedback_notes": [],
+    "relationship_goal": "life_partner",
+    "matching_opt_in": true
+  },
+  {
+    "id": "hafiz",
+    "name": "Hafiz",
+    "is_real_user": false,
+    "age": 30,
+    "gender": "man",
+    "seeking": [
+      "man"
+    ],
+    "bio": "Hafiz keeps a photo diary of birds along the Klang River.",
+    "values": [
+      "curiosity",
+      "kindness"
+    ],
+    "interests": [
+      "photography",
+      "birds",
+      "running"
+    ],
+    "humour": "deadpan",
+    "conversation_style": "shares a story then listens",
+    "deal_breakers": [],
+    "daily_rhythm": "night owl",
+    "answers": {},
+    "consent_share": [
+      "name",
+      "interests"
+    ],
+    "feedback_notes": [],
+    "relationship_goal": "life_partner",
+    "matching_opt_in": true
+  },
+  {
+    "id": "priya",
+    "name": "Priya",
+    "is_real_user": false,
+    "age": 29,
+    "gender": "woman",
+    "seeking": [
+      "man"
+    ],
+    "bio": "Priya plays keys at a Sunday jam in Bangsar.",
+    "values": [
+      "curiosity",
+      "patience"
+    ],
+    "interests": [
+      "music",
+      "jazz",
+      "books"
+    ],
+    "humour": "wry",
+    "conversation_style": "likes an enthusiastic tangent",
+    "deal_breakers": [],
+    "daily_rhythm": "early riser",
+    "answers": {},
+    "consent_share": [
+      "name",
+      "interests"
+    ],
+    "feedback_notes": [],
+    "relationship_goal": "life_partner",
+    "matching_opt_in": true
+  },
+  {
+    "id": "jin",
+    "name": "Jin",
+    "is_real_user": false,
+    "age": 32,
+    "gender": "man",
+    "seeking": [
+      "woman"
+    ],
+    "bio": "Jin plans supper stops around the last jazz set.",
+    "values": [
+      "curiosity",
+      "creativity"
+    ],
+    "interests": [
+      "food",
+      "jazz",
+      "coffee"
+    ],
+    "humour": "gentle",
+    "conversation_style": "lets a pause breathe",
+    "deal_breakers": [],
+    "daily_rhythm": "night owl",
+    "answers": {},
+    "consent_share": [
+      "name",
+      "interests"
+    ],
+    "feedback_notes": [],
+    "relationship_goal": "life_partner",
+    "matching_opt_in": true
+  },
+  {
+    "id": "farah",
+    "name": "Farah",
+    "is_real_user": false,
+    "age": 26,
+    "gender": "woman",
+    "seeking": [
+      "man"
+    ],
+    "bio": "Farah brings a sketchbook to Chow Kit on Saturdays.",
+    "values": [
+      "curiosity",
+      "kindness"
+    ],
+    "interests": [
+      "poetry",
+      "sketching",
+      "food"
+    ],
+    "humour": "puns",
+    "conversation_style": "builds on another person's story",
+    "deal_breakers": [],
+    "daily_rhythm": "early riser",
+    "answers": {},
+    "consent_share": [
+      "name",
+      "interests"
+    ],
+    "feedback_notes": [],
+    "relationship_goal": "life_partner",
+    "matching_opt_in": true
+  },
+  {
+    "id": "arun",
+    "name": "Arun",
+    "is_real_user": false,
+    "age": 30,
+    "gender": "man",
+    "seeking": [
+      "woman"
+    ],
+    "bio": "Arun photographs Brickfields family recipes for his nieces.",
+    "values": [
+      "curiosity",
+      "patience"
+    ],
+    "interests": [
+      "food",
+      "photography",
+      "books"
+    ],
+    "humour": "dry",
+    "conversation_style": "asks follow-up questions",
+    "deal_breakers": [],
+    "daily_rhythm": "night owl",
+    "answers": {},
+    "consent_share": [
+      "name",
+      "interests"
+    ],
+    "feedback_notes": [],
+    "relationship_goal": "life_partner",
+    "matching_opt_in": true
+  },
+  {
+    "id": "sam",
+    "name": "Sam",
+    "is_real_user": false,
+    "age": 28,
+    "gender": "nonbinary",
+    "seeking": [
+      "nonbinary"
+    ],
+    "bio": "Sam collects running playlists on the Ampang line.",
+    "values": [
+      "curiosity",
+      "creativity"
+    ],
+    "interests": [
+      "running",
+      "music",
+      "coffee"
+    ],
+    "humour": "silly",
+    "conversation_style": "offers small challenges",
+    "deal_breakers": [],
+    "daily_rhythm": "early riser",
+    "answers": {},
+    "consent_share": [
+      "name",
+      "interests"
+    ],
+    "feedback_notes": [],
+    "relationship_goal": "life_partner",
+    "matching_opt_in": true
+  },
+  {
+    "id": "ren",
+    "name": "Ren",
+    "is_real_user": false,
+    "age": 29,
+    "gender": "nonbinary",
+    "seeking": [
+      "nonbinary"
+    ],
+    "bio": "Ren draws the crowd between sets at KL gigs.",
+    "values": [
+      "curiosity",
+      "kindness"
+    ],
+    "interests": [
+      "jazz",
+      "coffee",
+      "sketching"
+    ],
+    "humour": "observational",
+    "conversation_style": "notices what others miss",
+    "deal_breakers": [],
+    "daily_rhythm": "night owl",
+    "answers": {},
+    "consent_share": [
+      "name",
+      "interests"
+    ],
+    "feedback_notes": [],
+    "relationship_goal": "life_partner",
+    "matching_opt_in": true
+  }
+]

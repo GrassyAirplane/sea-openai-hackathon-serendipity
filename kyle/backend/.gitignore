@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+/.env
+/app/api/.env
+data/runs/*
+!data/runs/demo_run/
+
+data/private-intake/
+!data/runs/test/
+!data/runs/actual/
+data/runs/test/*
+data/runs/actual/*
+!data/runs/test/.gitkeep
+!data/runs/actual/.gitkeep
