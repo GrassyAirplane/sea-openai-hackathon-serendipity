@@ -12,6 +12,7 @@ import re
 import secrets
 import sqlite3
 from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 from ..gpt_city import GPTCity
@@ -23,6 +24,7 @@ from ..run_logs import RUN_TYPES, run_path
 from ..season import simulate
 from ..worldbox import DATA
 from . import interview as interview_chat
+from .connections import Connections, LinkError, handle_page
 from .team import agent_context, approved_brief, require, strings
 
 
@@ -66,10 +68,11 @@ def make_profile(pid, interview, signals, confirmed, brief=None, context=None):
 
 
 class Intake:
-    def __init__(self, db, model_factory=ResponsesModel, *, runs_root=None):
+    def __init__(self, db, model_factory=ResponsesModel, *, runs_root=None, origin="http://127.0.0.1:8767"):
         self.db = db
         self.model_factory = model_factory
         self.runs_root = runs_root
+        self.connections = Connections(db, origin)
         db.execute("""CREATE TABLE IF NOT EXISTS profiles
             (id TEXT PRIMARY KEY, interview TEXT, signals TEXT NOT NULL, revision TEXT NOT NULL,
              confirmed INTEGER NOT NULL, updated TEXT NOT NULL)""")
@@ -84,6 +87,9 @@ class Intake:
                     db.execute(f"ALTER TABLE profiles ADD COLUMN {column} TEXT")
 
     def dispatch(self, method, path, payload):
+        grant = re.fullmatch(r"/v1/profiles/([a-zA-Z0-9_-]{1,64})/connection-link", path)
+        if grant and method == "POST":
+            return self.connections.invite(grant[1])
         if path == "/v1/interview/chat" and method == "POST":
             return interview_chat.chat(payload)
         if path == "/v1/runs" and method == "POST":
@@ -125,6 +131,7 @@ class Intake:
             return draft()
         if method == "DELETE" and part is None:
             with self.db:
+                self.connections.forget(pid)
                 self.db.execute("DELETE FROM profiles WHERE id=?", (pid,))
             return {"deleted": True}
         if method == "PUT" and part == "interview":
@@ -259,7 +266,13 @@ class Intake:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8767)
+    parser.add_argument("--connections-origin", help="Registered HTTPS origin for the Connections page behind a TLS proxy")
     args = parser.parse_args()
+    if args.connections_origin:
+        origin = urlsplit(args.connections_origin)
+        if (origin.scheme != "https" or not origin.hostname or origin.username is not None
+                or origin.password is not None or origin.path not in ("", "/") or origin.query or origin.fragment):
+            parser.error("--connections-origin must be an HTTPS origin without a path, credentials, query or fragment")
     os.umask(0o077)
     interview_chat.ensure_env()
     folder = DATA / "private-intake"
@@ -274,6 +287,8 @@ def main():
 
     class Handler(BaseHTTPRequestHandler):
         def handle_request(self):
+            if self.path.split("?", 1)[0].split("/")[:2] == ["", "connections"]:
+                return handle_page(self, api.connections)
             if not hmac.compare_digest(self.headers.get("Authorization", "").encode(), ("Bearer " + token).encode()):
                 self.send_error(401)
                 return
@@ -288,6 +303,8 @@ def main():
                     require(isinstance(payload, dict), "Expected a JSON object")
                 result = api.dispatch(self.command, self.path, payload)
                 status = 200
+            except LinkError as exc:
+                result, status = {"error": str(exc)}, exc.status
             except ModelError as exc:
                 result, status = {"error": str(exc)}, exc.status
                 if hasattr(exc, "run_id"):
@@ -308,6 +325,7 @@ def main():
             pass  # URLs include resident IDs.
 
     with HTTPServer(("127.0.0.1", args.port), Handler) as server:
+        api.connections.origin = (args.connections_origin or f"http://127.0.0.1:{server.server_port}").rstrip("/")
         print(f"Intake API: http://127.0.0.1:{server.server_port}/v1", flush=True)
         server.serve_forever()
 
