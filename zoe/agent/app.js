@@ -5,9 +5,16 @@ let timer;
 let recognition;
 let waiting = false;
 let activeSpeech;
+let elevenLabs = false;
 let revealTimers = [];
 let microphonePaused = false;
 let listenRetry;
+const ANSWER_PAUSE_MS = 4000;
+let answerPause;
+let voiceTranscript = [];
+let interimTranscript = '';
+let answerFlush;
+let flushingAnswer = false;
 let emptyTurns = 0;
 let draftBrief;
 let camera;
@@ -15,7 +22,7 @@ let cameraRequest = 0;
 let selfie;
 function cupidState(state) {
   $('cupid-stage').dataset.state = state;
-  $('cupid-state').textContent = { idle: 'Take your time', speaking: 'Cupid is speaking', listening: 'Cupid is listening', thinking: 'Cupid is taking a moment' }[state];
+  $('cupid-state').textContent = { idle: 'Take your time', speaking: 'Cupid is speaking', listening: 'Cupid is listening', thinking: 'Cupid is thinking', preparing: 'Cupid is about to speak' }[state];
 }
 function finishReveal() {
   revealTimers.forEach(clearTimeout);
@@ -31,9 +38,13 @@ function startReveal() {
 }
 function stopSpeech() {
   finishReveal();
+  $('question').querySelector('.cupid-word[data-spoken]')?.removeAttribute('data-spoken');
+  const speech = activeSpeech;
   activeSpeech = undefined;
+  speech?.controller?.abort();
+  speech?.audio?.pause();
   window.speechSynthesis?.cancel();
-  if ($('cupid-stage').dataset.state === 'speaking') cupidState('idle');
+  if (speech) cupidState('idle');
 }
 function showComposer(visible) {
   $('composer').hidden = !visible;
@@ -47,11 +58,14 @@ $('type').onclick = () => {
 const Recognizer = window.SpeechRecognition || window.webkitSpeechRecognition;
 $('mic').disabled = !Recognizer;
 $('read').disabled = !window.speechSynthesis;
-if (!Recognizer) $('mic').hidden = true;
+if (!Recognizer) $('mic').hidden = $('done-speaking').hidden = true;
 const report = message => { $('error').textContent = message; };
-async function api(path, payload) {
+async function api(path, payload, options = {}) {
   const response = await fetch('/api/' + path, payload === undefined ? undefined : {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options.headers },
+    body: JSON.stringify(payload),
+    signal: options.signal
   });
   const result = await response.json();
   if (!response.ok) throw new Error(result.error);
@@ -87,15 +101,12 @@ $('save-guide').onclick = action($('save-guide'), async () => {
   await api('guide', { guide: $('guide').value });
   $('status').textContent = 'Question guide saved.';
 });
-function speak() {
+async function speak() {
   const caption = $('question');
   const text = caption.getAttribute('aria-label');
   if (!text) return;
   stopListening();
   stopSpeech();
-  if (!window.speechSynthesis) { resumeListening(); return; }
-
-  const speech = new SpeechSynthesisUtterance(text);
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     caption.replaceChildren(...Array.from(text.matchAll(/\S+|\s+/g), match => {
       if (!match[0].trim()) return document.createTextNode(match[0]);
@@ -108,6 +119,63 @@ function speak() {
     }));
   }
 
+  if (elevenLabs && session) {
+    const playback = { controller: new AbortController() };
+    activeSpeech = playback;
+    finishReveal();
+    cupidState('preparing');
+    try {
+      const { audio_base64, alignment } = await api('speech', { id: session.id, question: text }, {
+        signal: playback.controller.signal,
+        headers: { 'X-Fieldwork-Voice': '1' }
+      });
+      if (activeSpeech !== playback) return;
+      const audio = new Audio('data:audio/mpeg;base64,' + audio_base64);
+      playback.audio = audio;
+      const words = [...caption.querySelectorAll('.cupid-word')];
+      const times = alignment?.characters?.join('') === text ? alignment.character_start_times_seconds : null;
+      let next = 0;
+      const fallback = () => {
+        if (activeSpeech !== playback) return;
+        stopSpeech();
+        report('ElevenLabs is unavailable. Using the browser voice.');
+        speakInBrowser(text, caption);
+      };
+      audio.addEventListener('error', fallback, { once: true });
+      audio.addEventListener('ended', () => {
+        if (activeSpeech !== playback) return;
+        stopSpeech();
+        resumeListening();
+      }, { once: true });
+      audio.addEventListener('timeupdate', () => {
+        if (activeSpeech !== playback || !times) return;
+        const previous = next;
+        while (words[next] && times[Number(words[next].dataset.offset)] <= audio.currentTime) next++;
+        if (next > previous) {
+          words[previous - 1]?.removeAttribute('data-spoken');
+          words[next - 1].dataset.spoken = 'true';
+        }
+      });
+      await audio.play();
+      if (activeSpeech !== playback) return;
+      cupidState('speaking');
+      return;
+    } catch {
+      if (activeSpeech !== playback) return;
+      stopSpeech();
+      report('ElevenLabs is unavailable. Using the browser voice.');
+    }
+  }
+  speakInBrowser(text, caption);
+}
+function speakInBrowser(text, caption) {
+  if (!window.speechSynthesis) {
+    finishReveal();
+    cupidState('idle');
+    resumeListening();
+    return;
+  }
+  const speech = new SpeechSynthesisUtterance(text);
   activeSpeech = speech;
   let startedReveal = false;
   const reveal = () => {
@@ -159,6 +227,12 @@ $('start').onclick = action($('start'), async () => {
 });
 function stopListening() {
   clearTimeout(listenRetry);
+  clearTimeout(answerPause);
+  answerPause = undefined;
+  clearTimeout(answerFlush);
+  flushingAnswer = false;
+  voiceTranscript = [];
+  interimTranscript = '';
   const current = recognition;
   recognition = undefined;
   current?.abort();
@@ -170,6 +244,37 @@ function pauseMicrophone() {
   $('mic').setAttribute('aria-pressed', 'true');
   stopListening();
 }
+function submitVoiceTranscript() {
+  const answer = [...voiceTranscript, interimTranscript].filter(Boolean).join(' ').slice(0, 4000);
+  stopListening();
+  if (answer) {
+    void sendVoiceAnswer(answer);
+  } else {
+    report('No speech was transcribed. Try speaking again or type your answer.');
+    resumeListening();
+  }
+}
+
+function finishVoiceAnswer() {
+  if (flushingAnswer || waiting || activeSpeech || microphonePaused) return;
+  clearTimeout(listenRetry);
+  clearTimeout(answerPause);
+  if (!recognition) return submitVoiceTranscript();
+  flushingAnswer = true;
+  // Give Chrome a chance to finalize its last partial result.
+  answerFlush = setTimeout(submitVoiceTranscript, 1200);
+  try { recognition.stop(); }
+  catch { submitVoiceTranscript(); }
+}
+
+function waitForAnswerPause() {
+  if (flushingAnswer) return;
+  clearTimeout(answerPause);
+  answerPause = setTimeout(finishVoiceAnswer, ANSWER_PAUSE_MS);
+}
+
+$('done-speaking').onclick = finishVoiceAnswer;
+
 function resumeListening() {
   clearTimeout(listenRetry);
   if (!Recognizer || microphonePaused || waiting || recognition || activeSpeech ||
@@ -179,16 +284,36 @@ function resumeListening() {
   const current = new Recognizer();
   recognition = current;
   current.lang = document.documentElement.lang || 'en';
-  current.continuous = false;
-  let answer = '';
+  current.continuous = true;
+  current.interimResults = true;
+  let lastFinalResult = -1;
   current.onstart = () => {
     if (recognition === current) cupidState('listening');
   };
+  current.onspeechstart = current.onspeechend = () => {
+    if (recognition === current && !answerPause) waitForAnswerPause();
+  };
   current.onresult = event => {
     if (recognition !== current) return;
-    for (let index = event.resultIndex; index < event.results.length; index++) {
-      if (event.results[index].isFinal === false) continue;
-      answer += ' ' + event.results[index][0].transcript.trim();
+    const previousLength = voiceTranscript.length;
+    const previousPartial = interimTranscript;
+    const partial = [];
+    for (let index = lastFinalResult + 1; index < event.results.length; index++) {
+      const result = event.results[index];
+      const text = result[0].transcript.trim();
+      if (result.isFinal === false) {
+        if (text) partial.push(text);
+        continue;
+      }
+      lastFinalResult = index;
+      if (text) {
+        voiceTranscript.push(text);
+        emptyTurns = 0;
+      }
+    }
+    interimTranscript = partial.join(' ');
+    if (previousLength !== voiceTranscript.length || previousPartial !== interimTranscript) {
+      waitForAnswerPause();
     }
   };
   current.onerror = event => {
@@ -200,10 +325,16 @@ function resumeListening() {
     if (recognition !== current) return;
     recognition = undefined;
     cupidState('idle');
-    if (answer.trim()) {
-      emptyTurns = 0;
-      void sendVoiceAnswer(answer.trim().slice(0, 4000));
+    if (flushingAnswer) return submitVoiceTranscript();
+    if (interimTranscript) voiceTranscript.push(interimTranscript);
+    interimTranscript = '';
+    if (voiceTranscript.length) {
+      // Some browsers close recognition early. Reopen it while the answer is settling.
+      if (!answerPause) waitForAnswerPause();
+      listenRetry = setTimeout(resumeListening, 100);
     } else {
+      clearTimeout(answerPause);
+      answerPause = undefined;
       emptyTurns++;
       if (emptyTurns < 12) listenRetry = setTimeout(resumeListening, 350);
       else pauseMicrophone();
@@ -338,11 +469,12 @@ async function turn(answer) {
   cupidState('thinking');
   let result;
   try { result = await api('turn', { id: session.id, answer }); }
-  finally { cupidState('idle'); }
+  catch (error) { cupidState('idle'); throw error; }
   $('answer').value = '';
   showComposer(false);
   if (result.question) question(result.question);
   else {
+    cupidState('idle');
     $('send').disabled = true;
     $('skip').disabled = true;
     await review();
@@ -365,6 +497,9 @@ $('approve').onclick = action($('approve'), async () => {
 });
 try {
   const config = await api('guide');
+  elevenLabs = config.elevenLabs === true;
+  $('read').disabled = !elevenLabs && !window.speechSynthesis;
+  $('voice-disclosure').hidden = !elevenLabs;
   $('guide').value = config.guide;
   $('status').textContent = config.provider === 'kyle' ? 'Adaptive AI · Kyle API' : config.useAI ? 'Adaptive AI mode' : 'Local demo mode · add an OpenAI API key for adaptive AI';
 } catch (error) { report(error.message); }

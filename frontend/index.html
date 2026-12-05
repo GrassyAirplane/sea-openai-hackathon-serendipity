@@ -17,6 +17,7 @@
   <div id="welcome">
     <h1 class="cupid-display">Let’s start with you.</h1>
     <label><input id="consent" type="checkbox"> I’m 18 or older and agree to use my answers to draft a matchmaking brief.</label>
+    <p id="voice-disclosure" hidden>Cupid’s questions are sent to ElevenLabs to generate speech.</p>
     <button id="start" class="primary">Begin with Cupid</button>
   </div>
   <div id="conversation" hidden>
@@ -26,6 +27,7 @@
     <form id="turn">
       <div class="actions">
         <button id="mic" aria-pressed="false" type="button">Pause microphone</button>
+        <button id="done-speaking" type="button">Done speaking</button>
         <button id="type" type="button" aria-controls="composer" aria-expanded="false">Type instead</button>
       </div>
       <div id="composer" hidden>

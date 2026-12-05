@@ -36,7 +36,12 @@ try {
    speechSynthesis.speak = item => { testSpeech.push(item.text); window.testUtterance = item; item.onstart?.(); };
    window.SpeechRecognition = class {
      start() { window.testRecognition = this; this.onstart?.(); }
-     stop() {}
+     stop() {
+       if (this.pendingText) {
+         this.onresult?.({resultIndex:0,results:[[{transcript:this.pendingText}]]});
+       }
+       this.onend?.();
+     }
      abort() {}
    };
  `});
@@ -72,7 +77,11 @@ try {
  assert.equal(await wait('window.innerWidth === 390 && document.documentElement.scrollWidth <= 390'),true);
  await evalJs("window.testUtterance.onend()");
  assert.equal(await wait("document.querySelector('#cupid-stage').dataset.state === 'listening'"),true);
- await evalJs("window.testRecognition.onresult({resultIndex:0,results:[[{transcript:'I must stay close to family'}]]}); window.testRecognition.onend()");
+ await evalJs("window.firstRecognition = window.testRecognition; window.testRecognition.onresult({resultIndex:0,results:[[{transcript:'I must stay close'}]]}); window.testRecognition.onend()");
+ assert.equal(await wait('window.testRecognition !== window.firstRecognition'),true);
+ assert.equal(await evalJs('testSpeech.length'),1);
+ await evalJs("window.testRecognition.pendingText = 'to family'; window.testRecognition.onspeechend(); window.testRecognition.onspeechstart()");
+ assert.equal(await evalJs('testSpeech.length'),1);
 
  assert.equal(await wait(live ? 'testSpeech.length >= 2 && testSpeech[1] !== testSpeech[0]' : "document.querySelector('#question').textContent.includes('rule out')"),true);
  await evalJs("window.testUtterance.onend()");
