@@ -12,6 +12,15 @@ const json=(data:unknown,status=200)=>Response.json(data,{status,headers:{'cache
 export async function mockBackend(request:NextRequest,route:string):Promise<Response>{
  let body:Record<string,unknown>={};
  if(!['GET','HEAD'].includes(request.method)){try{body=await request.json()}catch{return json({error:'Enter a valid request.'},400)}}
+ if(route==='/api/plans/question')return json({question:'What would make a first meeting feel most like you?',context:'',options:['A quiet conversation','Something playful to do','A little adventure'],mode:'demo'});
+ if(route==='/api/plans'){
+  const opening=body.opening&&typeof body.opening==='object'?body.opening as Record<string,unknown>:{};
+  const daily=body.daily&&typeof body.daily==='object'?body.daily as Record<string,unknown>:{};
+  const memories=Array.isArray(body.memories)?body.memories:[];
+  const evidence=String(body.quickAnswer||memories.find(m=>m&&typeof m.label==='string')?.label||daily.activity||'').slice(0,250);
+  return json({mode:'demo',plan:{title:'A little time to connect',description:daily.activity?'Start with a short, relaxed '+String(daily.activity).slice(0,100)+' together.':'Start with a short conversation and see what comes naturally.',venue:String(opening.venue_name||'Choose a place together').slice(0,350),when:String(opening.time||'Agree a time together').slice(0,350),reason:evidence?'You shared: “'+evidence+'”':'A simple starting point while SIA gets to know you.',conversationStarter:evidence?'What do you enjoy most about “'+evidence.slice(0,130)+'”?':'What has been a good part of your week?'}});
+ }
+ if(route==='/api/avatars'||route.startsWith('/api/avatars/'))return json({jobId:typeof body.id==='string'?body.id:route.split('/').pop(),status:'representative',source:'demo',error:'Demo mode uses a representative character. No photo is uploaded or likeness generated.'});
  if(route==='/api/sia/guide')return json({guide:'Ask one short question at a time. Preserve the person’s own words.',useAI:false,elevenLabs:false,provider:'demo',mode:'demo'});
  if(route==='/api/demo/speech'||route==='/api/sia/speech')return json({error:'Use browser speech in demo mode.'},503);
  if(route==='/api/sia/start'){

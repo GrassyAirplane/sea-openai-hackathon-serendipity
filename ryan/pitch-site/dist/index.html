@@ -15,8 +15,10 @@
 .finale .signature{margin-top:1.5rem;color:#dbbd8b;font-size:1rem;font-weight:650;letter-spacing:.05em}
 .presenting #next .wrap{min-height:calc(100svh - 15rem)}
 .match-choice{margin-top:1rem;padding-left:1rem;border-left:2px solid var(--accent)}
-.faq-link{margin-top:1.5rem}
-.presenting .faq-link{display:none}
+.header-faq{align-self:center;font-size:.9rem;text-underline-offset:.2em;margin-inline-end:.45rem}
+.closing-notes p:first-child{margin-top:0}
+.presenting .closing-cue{display:none}
+@media(max-width:450px){.topin{flex-wrap:wrap;gap:4px 10px;padding-block:6px}.actions{gap:6px}.actions button{font-size:.79rem;padding:.45rem .6rem}.header-faq{margin-inline-end:0}}
 #judge-faq{width:min(48rem,94vw);max-height:85svh;padding:0;overflow:hidden}
 #judge-faq[open]{display:flex;flex-direction:column}
 .faq-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.5rem;border-bottom:1px solid var(--line)}
@@ -27,7 +29,7 @@
 .faq-body details p{margin:0 0 .9rem;max-width:65ch}
 .faq-body details a{display:inline-block;margin-bottom:1rem}
 </style></head>
-<body><header class="top"><div class="topin"><a class="logo" href="#overview"><i aria-hidden="true">✳</i>Serendipity</a><nav class="nav" aria-label="Pitch sections"><a href="#interview">Sia</a><a href="#process">How it works</a><a href="#world">Worldbox</a><a href="#demo">Demo</a></nav><div class="actions"><button id="edit">Edit pitch</button><button class="primary" id="present">Present</button></div></div></header>
+<body><header class="top"><div class="topin"><a class="logo" href="#overview"><i aria-hidden="true">✳</i>Serendipity</a><nav class="nav" aria-label="Pitch sections"><a href="#interview">Sia</a><a href="#process">How it works</a><a href="#world">Worldbox</a><a href="#demo">Demo</a></nav><div class="actions"><a class="header-faq" id="faq-link" href="#judge-faq" aria-haspopup="dialog" aria-controls="judge-faq">FAQ</a><button id="edit">Edit pitch</button><button class="primary" id="present">Present</button></div></div></header>
 <main>
 <section class="panel" id="overview"><div class="wrap hero"><div><p class="pre" data-edit="place">Kuala Lumpur Worldbox</p><h1 data-edit="hero">Dating is broken.</h1><p class="lead" data-edit="intro">Think of someone you found attractive only after you got to know them. Would you have swiped right on their photo?</p><p class="lead" data-edit="flip">Now flip it. Think of a great photo that got you to say yes. What could it tell you about whether you’d want a second date?</p><p class="lead"><strong data-edit="sia-intro">Meet Sia, our AI matchmaker agent.</strong></p><p data-edit="handoff">Let’s follow one introduction she proposes and see whether you’d take it.</p><a class="btn primary" id="hero-demo" href="#demo" target="_blank" rel="noopener noreferrer">Open Sia demo</a></div>
 <figure class="hero-fig"><div class="scene"><img id="scene-img" alt="Isometric model of a Malaysian mamak restaurant"><div class="switch" aria-label="Worldbox scenes"><button data-scene="mamak" aria-pressed="true">Mamak</button><button data-scene="mrt" aria-pressed="false">MRT station</button></div></div><figcaption class="figcap"><b id="scene-caption">A mamak in the Worldbox</b><span>Prototype environment</span></figcaption></figure></div></section>
@@ -40,13 +42,13 @@
 <li><h3 data-edit="s4">Run the Worldbox</h3><p data-edit="d4">Agents meet in a simulated Kuala Lumpur. Their conversations surface shared interests and help estimate affinity.</p></li>
 <li><h3 data-edit="s5">Propose a match</h3><p data-edit="d5">Each person gets a reason to meet. In the proposed introduction, they can see a photo the other person chose to share and privately accept or pass. Chemistry is theirs to discover.</p></li></ol></div></section>
 <section class="panel chapter example" id="world"><div class="wrap split"><div><p class="pre">Illustrative encounter</p><h2 data-edit="world-title">Tea after the encore</h2><p class="lead" data-edit="scene-story">Two agents stop at a mamak after a gig. One mentions the encore. The other offers a song for the ride home.</p><h3 data-edit="reason-title">Sia’s proposed introduction</h3><p class="copy" data-edit="reason">“You keep a list of local gigs. They make post-show playlists. You both like time to talk after the encore. How about a Friday gig and teh tarik afterward?”</p><p class="match-choice" data-edit="match-choice">See the photo they’ve chosen to share. Decide privately whether you’d like to meet. Sia can explain why this evening might suit you both. Only you can say whether there’s a spark.</p></div><figure><img id="world-img" alt="Model of a train carriage in the Kuala Lumpur Worldbox"><figcaption class="figcap"><b data-edit="worldcap">Inside the Worldbox MRT</b><span>Prototype environment</span></figcaption></figure></div></section>
-<section class="panel chapter demo" id="demo"><div class="wrap split"><div><p class="pre">Live demo</p><h2 data-edit="demo-title">Follow one detail through the demo</h2></div><div><p class="lead" data-edit="democopy">Follow one detail through the demo. Imagine someone says, “My favorite part of a gig is getting tea afterward and talking about the set.” Watch how that detail shapes the introduction.</p><a id="demo-link" class="btn primary" target="_blank" rel="noopener noreferrer">Open Sia demo</a><p class="endnote" id="demo-note"></p>
-<details class="closing-notes">
-  <summary>Presenter notes for the closing</summary>
+<section class="panel chapter demo" id="demo" aria-label="Live demo and closing"><div class="wrap split">
+<div><a id="demo-link" class="btn primary" target="_blank" rel="noopener noreferrer">Open Sia demo</a><p class="endnote" id="demo-note"></p></div>
+<div class="closing-notes" role="group" aria-label="Presenter notes for the closing">
   <p data-edit="ignite-story">Imagine the gig is over. Two people Sia introduced are finishing their teh tarik. One asks, “Same time next Friday?” The other smiles. “I was hoping you’d ask.”</p>
   <p data-edit="ignite-bridge">We can’t guarantee chemistry. We can give two people a reason to meet and a place to start.</p>
-  <p><em>Pause, advance to the final screen, and read the closing line.</em></p>
-</details><button class="faq-link" type="button" data-open-faq aria-haspopup="dialog">Judge FAQ</button></div></div></section>
+  <p class="closing-cue"><em>Pause, advance to the final screen, and read the closing line.</em></p>
+</div></div></section>
 <section class="panel chapter dark finale" id="next" aria-labelledby="closing-line">
   <div class="wrap">
     <h2 id="closing-line" data-edit="ignite-line">The spark? That’s yours to ignite.</h2>
@@ -54,9 +56,9 @@
   </div>
 </section></main>
 <div id="tools" class="tools" hidden><small>Edit highlighted text</small><button id="settings">Demo link</button><button id="cancel">Cancel</button><button id="save" class="primary">Save edits</button><button id="download">Download HTML</button></div>
-<div id="pager" class="pager" hidden><button id="back">Previous</button><span id="count" aria-live="polite"></span><button id="forward">Next</button><button type="button" id="final-faq" data-open-faq aria-haspopup="dialog" hidden>Judge FAQ</button></div>
+<div id="pager" class="pager" hidden><button id="back">Previous</button><span id="count" aria-live="polite"></span><button id="forward">Next</button></div>
 <dialog id="judge-faq" aria-labelledby="faq-title">
-  <div class="faq-head"><h2 id="faq-title">Judge FAQ</h2><button id="close-faq" type="button" autofocus>Close</button></div>
+  <div class="faq-head"><h2 id="faq-title">FAQ</h2><button id="close-faq" type="button" autofocus>Close</button></div>
   <div class="faq-body">
     <h3>Attraction and compatibility</h3>
     <details>
@@ -176,10 +178,11 @@ by('edit').onclick=()=>{toggleEdit(true);message('Click highlighted text to edit
 by('save').onclick=()=>{const d=data();if(Object.values(d.text).some(v=>!v)){message('Fill in the empty text before saving.');return}saved=d;toggleEdit(false);apply(saved);try{localStorage.setItem(base.version,JSON.stringify(saved));message('Edits saved in this browser.')}catch{message('Local storage unavailable. Use Download HTML to keep a copy.')}};
 by('cancel').onclick=()=>{toggleEdit(false);apply(saved);message('Draft changes discarded.')};
 const faqDialog=by('judge-faq');
-all('[data-open-faq]').forEach(button=>button.addEventListener('click',()=>{
+by('faq-link').addEventListener('click',event=>{
+  event.preventDefault();
   faqDialog.showModal();
   faqDialog.querySelector('.faq-body').scrollTop=0;
-}));
+});
 by('close-faq').onclick=()=>faqDialog.close();
 by('settings').onclick=()=>{by('url').value=draftUrl;by('dialog').showModal()};
 by('dismiss').onclick=()=>by('dialog').close();
@@ -188,7 +191,7 @@ by('url').oninput=()=>by('url').setCustomValidity('');
 by('download').onclick=()=>{const draft=data();if(Object.values(draft.text).some(v=>!v)){message('Fill in empty text before exporting.');return}const root=document.documentElement.cloneNode(true);root.querySelector('body').className='';root.querySelectorAll('[contenteditable]').forEach(n=>n.removeAttribute('contenteditable'));root.querySelectorAll('.current').forEach(n=>n.classList.remove('current'));root.querySelectorAll('#tools,#pager,#toast').forEach(n=>n.hidden=true);root.querySelector('#defaults').textContent=JSON.stringify({...draft,version:'serendipity-'+Date.now()}).replace(/</g,'\\u003c');const u=URL.createObjectURL(new Blob(['<!doctype html>\n',root.outerHTML],{type:'text/html'}));const a=document.createElement('a');a.href=u;a.download='Serendipity.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),15000);message('Downloaded your editable website.')};
 function scene(id){const info=id==='mamak'?['A mamak in the Worldbox','Isometric model of a Malaysian mamak restaurant']:['Kuala Lumpur MRT station','Isometric model of a Malaysian MRT station'];by('scene-img').src=art[id];by('scene-img').alt=info[1];by('scene-caption').textContent=info[0];all('[data-scene]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.scene===id)))}
 all('[data-scene]').forEach(n=>n.onclick=()=>scene(n.dataset.scene));by('world-img').src=art.interior;scene('mamak');apply(saved);
-function go(n){chapter=Math.max(0,Math.min(panels.length-1,n));panels.forEach((p,i)=>p.classList.toggle('current',chapter===i));by('count').textContent=(chapter+1)+' / '+panels.length;by('back').disabled=chapter===0;by('forward').hidden=chapter===panels.length-1;by('final-faq').hidden=chapter!==panels.length-1;window.scrollTo({top:0,behavior:'instant'})}
+function go(n){chapter=Math.max(0,Math.min(panels.length-1,n));panels.forEach((p,i)=>p.classList.toggle('current',chapter===i));by('count').textContent=(chapter+1)+' / '+panels.length;by('back').disabled=chapter===0;by('forward').hidden=chapter===panels.length-1;window.scrollTo({top:0,behavior:'instant'})}
 function present(on){presenting=on;document.body.classList.toggle('presenting',on);by('pager').hidden=!on;by('present').textContent=on?'Exit presentation':'Present';if(on){go(0)}else{panels[chapter].scrollIntoView({behavior:'instant'})}}
 by('present').onclick=()=>present(!presenting);by('back').onclick=()=>go(chapter-1);by('forward').onclick=()=>go(chapter+1);
 document.addEventListener('keydown',e=>{if(!presenting||editing||by('judge-faq').open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='Escape')present(false);else if(['ArrowRight','PageDown','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(chapter+(['ArrowRight','PageDown'].includes(e.key)?1:-1))}});

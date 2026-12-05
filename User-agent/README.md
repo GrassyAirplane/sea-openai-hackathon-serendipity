@@ -7,7 +7,7 @@ The shared design contract for representing a person in Serendipity. This folder
 - [Context model](CONTEXT_MODEL.md): the information an agent can know, provenance, visibility, and lifetime.
 - [Collection and agent behavior](COLLECTION_AND_BEHAVIOR.md): how interviews, check-ins, connected sources, simulation, and feedback use that context.
 - [Synthetic example](example-context.json): a fictional snapshot illustrating the proposed shape; not real user data or a formal JSON Schema.
-- [Implementation plan](../euan/USER_AGENT_PLAN.md): Fable-reviewed sequencing and team integration proposals.
+- [Implementation plan](../euan/USER_AGENT_PLAN.md): reviewed sequencing and team integration proposals.
 
 ## Product definition
 

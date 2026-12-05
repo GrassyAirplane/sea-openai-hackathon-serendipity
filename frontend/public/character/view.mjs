@@ -13,7 +13,9 @@ const key = new THREE.DirectionalLight(0xffffff,3); key.position.set(3,5,5);scen
 const fill = new THREE.DirectionalLight(0xe3d5ff,2);fill.position.set(-4,3,1);scene.add(fill);
 let character, mixer, height=1.8;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-new GLTFLoader().load('/world-view/people/models/civilian_02.glb', gltf => {
+const requestedModel=new URLSearchParams(location.search).get('model');
+const modelUrl=requestedModel&&/^\/api\/avatars\/[0-9a-f-]{36}\/avatar\.glb$/.test(requestedModel)?requestedModel:'/world-view/people/models/civilian_02.glb';
+new GLTFLoader().load(modelUrl, gltf => {
  character = gltf.scene;
  const box = new THREE.Box3().setFromObject(character), center=box.getCenter(new THREE.Vector3());
  height = box.getSize(new THREE.Vector3()).y;
@@ -27,4 +29,6 @@ addEventListener('resize',resize);resize();
 const clock=new THREE.Clock();
 renderer.setAnimationLoop(()=>{const delta=Math.min(clock.getDelta(),.05);if(mixer&&!reducedMotion.matches)mixer.update(delta);renderer.render(scene,camera);});
 addEventListener('pagehide',()=>{renderer.setAnimationLoop(null);renderer.dispose();});
+
+
 
