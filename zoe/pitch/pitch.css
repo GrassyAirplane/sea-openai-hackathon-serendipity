@@ -1,9 +1,9 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   font-family: system-ui, sans-serif;
   background: #211b26;
-  color: #2c1c32;
-  --accent: #6c3e75;
+  color: #fff5fa;
+  --accent: #f1c5dd;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -23,12 +23,7 @@ body { margin: 0; }
   aspect-ratio: 16 / 9;
   container-type: inline-size;
   padding: min(6vw, 10.67svh);
-  background: radial-gradient(ellipse at 95% 5%, #f4d8e6, transparent 60%), #f8eff9;
-}
-.slide[data-slide="welcome"], .slide[data-slide="close"] {
   background: radial-gradient(ellipse at 95% 10%, #5b365b, transparent 64%), #2d2036;
-  color: #fff5fa;
-  --accent: #f1c5dd;
 }
 .phase {
   margin: 0 0 .75em;
@@ -106,14 +101,12 @@ figcaption { border-inline-start: 2px solid var(--accent); padding-inline-start:
   .art { max-height: 32cqi; margin-bottom: .75rem; }
 }
 
-.slide[data-slide="photo"] {
-  grid-template-columns: max-content minmax(0, 45%);
+.slide:is([data-slide="photo"], [data-slide="dating-apps"]) {
+  grid-template-columns: 1fr 1fr;
   column-gap: 4%;
-  justify-content: center;
   padding-inline: min(12vw, 21.33svh);
-  background: #211b26;
-  color: #fff5fa;
 }
+.slide[data-slide="photo"] .story { justify-self: end; }
 .slide[data-slide="photo"] h1 {
   font-size: clamp(2.2rem, 7.5cqi, 9rem);
 }
@@ -123,7 +116,7 @@ figcaption { border-inline-start: 2px solid var(--accent); padding-inline-start:
 .slide[data-slide="photo"] .signature {
   display: none;
 }
-.slide[data-slide="photo"] .feature {
+.slide:is([data-slide="photo"], [data-slide="dating-apps"]) .feature {
   justify-self: start;
   width: min(100%, 45cqi);
   padding: 1.3cqi 1.3cqi 3.4cqi;
@@ -131,23 +124,26 @@ figcaption { border-inline-start: 2px solid var(--accent); padding-inline-start:
   box-shadow: .5rem 1rem 2rem #0006;
   transform: rotate(4deg);
 }
-.slide[data-slide="photo"] .art {
+.slide:is([data-slide="photo"], [data-slide="dating-apps"]) .art {
   display: block;
   width: 100%;
+  aspect-ratio: 806 / 890;
   max-height: none;
   margin: 0;
 }
 @media (max-aspect-ratio: 1/1) {
-  .slide[data-slide="photo"] {
+  .slide:is([data-slide="photo"], [data-slide="dating-apps"]) {
     grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
     justify-items: center;
     gap: 1.25rem;
     padding-inline: 2rem;
     text-align: center;
   }
-  .slide[data-slide="photo"] .feature {
+  .slide[data-slide="photo"] .story { justify-self: center; }
+  .slide:is([data-slide="photo"], [data-slide="dating-apps"]) .feature {
     justify-self: center;
-    width: min(88%, 24rem);
+    width: min(70%, 15rem, 32svh);
     padding-bottom: 8%;
   }
 }
@@ -175,7 +171,7 @@ figcaption { border-inline-start: 2px solid var(--accent); padding-inline-start:
   .photo-notes li { transform-origin: center; }
 }
 
-.slide[data-slide="photo"] { cursor: pointer; }
+.slide:is([data-slide="photo"], [data-slide="dating-apps"]) { cursor: pointer; }
 .photo-notes li:not([data-revealed]) { visibility: hidden; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -185,6 +181,16 @@ figcaption { border-inline-start: 2px solid var(--accent); padding-inline-start:
   .photo-notes li[data-revealed] {
     animation: caption-arrival 220ms ease-out both;
   }
+  .slide[data-art-revealed] .feature {
+    animation: frown-reveal 620ms ease-out;
+  }
+}
+
+@keyframes frown-reveal {
+  0% { scale: 1; }
+  28% { scale: 1.12; box-shadow: 0 0 2.5rem #ef9bc873, .5rem 1rem 2rem #0006; }
+  65% { scale: 1.04; }
+  100% { scale: 1; }
 }
 
 @keyframes polaroid-arrival {
@@ -224,4 +230,99 @@ figcaption { border-inline-start: 2px solid var(--accent); padding-inline-start:
   width: 1.3em;
   height: 1.3em;
   background: #f1c5dd20;
+}
+
+.dating-apps { display: none; }
+.slide[data-slide="dating-apps"] .phase,
+.slide[data-slide="dating-apps"] .summary,
+.slide[data-slide="dating-apps"] figcaption,
+.slide[data-slide="dating-apps"] .signature {
+  display: none;
+}
+.slide[data-slide="dating-apps"] h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.slide[data-slide="dating-apps"] .story {
+  justify-self: center;
+  width: min(88%, 27cqi);
+}
+.slide[data-slide="dating-apps"] .dating-apps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.5rem, 1.6cqi, 1.5rem);
+  margin: 0;
+  padding: 0 8% 0 0;
+  list-style: none;
+}
+.dating-apps li:nth-child(n+3) { translate: 14% 0; }
+.dating-apps img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24%;
+  box-shadow: 0 .35rem .85rem #0004;
+}
+@media (max-aspect-ratio: 1/1) {
+  .slide[data-slide="dating-apps"] .story {
+    width: min(60%, 10rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide[data-slide="dating-apps"] .dating-apps {
+    animation: dating-apps-arrival 450ms ease-out both;
+  }
+}
+@keyframes dating-apps-arrival {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.slide[data-slide="swipes"] {
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "earth statistic";
+  gap: 3%;
+}
+.slide[data-slide="swipes"] .story {
+  display: flex;
+  flex-direction: column;
+  grid-area: statistic;
+}
+.slide[data-slide="swipes"] h1 {
+  font-size: clamp(2.7rem, 8.6cqi, 10rem);
+}
+.slide[data-slide="swipes"] .summary {
+  margin-top: .5em;
+  font-size: clamp(1rem, 2.7cqi, 3rem);
+}
+.slide[data-slide="swipes"] .phase {
+  order: 1;
+  margin: 1.15em 0 0;
+  font-size: clamp(.7rem, 1.1cqi, 1.15rem);
+}
+.slide[data-slide="swipes"] .feature {
+  grid-area: earth;
+}
+.slide[data-slide="swipes"] .art {
+  display: block;
+  max-height: 43cqi;
+  margin: 0;
+}
+.slide[data-slide="swipes"] figcaption,
+.slide[data-slide="swipes"] .signature {
+  display: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  .slide[data-slide="swipes"] {
+    grid-template-columns: 1fr;
+    grid-template-areas: "earth" "statistic";
+    gap: 1rem;
+    text-align: center;
+  }
+  .slide[data-slide="swipes"] .summary { align-self: center; }
+  .slide[data-slide="swipes"] .art { max-height: min(70cqi, 48svh); }
 }

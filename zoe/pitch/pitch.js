@@ -1,3 +1,5 @@
+const ryanPortrait = ['tennis-photo.png', 'Ryan on the tennis court'];
+
 const slides = [
   {
     id: 'welcome', phase: '', title: 'Sia', summary: '',
@@ -6,7 +8,19 @@ const slides = [
   {
     id: 'photo', phase: '', title: 'Ryan', summary: '',
     label: '', example: '',
-    art: ['tennis-photo.png', 'A person wearing a cap on an outdoor tennis court']
+    art: ryanPortrait
+  },
+  {
+    id: 'dating-apps', phase: '', title: 'Dating apps', summary: '',
+    label: '', example: '',
+    art: ryanPortrait,
+    revealArt: ['tennis-photo-frown.png', 'Ryan frowning on the tennis court']
+  },
+  {
+    id: 'swipes', phase: 'Tinder CMO · April 2026', title: '3 billion',
+    summary: 'swipes per day on Tinder',
+    label: '', example: '',
+    art: ['earth-orbit-lavender.png', 'Earth with four lavender loops around it']
   },
   {
     id: 'problem', phase: 'The problem',
@@ -94,6 +108,9 @@ const get = id => document.getElementById(id);
 const previous = get('previous');
 const next = get('next');
 const stageSlide = get('slide');
+const art = get('art');
+const frownPreview = new Image();
+frownPreview.src = slides.find(slide => slide.revealArt).revealArt[0];
 const photoNotes = [...document.querySelectorAll('.photo-notes li')];
 let index = 0;
 let revealedNotes = 0;
@@ -106,12 +123,12 @@ function render(focus = false) {
   get('summary').textContent = slide.summary;
   get('example-label').textContent = slide.label;
   get('example').textContent = slide.example;
-  const art = get('art');
   art.hidden = !slide.art;
   if (slide.art) {
     [art.src, art.alt] = slide.art;
   }
   stageSlide.dataset.slide = slide.id;
+  delete stageSlide.dataset.artRevealed;
   revealedNotes = 0;
   photoNotes.forEach(note => note.removeAttribute('data-revealed'));
   previous.disabled = index === 0;
@@ -124,9 +141,15 @@ function go(position) {
 }
 
 function advance() {
-  if (slides[index].id === 'photo' && revealedNotes < photoNotes.length) {
+  const slide = slides[index];
+  if (slide.id === 'photo' && revealedNotes < photoNotes.length) {
     photoNotes[revealedNotes].setAttribute('data-revealed', '');
     revealedNotes += 1;
+    return;
+  }
+  if (slide.revealArt && !stageSlide.dataset.artRevealed) {
+    [art.src, art.alt] = slide.revealArt;
+    stageSlide.dataset.artRevealed = 'true';
     return;
   }
   go(index + 1);
@@ -135,7 +158,8 @@ function advance() {
 previous.addEventListener('click', () => go(index - 1));
 next.addEventListener('click', advance);
 stageSlide.addEventListener('click', event => {
-  if (slides[index].id === 'photo' && !event.target.closest('button')) advance();
+  const slide = slides[index];
+  if ((slide.id === 'photo' || slide.revealArt) && !event.target.closest('button')) advance();
 });
 window.addEventListener('hashchange', () => render(true));
 
