@@ -62,3 +62,38 @@ Euan’s repository example is paused. Use the person’s actual permission stat
 4. Read `GET /v1/runs/test/{run_id}/matches`. For any match, take `matches[].scenes[].id` and read `GET /v1/runs/test/{run_id}/scenes/{scene_id}`. The response has the simulated day, time, venue, speakers and original lines. Use the same endpoints with `actual` for designated actual runs. Only completed, retained runs can be read back.
 
 A missing profile, retained run or scene returns 404. The same bearer credential is required for reads and writes. Each teammate can integrate the HTTP calls directly or use the file importer during the hackathon. Euan's browser prototype currently needs an export or server-side caller to deliver its data automatically.
+
+## Optional platform connections · Kyle
+
+Serve the account page with the same intake process. Open `http://127.0.0.1:8767/connections` and press Connect to open the selected platform in a sign-in popup. The main page shows a pending button and an approval toast. If the browser blocks the popup, the toast asks the user to allow it and retry. Direct visitors can verify and disconnect an account in a temporary, one-hour browser session. These links stay in server memory. A participant opening their interview link instead saves verified links to their profile. Completing authorization refreshes the link on the original page. An unconfigured platform shows a fictional profile and account ID on that page, including example music tastes, video preferences, or work details for the selected platform. The provider card labels the preview as a demo. Refreshing clears previews. After an interview, the trusted backend calls `POST /v1/profiles/{id}/connection-link` with its service bearer token and an empty JSON object. Open the returned URL for that participant on the machine running intake. Treat the returned URL as private. The invitation expires after 15 minutes and is single use. The resulting browser session lasts one hour. Issue another invitation for future edits.
+
+Register a confidential OAuth web app with each provider. For local development, register the following exact callback URLs in the respective dashboards and set the corresponding client ID and secret in `kyle/backend/.env`. Restart the intake server after updating credentials.
+
+| Platform | Callback on the default port | Environment variable prefix |
+|---|---|---|
+| Spotify | `http://127.0.0.1:8767/connections/callback/spotify` | `SPOTIFY_` |
+| YouTube | `http://127.0.0.1:8767/connections/callback/youtube` | `YOUTUBE_` |
+| LinkedIn | `http://127.0.0.1:8767/connections/callback/linkedin` | `LINKEDIN_` |
+| Instagram | `{https-origin}/connections/callback/instagram` | `INSTAGRAM_` |
+| Reddit | `http://127.0.0.1:8767/connections/callback/reddit` | `REDDIT_` |
+| X | `http://127.0.0.1:8767/connections/callback/x` | `X_` |
+| Threads | `{https-origin}/connections/callback/threads` | `THREADS_` |
+| Facebook | `{https-origin}/connections/callback/facebook` | `FACEBOOK_` |
+| TikTok | `{https-origin}/connections/callback/tiktok` | `TIKTOK_` |
+| Discord | `http://127.0.0.1:8767/connections/callback/discord` | `DISCORD_` |
+
+Use `CLIENT_ID` and `CLIENT_SECRET` after each prefix. Enable YouTube Data API v3 and configure the Google OAuth consent screen. Enable LinkedIn's Sign In with LinkedIn using OpenID Connect product. Provider development-mode account allowlists or test users may also apply. This server is a loopback prototype.
+
+For HTTPS callbacks, run `python -m app.api --port 8767 --connections-origin https://YOUR-HOST` behind your own TLS reverse proxy. Route only `/connections` and `/connections/*` to the loopback server. Open the page on that same HTTPS origin and register its exact callback for **each** provider you enable there. The example host is a placeholder.
+
+| Platform | Developer setup and permission |
+|---|---|
+| Instagram | Enable Instagram Login for creator and business accounts. Use the Instagram app ID and secret with `instagram_business_basic`. Personal accounts are ineligible. |
+| Reddit | Obtain Reddit Data API approval for this use case and register a web application with the `identity` scope. |
+| X | Enable OAuth 2.0 for a confidential web app with access to `GET /2/users/me`. The flow uses S256 PKCE and requests `tweet.read users.read`. |
+| Threads | Enable the Threads API and `threads_basic`. Use the Threads app ID and secret. |
+| Facebook | Enable Facebook Login for web and request `public_profile`. |
+| TikTok | Enable Login Kit for Web with `user.info.basic`. Put its client key in `TIKTOK_CLIENT_ID`. |
+| Discord | Register an OAuth2 application and its redirect URI. The page requests `identify`. |
+
+Each OAuth exchange looks up one identifier and discards tokens. SQLite retains the participant ID, provider, external account or channel ID, and link time. Disconnect removes the local record, and profile deletion removes all its links. An intake confirmation and an LLM run do not gain access to these records. A linked YouTube account must have a channel. This version provides account linking only. It does not import histories or enrich matching profiles.
