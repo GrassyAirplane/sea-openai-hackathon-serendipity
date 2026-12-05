@@ -1,0 +1,122 @@
+{
+  "assets": [
+    {
+      "name": "Table_Steel",
+      "file": "props/Table_Steel.glb",
+      "triangles": 180
+    },
+    {
+      "name": "Table_Orange",
+      "file": "props/Table_Orange.glb",
+      "triangles": 180
+    },
+    {
+      "name": "Table_Marble",
+      "file": "props/Table_Marble.glb",
+      "triangles": 180
+    },
+    {
+      "name": "Chair_Red",
+      "file": "props/Chair_Red.glb",
+      "triangles": 276
+    },
+    {
+      "name": "Chair_Green",
+      "file": "props/Chair_Green.glb",
+      "triangles": 276
+    },
+    {
+      "name": "Chair_Metal",
+      "file": "props/Chair_Metal.glb",
+      "triangles": 276
+    },
+    {
+      "name": "Mug_TehTarik",
+      "file": "props/Mug_TehTarik.glb",
+      "triangles": 400
+    },
+    {
+      "name": "Glass_TehOAis",
+      "file": "props/Glass_TehOAis.glb",
+      "triangles": 228
+    },
+    {
+      "name": "Tumbler_Steel",
+      "file": "props/Tumbler_Steel.glb",
+      "triangles": 120
+    },
+    {
+      "name": "Cup_Kopi_Floral",
+      "file": "props/Cup_Kopi_Floral.glb",
+      "triangles": 400
+    },
+    {
+      "name": "Roti_Plate",
+      "file": "props/Roti_Plate.glb",
+      "triangles": 692
+    },
+    {
+      "name": "Tray_Steel",
+      "file": "props/Tray_Steel.glb",
+      "triangles": 72
+    },
+    {
+      "name": "Wall_Tiled_2m",
+      "file": "props/Wall_Tiled_2m.glb",
+      "triangles": 36
+    },
+    {
+      "name": "Floor_Terrazzo_2m",
+      "file": "props/Floor_Terrazzo_2m.glb",
+      "triangles": 12
+    },
+    {
+      "name": "Floor_Checker_2m",
+      "file": "props/Floor_Checker_2m.glb",
+      "triangles": 12
+    },
+    {
+      "name": "Shutter_2m",
+      "file": "props/Shutter_2m.glb",
+      "triangles": 12
+    },
+    {
+      "name": "Fluorescent_Tube",
+      "file": "props/Fluorescent_Tube.glb",
+      "triangles": 40
+    },
+    {
+      "name": "Wall_Fan",
+      "file": "props/Wall_Fan.glb",
+      "triangles": 936
+    },
+    {
+      "name": "Sign_PayAtCounter",
+      "file": "props/Sign_PayAtCounter.glb",
+      "triangles": 2600
+    },
+    {
+      "name": "Table_Number_07",
+      "file": "props/Table_Number_07.glb",
+      "triangles": 416
+    },
+    {
+      "name": "Counter_NasiKandar",
+      "file": "props/Counter_NasiKandar.glb",
+      "triangles": 200
+    },
+    {
+      "name": "Roti_Griddle",
+      "file": "props/Roti_Griddle.glb",
+      "triangles": 388
+    },
+    {
+      "name": "Booth_Bench",
+      "file": "props/Booth_Bench.glb",
+      "triangles": 48
+    }
+  ],
+  "units": "metres",
+  "texture": "mamak_material_atlas_v1.png",
+  "notes": "Glass uses transmission; engine appearance depends on renderer. Texture atlas seams not guaranteed."
+}

@@ -1,0 +1,27 @@
+MAMAK BLENDER KIT
+
+Open Mamak_Kit.blend in Blender 4.5 or newer, or run Open_Mamak.cmd at
+the project root. Textures are packed into the blend file.
+
+23 original static low-poly assets, modeled from the generated reference
+sheet rather than converted automatically from the image:
+3 tables, 3 chairs, teh tarik mug, iced tea glass, steel tumbler, floral kopi
+cup and saucer, roti plate with curry bowls, steel tray, tiled wall,
+2 floor modules, shutter, fluorescent tube, wall fan, pay-at-counter sign,
+table number, nasi kandar counter, roti griddle, booth bench.
+
+Each prop is grouped under a named Empty. Select the parent and its children
+to move the whole prop. Units are metres. Independent exports in props/
+use a floor/base origin and include embedded textures. Mamak_Scene.glb
+contains the assembled room, including duplicate chairs and wall modules.
+manifest.json lists files and triangle counts.
+
+This is a first-pass procedural model kit. It approximates the reference
+sheet; it does not exactly reproduce its silhouettes or detail. Props are
+static, with no animation, collision or simulation interaction metadata.
+Clear glass uses glTF transmission, which needs renderer support. Check
+texture seams and material appearance in the target engine.
+
+Rebuild with tools/blender-4.5.9-windows-x64/blender.exe --background
+--factory-startup --python scripts/build_mamak.py from the project root.
+The build also renders mamak_scene_preview.png.
