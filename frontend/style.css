@@ -22,7 +22,7 @@ nav button{font-size:.8rem;color:var(--quiet)}
 #cupid-avatar canvas,#cupid-avatar img{display:block;width:100%;height:100%;object-fit:contain}
 #cupid-state{margin:0;color:var(--quiet);font:italic 1.05rem Georgia,serif}
 h1{font:400 clamp(2rem,4.2vw,4.35rem)/1.04 Georgia,serif;letter-spacing:-.045em;text-wrap:balance;margin:12px auto;max-width:20ch}
-#question{font-size:clamp(1.85rem,3.55vw,3.4rem);max-width:24ch;outline:none}
+#question{font-size:clamp(1.8rem,3.25vw,3.3rem);line-height:1.15;max-width:min(31ch,100%);outline:none}
 #welcome>p,#review>p{max-width:44ch;margin:0 auto 13px;color:var(--quiet)}
 #welcome label{display:block;font-size:.8rem;max-width:42ch;margin:0 auto 15px;color:var(--quiet)}
 #welcome input{accent-color:#294638}
@@ -49,38 +49,35 @@ a{color:inherit}
 .transcript li{margin-bottom:12px}
 .transcript li p{margin:3px 0}
 
-/* Cupid's display type shares the orb's cool silver and soft reflected light. */
+/* Silver highlights stay subtle so the question reads like a subtitle. */
 .cupid-display{
-  --cupid-metal:linear-gradient(180deg,#38433d 5%,#616d68 40%,#3d4944 52%,#182d24 86%);
-  color:#23372e;
-  font-family:Didot,"Bodoni MT","Bodoni 72",Georgia,serif;
-  font-weight:600;
-  letter-spacing:-.047em;
+  color:#24352f;
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  font-weight:400;
+  letter-spacing:-.036em;
   text-wrap:balance;
-}
-@supports (background-clip:text) {
-  .cupid-display{
-    background-image:var(--cupid-metal);
-    background-clip:text;
-    -webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 1px 0 #fffdf5) drop-shadow(0 2px 1px #293e3033);
-  }
 }
 #welcome .cupid-display{animation:cupid-appear .64s cubic-bezier(.22,.8,.25,1) both}
 @keyframes cupid-appear{
   from{opacity:0;transform:translateY(9px);filter:blur(3px)}
-  to{opacity:1;transform:translateY(0)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
 }
-@media(prefers-reduced-motion:reduce){#welcome .cupid-display{animation:none}}
-.cupid-word{opacity:0;transition:opacity .24s ease}
-.cupid-word[data-visible=true]{opacity:1}
-@media(prefers-reduced-motion:reduce){.cupid-word{opacity:1;transition:none}}
+.cupid-word{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(.32em) scale(.98);
+  filter:blur(5px);
+  transition:opacity .42s ease-out,transform .58s cubic-bezier(.18,.72,.22,1),filter .52s ease-out;
+}
+.cupid-word[data-visible=true]{opacity:1;transform:none;filter:blur(0)}
 @supports (background-clip:text) {
-  #question:has(.cupid-word){background-image:none}
-  #question .cupid-word{
-    display:inline-block;
-    background-image:var(--cupid-metal);
+  .cupid-word{
+    background:linear-gradient(165deg,#263931 12%,#465951 44%,#22332c 80%);
     background-clip:text;
     -webkit-text-fill-color:transparent;
   }
+}
+@media(prefers-reduced-motion:reduce){
+  #welcome .cupid-display{animation:none}
+  .cupid-word{opacity:1;transform:none;filter:none;transition:none}
 }

@@ -6,7 +6,7 @@ const stage = document.getElementById('cupid-stage');
 const avatar = document.getElementById('cupid-avatar');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 30);
+const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 30);
 
 async function mountCupid() {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
@@ -39,9 +39,15 @@ async function mountCupid() {
     const width = avatar.clientWidth;
     const height = avatar.clientHeight;
     if (!width || !height) return;
-    camera.aspect = width / height;
-    camera.position.set(0, 0.22, Math.max(6.1, 3.98 / (Math.tan(Math.PI / 12) * camera.aspect)));
-    camera.lookAt(0, 0.38, 0);
+    // The animated mesh spans x ±4.07 and y −1.07 to 3.01 at maximum flap.
+    const aspect = width / height;
+    const halfHeight = Math.max(2.29, 4.32 / aspect);
+    camera.left = -halfHeight * aspect;
+    camera.right = halfHeight * aspect;
+    camera.top = halfHeight;
+    camera.bottom = -halfHeight;
+    camera.position.set(0, 0.97, 8);
+    camera.lookAt(0, 0.97, 0);
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
   }

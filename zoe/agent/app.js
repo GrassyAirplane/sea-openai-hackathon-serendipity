@@ -367,5 +367,4 @@ try {
   const config = await api('guide');
   $('guide').value = config.guide;
   $('status').textContent = config.provider === 'kyle' ? 'Adaptive AI · Kyle API' : config.useAI ? 'Adaptive AI mode' : 'Local demo mode · add an OpenAI API key for adaptive AI';
-  $('ai-notice').hidden = !config.useAI;
 } catch (error) { report(error.message); }
