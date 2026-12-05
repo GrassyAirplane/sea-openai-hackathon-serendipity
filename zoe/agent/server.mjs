@@ -3,6 +3,7 @@ import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readFile, writeFile, rename, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import '../local-env.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const host = process.env.INTERVIEW_HOST || '127.0.0.1';

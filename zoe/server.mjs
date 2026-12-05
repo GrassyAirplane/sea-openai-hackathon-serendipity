@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { questions, voiceSample } from "./questions.js";
+import "./local-env.mjs";
 
 const apiKey = process.env.ELEVENLABS_API_KEY?.trim();
 const voiceId = process.env.ELEVENLABS_VOICE_ID?.trim() || "hpp4J3VqNfWAUOO0d1Us";
