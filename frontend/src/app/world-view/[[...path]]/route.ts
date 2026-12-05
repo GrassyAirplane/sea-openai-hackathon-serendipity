@@ -19,7 +19,10 @@ export async function GET(request:Request,{params}:{params:Promise<{path?:string
  source=source.replace('<head>','<head><base href="/world-view/">');
  if(new URL(request.url).searchParams.get('embedded')==='1')source=source.replace('</head>','<style>header,.panel,#map-dock,#resident-card{display:none!important}body{background:#eee6f0}canvas{width:100vw;height:100vh}</style></head>');
  }
- if(relative==='viewer.mjs'){
+ if(relative==='viewer.mjs'){
+ // Start the platform world beside the river crossing, without changing other scene cameras.
+ source=source.replace('.radius;view(...config.overview,true);',".radius;if(isWorld&&params.get('framing')==='quay')view([10,36,47],[10,0,0]);else view(...config.overview,true);");
+ source=source.replace('if(!follow)view(...config.overview,true);',"if(!follow&&params.get('framing')!=='quay')view(...config.overview,true);");
  source=source.replaceAll("if(params.has('people'))", "if(params.has('embedded'))url.searchParams.set('embedded','1');if(params.has('people'))");
  source+=`
 let postedTick=-1;window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==parent)return;const message=event.data;if(message?.type!=='serendipity-world-command')return;if(message.command==='agent')interactions?.selectResident('aina');if(message.command==='overview')document.querySelector('#dock-overview')?.click();if(message.command==='pause')document.querySelector('#dock-motion')?.click();});setInterval(()=>{if(kyle&&kyle.tick.tick!==postedTick){postedTick=kyle.tick.tick;parent.postMessage({type:'serendipity-world-tick',tick:kyle.tick},location.origin);}},500);
