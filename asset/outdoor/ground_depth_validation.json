@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "world_y_bounds": {
+    "City_grass": [
+      -0.7199999988079071,
+      -0.1199999749660492
+    ],
+    "City_asphalt": [
+      -0.049999999813735485,
+      0.010000000707805157
+    ]
+  },
+  "grass_below_lowest_road_vertex_m": 0.06999997515231371,
+  "viewer_near_clip_m": 1
+}

@@ -21,3 +21,5 @@ The viewer defaults to 100 residents (use `?scene=world&people=10` for the origi
 Camera: WASD or arrow keys pan along the ground relative to the camera view. Hold Shift for faster travel. Movement also works while the simulation is paused and cancels shuttle follow; text inputs retain normal typing.
 
 Hover a venue or train for a mint outline and subtle screen-door transparency. Click a resident to frame and follow them, and open their live fact card. Controls also has a Residents directory. Original resident profiles are copied only from Kyle's synthetic NPC fixtures; ambient crowd has no invented profile. WASD, dragging, or Stop following returns manual camera control.
+
+Selected resident cards include a portrait rendered from that exact avatar on the left. The portrait renders only when a person is selected. World grass is recessed 12 cm below the road and venue floors; crossing pavement surfaces are separated to avoid coplanar depth flicker.

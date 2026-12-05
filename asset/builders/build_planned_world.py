@@ -16,7 +16,7 @@ def surface(n,cell,period=4):
  m=bpy.data.materials.new(n);m.use_nodes=True;m['atlas_cell']=cell;m['tile_metres']=period;t=m.node_tree.nodes.new('ShaderNodeTexImage');t.image=image;t.interpolation='Closest';m.node_tree.links.new(t.outputs['Color'],m.node_tree.nodes.get('Principled BSDF').inputs['Base Color']);return m
 asphalt=surface('City_asphalt',0);concrete=surface('City_concrete',1);white=surface('City_road_white',2);road_yellow=surface('City_road_yellow',3);kerb=surface('City_kerb',4,1);paver=surface('City_pavers',5,2);grass=surface('City_grass',8,5);soil=surface('City_soil',9,5);bark=surface('City_bark',12);foliage=surface('City_foliage',13);rail=surface('City_rail',14)
 water=bpy.data.materials.new('River_water');water.use_nodes=True;water['atlas_cell']=6;water['tile_metres']=5;t=water.node_tree.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images['klcc_material_atlas_v1.png'];t.interpolation='Closest';bs=water.node_tree.nodes.get('Principled BSDF');water.node_tree.links.new(t.outputs['Color'],bs.inputs['Base Color']);bs.inputs['Roughness'].default_value=.3;bs.inputs['Metallic'].default_value=.15
-box('World_box',(12,0,-2),(168,120,1),soil);box('West_bank',(-40.75,0,-.3),(62.5,118,.6),grass);box('East_bank',(52.75,0,-.3),(86.5,118,.6),grass);box('River',(0,0,-.9),(19,118,.08),water)
+box('World_box',(12,0,-2),(168,120,1),soil);box('West_bank',(-40.75,0,-.42),(62.5,118,.6),grass);box('East_bank',(52.75,0,-.42),(86.5,118,.6),grass);box('River',(0,0,-.9),(19,118,.08),water)
 for x in [-9.6,9.6]:box('River_retaining_wall',(x,0,-.35),(.3,118,1.1),concrete)
 # Two separate road grids, never a road or footbridge across the river.
 for start,end in [(-64,-16),(16,88)]:
@@ -28,7 +28,7 @@ for start,end in [(-64,-16),(16,88)]:
   for side in [-1,1]:box('Footway',(cx,y+side*5.3,.08),(length+11,1.6,.16),paver);box('Kerb',(cx,y+side*4.55,.12),(length+11,.16,.24),kerb)
 for x in [-64,-40,-16,16,40,64,88]:
  box('Cross_street',(x,0,-.015),(9,100,.05),asphalt)
- for side in [-1,1]:box('Cross_footway',(x+side*5.3,0,.08),(1.6,111,.16),paver)
+ for side in [-1,1]:box('Cross_footway',(x+side*5.3,0,.09),(1.6,111,.16),paver)
  for y in [-50,-30,-10,10,30,50]:
   for offset in [-3,-2,-1,0,1,2,3]:box('Zebra',(x+offset,y-5,.018),(.45,2,.02),white)
 # Footways at road height are the graph; entry links join each plot to a footway.
