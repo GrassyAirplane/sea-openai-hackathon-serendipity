@@ -1,0 +1,2 @@
+# Preserve the upstream Three.js runtime's formatting.
+vendor/** -whitespace

@@ -1,0 +1,258 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "id": "civilian_01",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 731128,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_02",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 724724,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_03",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 708724,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_04",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 720632,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_05",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 713244,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_06",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 706668,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_07",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 713960,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_08",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 724864,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_09",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 717992,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_10",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 721580,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_11",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 710688,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_12",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 713900,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_13",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 721176,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_14",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 725740,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_15",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 712780,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_16",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 713608,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_17",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 728376,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_18",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 710676,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_19",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 714824,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "civilian_20",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 722356,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "photo_01",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 1225952,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "photo_02",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 1155504,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    },
+    {
+      "id": "photo_03",
+      "passed": true,
+      "clipCount": 39,
+      "bones": 20,
+      "bytes": 1293016,
+      "packedTextures": true,
+      "weightsSumToOne": true,
+      "bufferViewsInBounds": true,
+      "blenderTracksMatchExports": true
+    }
+  ]
+}

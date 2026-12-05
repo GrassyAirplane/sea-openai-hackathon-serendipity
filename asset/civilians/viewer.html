@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Civilian animation studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111923;color:#ecf0f4;font:15px system-ui,sans-serif}main{display:grid;grid-template-columns:310px 1fr;height:100dvh}aside{padding:28px 24px;border-right:1px solid #2c3947;overflow:auto}h1{font-size:25px;line-height:1.1;margin:8px 0 14px}p{color:#a7b4c1;line-height:1.5}small{color:#d3a374;text-transform:uppercase;letter-spacing:.12em}label{display:block;margin:24px 0 7px;font-size:12px;color:#b0bdc9;text-transform:uppercase;letter-spacing:.06em}select,button,input{font:inherit}select,button{background:#21303e;color:#f5f6f8;border:1px solid #425366;border-radius:7px;padding:10px}select{width:100%}button{cursor:pointer}button:hover{background:#34495c}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.check{display:flex;gap:8px;align-items:center;margin:16px 0;font-size:14px;text-transform:none;letter-spacing:0}input[type=range]{width:100%}a{color:#e4b98c}#stage{position:relative;min-width:0}canvas{display:block;width:100%;height:100%}#status{position:absolute;left:24px;bottom:22px;padding:10px 14px;background:#101923d9;border:1px solid #354758;border-radius:8px;pointer-events:none}#error{color:#ffb6a8}@media(max-width:700px){main{grid-template-columns:220px 1fr}aside{padding:18px 14px}h1{font-size:20px}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head><body><main><aside><small>Serendipity / Worldbox</small><h1>Civilian animation studio</h1><p>23 characters · 39 clips<br>Photo-mapped faces and PSX bodies.</p>
+<label for="avatar">Character</label><select id="avatar"></select>
+<label for="clip">Animation</label><select id="clip"></select>
+<label class="check"><input id="loop" type="checkbox"> Loop selected clip</label>
+<div class="buttons"><button id="play">Play / restart</button><button id="pause">Pause</button><button data-behavior="Jump">Jump</button><button data-behavior="Wave">Wave</button><button data-behavior="Sleep_Start">Sleep</button><button data-behavior="Sleep_End">Wake up</button></div>
+<label for="speed">Speed <span id="speedLabel">1.0×</span></label><input id="speed" type="range" min=".25" max="2" step=".05" value="1">
+<p>Drag to orbit. Scroll to zoom.<br>Jump and wave return to idle. Sleep lies down and keeps breathing until you choose Wake up.</p>
+<p><a href="Animated_Cast.blend">Blender project</a> · <a href="animations.json">Clip list</a><br><a href="animation_showcase.mp4">Animation reel</a></p><p id="credits"></p><p id="error" role="alert"></p>
+</aside><section id="stage"><div id="status" aria-live="polite">Loading character…</div></section></main>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {WorldboxAvatars} from './avatars.mjs';
+const $=s=>document.querySelector(s),stage=$('#stage');
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;stage.append(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#172330');
+const camera=new THREE.PerspectiveCamera(38,1,.01,100);camera.position.set(2.5,1.9,3.5);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.8,0);controls.enableDamping=true;controls.maxDistance=9;controls.minDistance=1;
+scene.add(new THREE.HemisphereLight(0xcbdfff,0x4c5352,2.3));
+const key=new THREE.DirectionalLight(0xffe1c2,3.1);key.position.set(3,6,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);scene.add(key);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x22313d,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.003;ground.receiveShadow=true;scene.add(ground);
+scene.add(new THREE.GridHelper(12,24,0x506170,0x344552));
+const catalog=await fetch('./catalog.json').then(r=>r.json()),metadata=await fetch('./animations.json').then(r=>r.json());
+const meta=new Map(metadata.map(m=>[m.name,m]));
+const library=new WorldboxAvatars({catalog,catalogURL:new URL('./catalog.json',location.href)});
+let actor,currentAction,queued,paused=false,loadVersion=0;
+for(const item of catalog.avatars)$('#avatar').add(new Option(item.id.startsWith('photo')?`${item.id} · photo face`:`${item.id} · ${item.label}`,item.id));
+for(const item of metadata)$('#clip').add(new Option(item.name,item.name));
+function play(name,followup){
+  if(!actor)return;queued=followup;paused=false;$('#pause').textContent='Pause';$('#clip').value=name;
+  $('#loop').checked=followup?false:meta.get(name).loop;
+  currentAction=actor.play(name,{fade:.15,loop:$('#loop').checked,speed:Number($('#speed').value)});
+  $('#status').textContent=`${actor.avatarId} / ${name}`;
+}
+async function load(){
+  const version=++loadVersion;$('#status').textContent='Loading character…';$('#error').textContent='';
+  try{
+    const next=await library.spawn({personId:$('#avatar').value,avatarId:$('#avatar').value,heightM:1.75});
+    if(version!==loadVersion){next.dispose();return;}actor?.dispose();actor=next;scene.add(actor.root);
+    actor.model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+    actor.mixer.addEventListener('finished',event=>{if(event.action===currentAction&&queued){const next=queued;queued=null;play(next);}});
+    const item=catalog.avatars.find(a=>a.id===actor.avatarId);
+    $('#credits').textContent=item.photographer?`Portrait: ${item.photographer} / Unsplash. Authored body and clothing.`:'Independent screenshot-based character approximation.';
+    play('Idle_Breathe');
+  }catch(error){$('#error').textContent=error.message;$('#status').textContent='Could not load character';}
+}
+$('#avatar').value='photo_03';$('#avatar').onchange=load;
+$('#clip').onchange=()=>{const name=$('#clip').value;play(name);};
+$('#play').onclick=()=>{if(!actor)return;queued=null;paused=false;$('#pause').textContent='Pause';currentAction=actor.play($('#clip').value,{fade:0,loop:$('#loop').checked,speed:Number($('#speed').value)});currentAction.reset().play();$('#status').textContent=`${actor.avatarId} / ${$('#clip').value}`;};
+$('#pause').onclick=()=>{paused=!paused;$('#pause').textContent=paused?'Resume':'Pause';};
+$('#speed').oninput=()=>{$('#speedLabel').textContent=`${Number($('#speed').value).toFixed(1)}×`;currentAction?.setEffectiveTimeScale(Number($('#speed').value));};
+for(const button of document.querySelectorAll('[data-behavior]'))button.onclick=()=>{const name=button.dataset.behavior;play(name,name==='Sleep_Start'?'Sleep_Loop':'Idle_Breathe');};
+new ResizeObserver(()=>{renderer.setSize(stage.clientWidth,stage.clientHeight);camera.aspect=stage.clientWidth/stage.clientHeight;camera.updateProjectionMatrix();}).observe(stage);
+const clock=new THREE.Clock();renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);if(!paused)library.update(dt);controls.update();renderer.render(scene,camera);});
+await load();
+</script></body></html>

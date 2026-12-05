@@ -1,0 +1,353 @@
+[
+  {
+    "name": "Cheer",
+    "frames": 73,
+    "fps": 24,
+    "durationSeconds": 3.0,
+    "loop": false,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Clap",
+    "frames": 49,
+    "fps": 24,
+    "durationSeconds": 2.0,
+    "loop": true,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Cower",
+    "frames": 64,
+    "fps": 24,
+    "durationSeconds": 2.625,
+    "loop": true,
+    "newOrReworked": false,
+    "verticalRootMotion": false
+  },
+  {
+    "name": "Crouch_Down",
+    "frames": 25,
+    "fps": 24,
+    "durationSeconds": 1.0,
+    "loop": false,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Crouch_Idle",
+    "frames": 49,
+    "fps": 24,
+    "durationSeconds": 2.0,
+    "loop": true,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Crouch_Up",
+    "frames": 25,
+    "fps": 24,
+    "durationSeconds": 1.0,
+    "loop": false,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Dance",
+    "frames": 97,
+    "fps": 24,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Die_Backward",
+    "frames": 48,
+    "fps": 24,
+    "durationSeconds": 1.9583333333333333,
+    "loop": false,
+    "newOrReworked": false,
+    "verticalRootMotion": false
+  },
+  {
+    "name": "Die_Forward",
+    "frames": 48,
+    "fps": 24,
+    "durationSeconds": 1.9583333333333333,
+    "loop": false,
+    "newOrReworked": false,
+    "verticalRootMotion": false
+  },
+  {
+    "name": "Idle_Breathe",
+    "frames": 72,
+    "fps": 24,
+    "durationSeconds": 2.9583333333333335,
+    "loop": true,
+    "newOrReworked": false,
+    "verticalRootMotion": false
+  },
+  {
+    "name": "Idle_LookAround",
+    "frames": 96,
+    "fps": 24,
+    "durationSeconds": 3.9583333333333335,
+    "loop": true,
+    "newOrReworked": false,
+    "verticalRootMotion": false
+  },
+  {
+    "name": "Idle_ShiftWeight",
+    "frames": 80,
+    "fps": 24,
+    "durationSeconds": 3.2916666666666665,
+    "loop": true,
+    "newOrReworked": false,
+    "verticalRootMotion": false
+  },
+  {
+    "name": "Jump",
+    "frames": 49,
+    "fps": 24,
+    "durationSeconds": 2.0,
+    "loop": false,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Jump_AirLoop",
+    "frames": 25,
+    "fps": 24,
+    "durationSeconds": 1.0,
+    "loop": true,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Jump_Land",
+    "frames": 19,
+    "fps": 24,
+    "durationSeconds": 0.75,
+    "loop": false,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Jump_Start",
+    "frames": 13,
+    "fps": 24,
+    "durationSeconds": 0.5,
+    "loop": false,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Phone_End",
+    "frames": 24,
+    "fps": 24,
+    "durationSeconds": 0.9583333333333334,
+    "loop": false,
+    "newOrReworked": false,
+    "verticalRootMotion": false
+  },
+  {
+    "name": "Phone_Loop",
+    "frames": 64,
+    "fps": 24,
+    "durationSeconds": 2.625,
+    "loop": true,
+    "newOrReworked": false,
+    "verticalRootMotion": false
+  },
+  {
+    "name": "Phone_Start",
+    "frames": 24,
+    "fps": 24,
+    "durationSeconds": 0.9583333333333334,
+    "loop": false,
+    "newOrReworked": false,
+    "verticalRootMotion": false
+  },
+  {
+    "name": "Point",
+    "frames": 61,
+    "fps": 24,
+    "durationSeconds": 2.5,
+    "loop": false,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Run",
+    "frames": 25,
+    "fps": 24,
+    "durationSeconds": 1.0,
+    "loop": true,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Scared",
+    "frames": 40,
+    "fps": 24,
+    "durationSeconds": 1.625,
+    "loop": false,
+    "newOrReworked": false,
+    "verticalRootMotion": false
+  },
+  {
+    "name": "Sit_Down",
+    "frames": 37,
+    "fps": 24,
+    "durationSeconds": 1.5,
+    "loop": false,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Sit_Idle",
+    "frames": 73,
+    "fps": 24,
+    "durationSeconds": 3.0,
+    "loop": true,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Sleep_End",
+    "frames": 73,
+    "fps": 24,
+    "durationSeconds": 3.0,
+    "loop": false,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Sleep_Loop",
+    "frames": 97,
+    "fps": 24,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Sleep_Start",
+    "frames": 73,
+    "fps": 24,
+    "durationSeconds": 3.0,
+    "loop": false,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Stand_Up",
+    "frames": 37,
+    "fps": 24,
+    "durationSeconds": 1.5,
+    "loop": false,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Talk",
+    "frames": 64,
+    "fps": 24,
+    "durationSeconds": 2.625,
+    "loop": true,
+    "newOrReworked": false,
+    "verticalRootMotion": false
+  },
+  {
+    "name": "Talk_Argue",
+    "frames": 64,
+    "fps": 24,
+    "durationSeconds": 2.625,
+    "loop": true,
+    "newOrReworked": false,
+    "verticalRootMotion": false
+  },
+  {
+    "name": "Talk_Explain",
+    "frames": 64,
+    "fps": 24,
+    "durationSeconds": 2.625,
+    "loop": true,
+    "newOrReworked": false,
+    "verticalRootMotion": false
+  },
+  {
+    "name": "Turn_Left",
+    "frames": 32,
+    "fps": 24,
+    "durationSeconds": 1.2916666666666667,
+    "loop": false,
+    "newOrReworked": false,
+    "verticalRootMotion": false
+  },
+  {
+    "name": "Turn_Right",
+    "frames": 32,
+    "fps": 24,
+    "durationSeconds": 1.2916666666666667,
+    "loop": false,
+    "newOrReworked": false,
+    "verticalRootMotion": false
+  },
+  {
+    "name": "Typing",
+    "frames": 65,
+    "fps": 24,
+    "durationSeconds": 2.6666666666666665,
+    "loop": true,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Walk",
+    "frames": 33,
+    "fps": 24,
+    "durationSeconds": 1.3333333333333333,
+    "loop": true,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Walk_Fast",
+    "frames": 25,
+    "fps": 24,
+    "durationSeconds": 1.0,
+    "loop": true,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Walk_Slow",
+    "frames": 49,
+    "fps": 24,
+    "durationSeconds": 2.0,
+    "loop": true,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Wave",
+    "frames": 73,
+    "fps": 24,
+    "durationSeconds": 3.0,
+    "loop": false,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  },
+  {
+    "name": "Wave_Loop",
+    "frames": 49,
+    "fps": 24,
+    "durationSeconds": 2.0,
+    "loop": true,
+    "newOrReworked": true,
+    "verticalRootMotion": true
+  }
+]

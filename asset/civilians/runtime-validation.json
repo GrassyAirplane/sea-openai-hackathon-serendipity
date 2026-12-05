@@ -1,0 +1,190 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "id": "civilian_01",
+      "clips": 39,
+      "jumpApexM": 0.3707966788586357,
+      "sleepHeightM": 0.3390978421840674,
+      "maxWalkGroundErrorM": 0.0032490260513358855,
+      "passed": true
+    },
+    {
+      "id": "civilian_02",
+      "clips": 39,
+      "jumpApexM": 0.3713298038688088,
+      "sleepHeightM": 0.34159371876281414,
+      "maxWalkGroundErrorM": 0.004469654732144425,
+      "passed": true
+    },
+    {
+      "id": "civilian_03",
+      "clips": 39,
+      "jumpApexM": 0.37104171591169827,
+      "sleepHeightM": 0.30771320923968626,
+      "maxWalkGroundErrorM": 0.0037538568369619336,
+      "passed": true
+    },
+    {
+      "id": "civilian_04",
+      "clips": 39,
+      "jumpApexM": 0.37079679444770286,
+      "sleepHeightM": 0.30097559162530324,
+      "maxWalkGroundErrorM": 0.0032491306796064955,
+      "passed": true
+    },
+    {
+      "id": "civilian_05",
+      "clips": 39,
+      "jumpApexM": 0.3755971974921622,
+      "sleepHeightM": 0.33047278079567016,
+      "maxWalkGroundErrorM": 0.003178278735390172,
+      "passed": true
+    },
+    {
+      "id": "civilian_06",
+      "clips": 39,
+      "jumpApexM": 0.3713298038688088,
+      "sleepHeightM": 0.2855788711297772,
+      "maxWalkGroundErrorM": 0.004469654732144425,
+      "passed": true
+    },
+    {
+      "id": "civilian_07",
+      "clips": 39,
+      "jumpApexM": 0.37130952842886444,
+      "sleepHeightM": 0.2855027977258459,
+      "maxWalkGroundErrorM": 0.004370520464031701,
+      "passed": true
+    },
+    {
+      "id": "civilian_08",
+      "clips": 39,
+      "jumpApexM": 0.3707739306399675,
+      "sleepHeightM": 0.3157868546056779,
+      "maxWalkGroundErrorM": 0.003137340905738018,
+      "passed": true
+    },
+    {
+      "id": "civilian_09",
+      "clips": 39,
+      "jumpApexM": 0.3758684915711828,
+      "sleepHeightM": 0.2973043249173931,
+      "maxWalkGroundErrorM": 0.0038028001306661258,
+      "passed": true
+    },
+    {
+      "id": "civilian_10",
+      "clips": 39,
+      "jumpApexM": 0.3707966788586357,
+      "sleepHeightM": 0.3451116643133643,
+      "maxWalkGroundErrorM": 0.0032490260513358855,
+      "passed": true
+    },
+    {
+      "id": "civilian_11",
+      "clips": 39,
+      "jumpApexM": 0.3755971537573034,
+      "sleepHeightM": 0.4233695824746361,
+      "maxWalkGroundErrorM": 0.0031780699753587473,
+      "passed": true
+    },
+    {
+      "id": "civilian_12",
+      "clips": 39,
+      "jumpApexM": 0.3707969571476223,
+      "sleepHeightM": 0.4282724821894703,
+      "maxWalkGroundErrorM": 0.0032492405928340774,
+      "passed": true
+    },
+    {
+      "id": "civilian_13",
+      "clips": 39,
+      "jumpApexM": 0.37077381510879537,
+      "sleepHeightM": 0.33517658802174566,
+      "maxWalkGroundErrorM": 0.0031372365605383014,
+      "passed": true
+    },
+    {
+      "id": "civilian_14",
+      "clips": 39,
+      "jumpApexM": 0.371063285564908,
+      "sleepHeightM": 0.29921660227144276,
+      "maxWalkGroundErrorM": 0.003859319001550312,
+      "passed": true
+    },
+    {
+      "id": "civilian_15",
+      "clips": 39,
+      "jumpApexM": 0.37130952842886444,
+      "sleepHeightM": 0.28656651722845605,
+      "maxWalkGroundErrorM": 0.004370520464031701,
+      "passed": true
+    },
+    {
+      "id": "civilian_16",
+      "clips": 39,
+      "jumpApexM": 0.371063285564908,
+      "sleepHeightM": 0.29109992006105223,
+      "maxWalkGroundErrorM": 0.003859319001550312,
+      "passed": true
+    },
+    {
+      "id": "civilian_17",
+      "clips": 39,
+      "jumpApexM": 0.3707966788586357,
+      "sleepHeightM": 0.3318358202171483,
+      "maxWalkGroundErrorM": 0.0032490260513358855,
+      "passed": true
+    },
+    {
+      "id": "civilian_18",
+      "clips": 39,
+      "jumpApexM": 0.3707739306399675,
+      "sleepHeightM": 0.3069521191209251,
+      "maxWalkGroundErrorM": 0.003137340905738018,
+      "passed": true
+    },
+    {
+      "id": "civilian_19",
+      "clips": 39,
+      "jumpApexM": 0.37079679444770286,
+      "sleepHeightM": 0.30097559162530324,
+      "maxWalkGroundErrorM": 0.0032491306796064955,
+      "passed": true
+    },
+    {
+      "id": "civilian_20",
+      "clips": 39,
+      "jumpApexM": 0.37077381510879537,
+      "sleepHeightM": 0.32015036249056106,
+      "maxWalkGroundErrorM": 0.0031372365605383014,
+      "passed": true
+    },
+    {
+      "id": "photo_01",
+      "clips": 39,
+      "jumpApexM": 0.3688149597534702,
+      "sleepHeightM": 0.43498067857397343,
+      "maxWalkGroundErrorM": 2.7568491881707624e-7,
+      "passed": true
+    },
+    {
+      "id": "photo_02",
+      "clips": 39,
+      "jumpApexM": 0.36881496125250735,
+      "sleepHeightM": 0.343500642537579,
+      "maxWalkGroundErrorM": 2.364408687310915e-7,
+      "passed": true
+    },
+    {
+      "id": "photo_03",
+      "clips": 39,
+      "jumpApexM": 0.3688149597534702,
+      "sleepHeightM": 0.31182838264615537,
+      "maxWalkGroundErrorM": 2.3799113803985028e-7,
+      "passed": true
+    }
+  ],
+  "note": "Actual Three.js GLB loading, skinning, jump/wave/sleep/clap motion, seamless sleep transition, walk loop endpoints and ground contact. PNG dimensions are decoded headlessly; Blender renders verify appearance."
+}
