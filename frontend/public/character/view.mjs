@@ -17,7 +17,7 @@ const params=new URLSearchParams(location.search);
 const portrait=params.get('portrait')==='1';
 const requestedModel=params.get('model');
 const publicBody=/^\/world-view\/people\/models\/civilian_(?:0[1-9]|1[0-9]|20)\.glb$/;
-const modelUrl=requestedModel&&(/^\/api\/avatars\/[0-9a-f-]{36}\/avatar\.glb$/.test(requestedModel)||publicBody.test(requestedModel))?requestedModel:'/world-view/people/models/civilian_02.glb';
+const modelUrl=requestedModel&&(/^\/api\/avatars\/[0-9a-f-]{36}\/avatar\.glb$/.test(requestedModel)||publicBody.test(requestedModel)||/^\/characters\/matches\/neighbour-1[0-9]\.glb$/.test(requestedModel))?requestedModel:'/world-view/people/models/civilian_02.glb';
 new GLTFLoader().load(modelUrl, gltf => {
  character = gltf.scene;
  const box = new THREE.Box3().setFromObject(character), center=box.getCenter(new THREE.Vector3());
