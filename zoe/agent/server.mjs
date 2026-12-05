@@ -83,6 +83,23 @@ async function kyleChat(session, finish = false) {
   }
   return reply.content.trim();
 }
+const voiceKey = process.env.ELEVENLABS_API_KEY?.trim();
+const voiceId = process.env.ELEVENLABS_VOICE_ID?.trim() || 'hpp4J3VqNfWAUOO0d1Us';
+
+async function synthesizeQuestion(text) {
+  const url = new URL(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}/with-timestamps`);
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'xi-api-key': voiceKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, model_id: 'eleven_multilingual_v2' }),
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!response.ok) throw new Error(`ElevenLabs returned HTTP ${response.status}.`);
+  const { audio_base64, alignment } = await response.json();
+  if (typeof audio_base64 !== 'string' || !audio_base64) throw new Error('ElevenLabs returned no audio.');
+  return { audio_base64, alignment };
+}
+
 const opener = 'What are you hoping to find in a relationship right now?';
 
 async function nextQuestion(session) {
@@ -150,7 +167,7 @@ const server = http.createServer(async (req, res) => {
     } catch { return send(res, 404, { error: 'Asset not found.' }); }
   }
   try {
-    if (req.method === 'GET' && path === '/api/guide') return send(res, 200, { guide: await read('guide.json', defaults), useAI, provider: kyleUrl ? 'kyle' : directAI ? 'openai' : 'local' });
+    if (req.method === 'GET' && path === '/api/guide') return send(res, 200, { guide: await read('guide.json', defaults), useAI, provider: kyleUrl ? 'kyle' : directAI ? 'openai' : 'local', elevenLabs: Boolean(voiceKey) });
     if (req.method !== 'POST') return send(res, 404, { error: 'Route not found.' });
     if (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host) return send(res, 403, { error: 'Invalid origin.' });
     const args = await body(req, path === '/api/approve' ? 400000 : 48000);
@@ -164,13 +181,31 @@ const server = http.createServer(async (req, res) => {
       const id = randomUUID();
       const personId = randomUUID();
       const guide = await read('guide.json', defaults);
-      const session = { personId, guide, turns: [], started: Date.now(), question: opener };
+      const session = { personId, guide, turns: [], started: Date.now(), question: opener, speech: new Map() };
       session.question = await nextQuestion(session) || opener;
       sessions.set(id, session);
       return send(res, 200, { id, personId, question: session.question });
     }
     const session = sessions.get(args.id);
     if (!session) return send(res, 404, { error: 'Interview session not found.' });
+    if (path === '/api/speech') {
+      if (!voiceKey) return send(res, 503, { error: 'ElevenLabs is unavailable.' });
+      if (req.headers['sec-fetch-site'] === 'cross-site' || req.headers['x-fieldwork-voice'] !== '1') {
+        return send(res, 403, { error: 'Use the interview to request speech.' });
+      }
+      const text = session.question;
+      if (!text || args.question !== text || text.length > 10000 || session.draft) {
+        return send(res, 409, { error: 'This question is no longer active.' });
+      }
+      if (!session.speech.has(text)) {
+        session.speech.set(text, synthesizeQuestion(text).catch(error => {
+          session.speech.delete(text);
+          console.warn(error.message);
+          throw new Error('ElevenLabs could not read this question.');
+        }));
+      }
+      return send(res, 200, await session.speech.get(text));
+    }
     if (session.busy) return send(res, 409, { error: 'Another action is in progress.' });
     session.busy = true;
     try {
