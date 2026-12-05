@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "sia": "node scripts/start-sia.mjs"
+    "sia": "node scripts/start-sia.mjs",
+    "connectors": "python scripts/start-connectors.py"
   },
   "dependencies": {
     "next": "16.5.0",
