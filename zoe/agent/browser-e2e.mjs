@@ -42,9 +42,11 @@ try {
  `});
  await call('Page.navigate',{url});
  await new Promise(r=>setTimeout(r,500));
- const wait=expression=>evalJs(`(async()=>{for(let i=0;i<80;i++){if(${expression})return true;await new Promise(r=>setTimeout(r,50))}return false})()`);
+ const wait=expression=>evalJs(`(async()=>{for(let i=0;i<750;i++){if(${expression})return true;await new Promise(r=>setTimeout(r,50))}return false})()`);
  const click=id=>evalJs(`document.getElementById(${JSON.stringify(id)}).click()`);
- assert.equal(await wait("document.querySelector('#status')?.textContent.includes('Local demo')"),true);
+ const kyle = Boolean(process.env.KYLE_INTERVIEW_URL);
+ const live = kyle && process.env.KYLE_LIVE_TEST === '1';
+ assert.equal(await wait(kyle ? "document.querySelector('#status')?.textContent.includes('Kyle API')" : "document.querySelector('#status')?.textContent.includes('Local demo')"),true);
  await click('guide-tab');
  await evalJs("document.querySelector('#guide').value='What do you want in a partner?';");
  await click('save-guide');
@@ -52,7 +54,7 @@ try {
  await click('interview-tab');
  await click('consent');
  await click('start');
- assert.equal(await wait("testSpeech.includes('What do you want in a partner?')"),true);
+ assert.equal(await wait(live ? 'testSpeech.length >= 1' : kyle ? "testSpeech.includes('Kyle fixture: what do you want in a partner?')" : "testSpeech.includes('What do you want in a partner?')"),true);
  assert.equal(await wait("document.querySelector('#cupid-stage').dataset.ready === 'true'"),true);
  assert.equal(await evalJs("document.querySelector('#cupid-stage').dataset.state"),'speaking');
  if (process.env.CUPID_PREVIEW_OUTPUT) {
@@ -72,7 +74,7 @@ try {
  assert.equal(await wait("document.querySelector('#cupid-stage').dataset.state === 'listening'"),true);
  await evalJs("window.testRecognition.onresult({resultIndex:0,results:[[{transcript:'I must stay close to family'}]]}); window.testRecognition.onend()");
 
- assert.equal(await wait("document.querySelector('#question').textContent.includes('rule out')"),true);
+ assert.equal(await wait(live ? 'testSpeech.length >= 2 && testSpeech[1] !== testSpeech[0]' : "document.querySelector('#question').textContent.includes('rule out')"),true);
  await evalJs("window.testUtterance.onend()");
  assert.equal(await wait("document.querySelector('#cupid-stage').dataset.state === 'listening'"),true);
  await click('mic');
@@ -89,6 +91,8 @@ try {
  assert.equal(await wait("!document.querySelector('#saved').hidden && document.querySelector('#download').href.startsWith('blob:')"),true);
  const record = await evalJs("fetch(document.querySelector('#download').href).then(response=>response.json())");
  assert.match(record.selfie,/^data:image\/jpeg;base64,/);
+ if (live) assert.ok(record.summary.trim());
+ else if (kyle) assert.equal(record.summary, "Kyle fixture summary: wants to stay close to family.");
  assert.equal(record.transcript[0].answer,'I must stay close to family');
  console.log('Browser E2E passed: guide, interview, automatic listening and submission, microphone pause, simulated read-aloud, follow-up, approval, and download link.');
 }finally{

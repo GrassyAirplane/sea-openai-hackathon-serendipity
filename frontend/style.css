@@ -48,3 +48,39 @@ a{color:inherit}
 .transcript summary{cursor:pointer}
 .transcript li{margin-bottom:12px}
 .transcript li p{margin:3px 0}
+
+/* Cupid's display type shares the orb's cool silver and soft reflected light. */
+.cupid-display{
+  --cupid-metal:linear-gradient(180deg,#38433d 5%,#616d68 40%,#3d4944 52%,#182d24 86%);
+  color:#23372e;
+  font-family:Didot,"Bodoni MT","Bodoni 72",Georgia,serif;
+  font-weight:600;
+  letter-spacing:-.047em;
+  text-wrap:balance;
+}
+@supports (background-clip:text) {
+  .cupid-display{
+    background-image:var(--cupid-metal);
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 1px 0 #fffdf5) drop-shadow(0 2px 1px #293e3033);
+  }
+}
+#welcome .cupid-display{animation:cupid-appear .64s cubic-bezier(.22,.8,.25,1) both}
+@keyframes cupid-appear{
+  from{opacity:0;transform:translateY(9px);filter:blur(3px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){#welcome .cupid-display{animation:none}}
+.cupid-word{opacity:0;transition:opacity .24s ease}
+.cupid-word[data-visible=true]{opacity:1}
+@media(prefers-reduced-motion:reduce){.cupid-word{opacity:1;transition:none}}
+@supports (background-clip:text) {
+  #question:has(.cupid-word){background-image:none}
+  #question .cupid-word{
+    display:inline-block;
+    background-image:var(--cupid-metal);
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+}

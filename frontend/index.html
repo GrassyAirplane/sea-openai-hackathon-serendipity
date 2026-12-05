@@ -15,13 +15,15 @@
     </figure>
 
   <div id="welcome">
-    <h1>Let’s start with you.</h1>
+    <h1 class="cupid-display">Let’s start with you.</h1>
     <label><input id="consent" type="checkbox"> I’m 18 or older and agree to use my answers to draft a matchmaking brief.</label>
+    <p id="ai-notice" hidden>Your interview text is sent to OpenAI to ask follow-up questions and summarize your answers.</p>
     <button id="start" class="primary">Begin with Cupid</button>
   </div>
   <div id="conversation" hidden>
     <p id="timer" class="sr-only">00:00</p>
-    <h1 id="question" tabindex="-1" aria-live="polite"></h1>
+    <h1 class="cupid-display" id="question" tabindex="-1"></h1>
+    <p id="question-announcement" class="sr-only" aria-live="polite"></p>
     <form id="turn">
       <div class="actions">
         <button id="mic" aria-pressed="false" type="button">Pause microphone</button>

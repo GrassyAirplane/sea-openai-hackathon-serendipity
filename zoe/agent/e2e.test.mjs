@@ -9,7 +9,7 @@ import { join } from 'node:path';
 test('guide → consent → adaptive interview → edited approval → durable personal context', { timeout: 15000 }, async () => {
   const data = await mkdtemp(join(tmpdir(), 'interview-test-'));
   const server = spawn(process.execPath, ['server.mjs'], {
-    env: { ...process.env, PORT: '0', INTERVIEW_DATA: data, OPENAI_API_KEY: '' }
+    env: { ...process.env, PORT: '0', INTERVIEW_DATA: data, OPENAI_API_KEY: '', KYLE_INTERVIEW_URL: '' }
   });
   try {
     const [line] = await Promise.race([

@@ -5,6 +5,7 @@ let timer;
 let recognition;
 let waiting = false;
 let activeSpeech;
+let revealTimers = [];
 let microphonePaused = false;
 let listenRetry;
 let emptyTurns = 0;
@@ -16,7 +17,20 @@ function cupidState(state) {
   $('cupid-stage').dataset.state = state;
   $('cupid-state').textContent = { idle: 'Take your time', speaking: 'Cupid is speaking', listening: 'Cupid is listening', thinking: 'Cupid is taking a moment' }[state];
 }
+function finishReveal() {
+  revealTimers.forEach(clearTimeout);
+  revealTimers = [];
+  $('question').querySelectorAll('.cupid-word').forEach(word => { word.dataset.visible = 'true'; });
+}
+function startReveal() {
+  let elapsed = 0;
+  for (const word of $('question').querySelectorAll('.cupid-word')) {
+    revealTimers.push(setTimeout(() => { word.dataset.visible = 'true'; }, elapsed));
+    elapsed += Math.max(145, word.textContent.length * 43);
+  }
+}
 function stopSpeech() {
+  finishReveal();
   activeSpeech = undefined;
   window.speechSynthesis?.cancel();
   if ($('cupid-stage').dataset.state === 'speaking') cupidState('idle');
@@ -74,24 +88,61 @@ $('save-guide').onclick = action($('save-guide'), async () => {
   $('status').textContent = 'Question guide saved.';
 });
 function speak() {
-  if (!window.speechSynthesis || !$('question').textContent) { resumeListening(); return; }
+  const caption = $('question');
+  const text = caption.getAttribute('aria-label');
+  if (!text) return;
   stopListening();
   stopSpeech();
-  const speech = new SpeechSynthesisUtterance($('question').textContent);
+  if (!window.speechSynthesis) { resumeListening(); return; }
+
+  const speech = new SpeechSynthesisUtterance(text);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    caption.replaceChildren(...Array.from(text.matchAll(/\S+|\s+/g), match => {
+      if (!match[0].trim()) return document.createTextNode(match[0]);
+      const word = document.createElement('span');
+      word.className = 'cupid-word';
+      word.dataset.offset = String(match.index);
+      word.setAttribute('aria-hidden', 'true');
+      word.textContent = match[0];
+      return word;
+    }));
+  }
+
   activeSpeech = speech;
-  speech.onstart = () => { if (activeSpeech === speech) cupidState('speaking'); };
+  let startedReveal = false;
+  const reveal = () => {
+    if (activeSpeech !== speech || startedReveal) return;
+    startedReveal = true;
+    startReveal();
+  };
+  revealTimers.push(setTimeout(reveal, 350));
+  speech.onstart = () => {
+    if (activeSpeech !== speech) return;
+    cupidState('speaking');
+    reveal();
+  };
+  speech.onboundary = event => {
+    if (activeSpeech !== speech) return;
+    for (const word of caption.querySelectorAll('.cupid-word')) {
+      if (Number(word.dataset.offset) <= event.charIndex) word.dataset.visible = 'true';
+    }
+  };
   speech.onend = speech.onerror = () => {
     if (activeSpeech !== speech) return;
     activeSpeech = undefined;
+    finishReveal();
     cupidState('idle');
     resumeListening();
   };
   window.speechSynthesis.speak(speech);
 }
 function question(text) {
-  $('question').textContent = text;
+  const caption = $('question');
+  caption.textContent = text;
+  caption.setAttribute('aria-label', text);
+  $('question-announcement').textContent = text;
   speak();
-  $('question').focus({ preventScroll: true });
+  caption.focus({ preventScroll: true });
 }
 $('read').onclick = speak;
 $('start').onclick = action($('start'), async () => {
@@ -315,5 +366,6 @@ $('approve').onclick = action($('approve'), async () => {
 try {
   const config = await api('guide');
   $('guide').value = config.guide;
-  $('status').textContent = config.useAI ? 'Adaptive AI mode' : 'Local demo mode · add an OpenAI API key for adaptive AI';
+  $('status').textContent = config.provider === 'kyle' ? 'Adaptive AI · Kyle API' : config.useAI ? 'Adaptive AI mode' : 'Local demo mode · add an OpenAI API key for adaptive AI';
+  $('ai-notice').hidden = !config.useAI;
 } catch (error) { report(error.message); }
