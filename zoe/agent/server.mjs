@@ -1,10 +1,28 @@
 import http from 'node:http';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readFile, writeFile, rename, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
+const host = process.env.INTERVIEW_HOST || '127.0.0.1';
+const publicUrl = process.env.INTERVIEW_PUBLIC_URL || process.env.RENDER_EXTERNAL_URL;
+const demoPassword = process.env.INTERVIEW_DEMO_PASSWORD;
+if (!['127.0.0.1', '::1', 'localhost'].includes(host) &&
+    (!publicUrl || new URL(publicUrl).protocol !== 'https:' || (demoPassword?.length ?? 0) < 16)) {
+  throw new Error('A shared demo requires an HTTPS public URL and an INTERVIEW_DEMO_PASSWORD of at least 16 characters.');
+}
+const publicOrigin = publicUrl ? new URL(publicUrl).origin : null;
+const digest = value => createHash('sha256').update(value).digest();
+const demoCredentials = demoPassword ? digest('cupid:' + demoPassword) : null;
+
+function hasDemoAccess(req) {
+  if (!demoCredentials) return true;
+  const header = req.headers.authorization ?? '';
+  if (!header.startsWith('Basic ')) return false;
+  return timingSafeEqual(digest(Buffer.from(header.slice(6), 'base64')), demoCredentials);
+}
+
 const data = process.env.INTERVIEW_DATA || join(root, '.data');
 await mkdir(data, { recursive: true, mode: 0o700 });
 const defaults = [
@@ -158,18 +176,23 @@ const assets = { '/': ['../../frontend/index.html', 'text/html'], '/app.js': ['a
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const path = url.pathname;
+  if (req.method === 'GET' && path === '/healthz') return send(res, 200, { ok: true });
+  if (!hasDemoAccess(req)) {
+    res.setHeader('WWW-Authenticate', 'Basic realm="Cupid team demo", charset="UTF-8"');
+    return send(res, 401, { error: 'Team demo sign-in required.' });
+  }
   const asset = assets[path];
   if (asset && Object.hasOwn(assets, path) && req.method === 'GET') {
     try {
       const file = await readFile(asset[0].startsWith('/') ? asset[0] : join(root, asset[0]));
-      res.writeHead(200, { 'Content-Type': asset[1] });
+      res.writeHead(200, { 'Content-Type': asset[1], ...(demoCredentials ? { 'Cache-Control': 'private, no-store' } : {}) });
       return res.end(file);
     } catch { return send(res, 404, { error: 'Asset not found.' }); }
   }
   try {
     if (req.method === 'GET' && path === '/api/guide') return send(res, 200, { guide: await read('guide.json', defaults), useAI, provider: kyleUrl ? 'kyle' : directAI ? 'openai' : 'local', elevenLabs: Boolean(voiceKey) });
     if (req.method !== 'POST') return send(res, 404, { error: 'Route not found.' });
-    if (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host) return send(res, 403, { error: 'Invalid origin.' });
+    if (req.headers.origin && req.headers.origin !== (publicOrigin || 'http://' + req.headers.host)) return send(res, 403, { error: 'Invalid origin.' });
     const args = await body(req, path === '/api/approve' ? 400000 : 48000);
     if (path === '/api/guide') {
       if (typeof args.guide !== 'string' || !args.guide.trim() || args.guide.length > 8000) return send(res, 400, { error: 'Enter up to 8,000 characters of guidance.' });
@@ -245,6 +268,6 @@ const server = http.createServer(async (req, res) => {
   }
 });
 server.on('error', error => { console.error(error.message); process.exitCode = 1; });
-server.listen(Number(process.env.PORT || 8787), '127.0.0.1', () => {
-  console.log('Interview app: http://127.0.0.1:' + server.address().port);
+server.listen(Number(process.env.PORT || 8787), host, () => {
+  console.log('Interview app: ' + (publicOrigin || 'http://' + host + ':' + server.address().port));
 });

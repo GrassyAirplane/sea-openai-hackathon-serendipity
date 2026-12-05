@@ -31,3 +31,16 @@ In this mode Kyle generates questions and the final summary. Zoe keeps the trans
 ## ElevenLabs voice
 
 Set `ELEVENLABS_API_KEY` when launching this server to speak Cupid’s questions with ElevenLabs. `ELEVENLABS_VOICE_ID` optionally overrides Bella. The server sends the current question text to ElevenLabs and reuses generated audio for replays within that interview. Browser speech is used when ElevenLabs is unavailable. Keep the API key in the server environment.
+
+## Share a password-protected team demo
+
+The repository's [Render Blueprint](../../render.yaml) deploys the Cupid web server as a free web service. In the [Render Dashboard](https://dashboard.render.com/), choose **New → Blueprint** and connect this repository. When prompted, enter:
+
+- `INTERVIEW_DEMO_PASSWORD` — a new team demo password of at least 16 characters.
+- `ELEVENLABS_API_KEY` — your ElevenLabs Text to Speech key. This stays in the service environment.
+
+After the deploy is healthy, open its HTTPS service URL. Sign in with username `cupid` and the demo password. Share the URL and provide the demo password separately. Everyone uses the server's ElevenLabs account and credit quota.
+
+By default, the hosted demo uses local guide prompts and Bella's voice. To use Kyle's adaptive backend, set `KYLE_INTERVIEW_URL` and `KYLE_INTERVIEW_TOKEN` in Render and point them to a reachable Kyle service. A localhost Kyle URL only works when both servers run together. Alternatively, set `OPENAI_API_KEY` for direct model-led interviews.
+
+Use synthetic answers and omit real selfies in the team demo. The free service can sleep and its filesystem is ephemeral. Download approved test records before the service restarts. Use a single server instance for the demo because active sessions are held in memory.
