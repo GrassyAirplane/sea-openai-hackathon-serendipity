@@ -31,7 +31,7 @@ const server=http.createServer(async(req,res)=>{
     if(!file.startsWith(base+path.sep)){res.writeHead(403).end();return;}
     const info=await stat(file);
     const etag='"'+info.size.toString(16)+'-'+Math.trunc(info.mtimeMs).toString(16)+'"';
-    const headers={'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'public, max-age=0, must-revalidate','ETag':etag};
+    const headers={'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':url.searchParams.has('v')&&/\.(glb|png|jpg|webp)$/i.test(file)?'public, max-age=300':'public, max-age=0, must-revalidate','ETag':etag};
     if(req.headers['if-none-match']===etag){res.writeHead(304,headers).end();return;}
     const bytes=await readFile(file);res.writeHead(200,headers);res.end(bytes);
   }catch{res.writeHead(404).end('Not found');}

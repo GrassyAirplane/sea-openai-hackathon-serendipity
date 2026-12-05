@@ -27,7 +27,7 @@ def day(day:int=1,seed:int=42,run:str='',run_type:str='test'):
 @router.get('/world')
 @router.get('/world/')
 @router.get('/world/{path:path}')
-def asset(path:str=''):
+def asset(path:str='',v:str=''):
     pieces=path.split('/')
     if '..' in pieces or any(part.startswith('.') for part in pieces):return JSONResponse({'error':'Not found'},status_code=404)
     if pieces[0] in ('outdoor','people','venues','mrt'):base=ROOT/'asset'/pieces[0];relative='/'.join(pieces[1:])
@@ -35,4 +35,5 @@ def asset(path:str=''):
     else:base=ROOT/'asset/mamak';relative=path or 'index.html'
     file=(base/relative).resolve()
     if not file.is_relative_to(base.resolve()) or not file.is_file() or file.suffix.lower() not in {'.html','.mjs','.js','.css','.json','.glb','.png','.jpg','.jpeg','.webp'}:return JSONResponse({'error':'Asset not found'},status_code=404)
-    return FileResponse(file,headers={'Cache-Control':'public, max-age=0, must-revalidate'})
+    cache='public, max-age=300' if v and file.suffix.lower() in {'.glb','.png','.jpg','.jpeg','.webp'} else 'public, max-age=0, must-revalidate'
+    return FileResponse(file,headers={'Cache-Control':cache})

@@ -18,6 +18,7 @@ import {cityInteractions} from './city-interactions.mjs';
 
 import {KylePlayback} from './kyle-playback.mjs';
 import {createTraffic} from './traffic.mjs';
+import {assetURL,preloadScenes} from './scene-preload.mjs';
 
 const params=new URLSearchParams(location.search),key=params.get('scene')||'world',isWorld=key==='world',isTrain=key==='interior',isStop=key==='station';
 
@@ -95,8 +96,16 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cameraKeys.
 
 function moveCamera(dt){const x=Number(cameraKeys.has('KeyD')||cameraKeys.has('ArrowRight'))-Number(cameraKeys.has('KeyA')||cameraKeys.has('ArrowLeft')),z=Number(cameraKeys.has('KeyW')||cameraKeys.has('ArrowUp'))-Number(cameraKeys.has('KeyS')||cameraKeys.has('ArrowDown'));if(!x&&!z)return;interactions?.stopFollow();follow=false;pressed('follow',false);controls.autoRotate=false;pressed('rotate',false);camera.getWorldDirection(panForward);panForward.y=0;if(panForward.lengthSq()<.001)panForward.set(0,0,-1);panForward.normalize();panRight.crossVectors(panForward,camera.up).normalize();const pace=THREE.MathUtils.clamp(camera.position.distanceTo(controls.target)*.35,isWorld?6:2,isWorld?60:12)*(cameraKeys.has('ShiftLeft')||cameraKeys.has('ShiftRight')?2.5:1);panDelta.copy(panForward).multiplyScalar(z).addScaledVector(panRight,x).normalize().multiplyScalar(pace*dt);camera.position.add(panDelta);controls.target.add(panDelta);}
 
+const assetRevision=(plan.buildId||plan.revision||'legacy')+'-preload1';
+THREE.DefaultLoadingManager.setURLModifier(url=>assetURL(url,assetRevision));
 const loader=new GLTFLoader(),library=new WorldboxAvatars({catalogURL:new URL('./people/catalog.json',import.meta.url)}),cast=new Map(),staff=[];let traffic,train,worldRoot,interactions,doors=[],targets=[],loaded=false;
 
+// Begin the scene and shared avatar downloads together rather than in sequence.
+const scenePromise=loader.loadAsync(config.url);
+const trainPromise=(isWorld||isStop)?loader.loadAsync('/outdoor/Malaysia2_Shuttle.glb'):null;
+const avatarsReady=library.ready().then(()=>Promise.all(library.catalog.avatars.filter(a=>roster.some(p=>p.avatarId===a.id)).map(a=>library.loadTemplate(a))));
+// Attach handlers immediately; the main loading block reports any failure.
+scenePromise.catch(()=>{});trainPromise?.catch(()=>{});avatarsReady.catch(()=>{});
 const cloth=await new THREE.TextureLoader().loadAsync('/people/malaysian_clothing_atlas_v1.png');cloth.colorSpace=THREE.SRGBColorSpace;cloth.flipY=false;cloth.magFilter=THREE.NearestFilter;cloth.generateMipmaps=true;
 
 function cheapMaterials(root){root.traverse(o=>{if(!o.isMesh)return;o.castShadow=!isWorld;o.receiveShadow=!isWorld;for(const m of [o.material].flat()){if(m.transmission){m.transmission=0;m.transparent=true;m.opacity=.3;m.depthWrite=false;}if(m.name.startsWith('Malaysian_textile'))m.map=cloth;}});}
@@ -111,12 +120,13 @@ function target(p,size,url,label,meta={}){const box=new THREE.Mesh(new THREE.Box
 
 try{
 
- const g=await loader.loadAsync(config.url);worldRoot=g.scene;cheapMaterials(g.scene);if(key==='mamak')g.scene.traverse(o=>{if(o.type==='Object3D'&&o.name.startsWith('Chair'))o.rotateY(Math.PI);});scene.add(g.scene);radius=new THREE.Box3().setFromObject(g.scene).getBoundingSphere(new THREE.Sphere()).radius;view(...config.overview,true);
+ const g=await scenePromise;worldRoot=g.scene;cheapMaterials(g.scene);if(key==='mamak')g.scene.traverse(o=>{if(o.type==='Object3D'&&o.name.startsWith('Chair'))o.rotateY(Math.PI);});scene.add(g.scene);radius=new THREE.Box3().setFromObject(g.scene).getBoundingSphere(new THREE.Sphere()).radius;view(...config.overview,true);
 
- if(isWorld||isStop){train=(await loader.loadAsync('/outdoor/Malaysia2_Shuttle.glb')).scene;train.traverse(o=>{if(o.userData.slide!==undefined)doors.push({o,base:o.position.x,slide:o.userData.slide});});cheapMaterials(train);batchStatic(train);scene.add(train);if(isWorld){train.userData.target=target([0,2,0],[15,3.4,3.2],'?scene=interior','River shuttle / Tren ulang alik',{kind:'train'});for(const v of plan.venues)target([v.position[0],v.position[1]+(v.kind==='tower'?7:v.upperStorey?3.4:1.8),v.position[2]],[v.footprint[0],v.kind==='tower'?16:v.upperStorey?7:4.5,v.footprint[1]],v.id==='mamak-original'?'?scene=mamak':'?scene=venue&id='+encodeURIComponent(v.id),v.name,{kind:v.kind,district:v.district});for(const s of plan.stops)target([s.position[0],s.position[1]+1.2,s.position[2]],[15,4,2.5],'?scene=station&stop='+s.id,s.name,{kind:'station'});}}
+ if(isWorld||isStop){train=(await trainPromise).scene;train.traverse(o=>{if(o.userData.slide!==undefined)doors.push({o,base:o.position.x,slide:o.userData.slide});});cheapMaterials(train);batchStatic(train);scene.add(train);if(isWorld){train.userData.target=target([0,2,0],[15,3.4,3.2],'?scene=interior','River shuttle / Tren ulang alik',{kind:'train'});for(const v of plan.venues)target([v.position[0],v.position[1]+(v.kind==='tower'?7:v.upperStorey?3.4:1.8),v.position[2]],[v.footprint[0],v.kind==='tower'?16:v.upperStorey?7:4.5,v.footprint[1]],v.id==='mamak-original'?'?scene=mamak':'?scene=venue&id='+encodeURIComponent(v.id),v.name,{kind:v.kind,district:v.district});for(const s of plan.stops)target([s.position[0],s.position[1]+1.2,s.position[2]],[15,4,2.5],'?scene=station&stop='+s.id,s.name,{kind:'station'});}}
 
  document.querySelector("#status").textContent="Loading residents / Memuatkan penduduk…";
 
+ await avatarsReady;
  const residents=await Promise.all(sim.people.map(p=>spawn(p)));
 
  for(const a of residents)cast.set(a.person.id,a);
@@ -125,6 +135,11 @@ try{
 
  if(isWorld)traffic=await createTraffic({THREE,scene,plan,loader,count:10});
  loaded=true;document.body.dataset.ready='true';
+ const sceneURLs=['./Mamak_Scene.glb','/mrt/MRT_Interior.glb','/outdoor/Shuttle_Stop.glb','/outdoor/Malaysia2_World.glb',...catalog.flatMap(v=>['/venues/'+v.interior,'/venues/'+v.exterior])];
+ const preloader=preloadScenes({urls:sceneURLs,revision:assetRevision,current:config.url,onProgress:p=>{document.body.dataset.preloadedScenes=p.ready;},idle:callback=>'requestIdleCallback'in window?requestIdleCallback(callback,{timeout:1500}):setTimeout(callback,300)});
+ function warmLink(e){const link=e.target.closest?.('a[href]');if(!link)return;const url=new URL(link.href,location.href);if(url.origin!==location.origin)return;const sceneKey=url.searchParams.get('scene'),venue=catalog.find(v=>v.id===url.searchParams.get('id'));const file=sceneKey==='venue'&&venue?'/venues/'+(url.searchParams.get('view')==='outside'?venue.exterior:venue.interior):sceneKey==='world'?'/outdoor/Malaysia2_World.glb':sceneKey==='station'?'/outdoor/Shuttle_Stop.glb':SCENES[sceneKey]?.url;if(file)preloader.prioritize(file);}
+ document.addEventListener('pointerover',warmLink);document.addEventListener('focusin',warmLink);
+ addEventListener('pagehide',()=>preloader.stop(),{once:true});
 
 }catch(e){document.querySelector('#error').textContent='Could not load: '+e.message;console.error(e);}
 
