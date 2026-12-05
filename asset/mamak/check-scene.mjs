@@ -13,3 +13,11 @@ const library=new WorldboxAvatars({loader,catalogURL,catalog});
 for(const e of catalog.avatars){const a=await library.spawn({personId:e.id,avatarId:e.id,heightM:1.75});a.play('Sit_Idle',{fade:0});a.mixer.update(.2);a.root.updateMatrixWorld(true);let hip;a.model.traverse(o=>{if(o.isBone&&o.name==='Hips')hip=o;});assert(hip);console.log(e.id,hip.getWorldPosition(new Vector3()).toArray());a.dispose();}
 const scene=await loader.loadAsync(new URL('./Mamak_Scene.glb',import.meta.url).href);scene.scene.traverse(o=>{if(/Chair|Booth/.test(o.name)&&o.type==='Object3D')console.log(o.name,o.position.toArray(),o.quaternion.toArray());});
 console.log('PASS: six animated avatars and assembled room parsed with Three.js');
+const mrtManifest=JSON.parse(await readFile(new URL('../mrt/manifest.json',import.meta.url),'utf8'));
+for(const file of ['MRT_Station.glb','MRT_Interior.glb','MRT_Train.glb',...mrtManifest.assets.map(a=>a.file)]){
+ const gltf=await loader.loadAsync(new URL('../mrt/'+file,import.meta.url).href);let meshes=0;
+ gltf.scene.traverse(o=>{if(!o.isMesh)return;meshes++;const p=o.geometry.getAttribute('position');for(const value of p.array)assert(Number.isFinite(value),file);});
+ assert(meshes>0,`${file}: meshes exported`);
+}
+assert.equal(mrtManifest.assets.length,20);
+console.log('PASS: all 20 MRT prop GLBs and 3 complete scenes have finite mesh geometry.');

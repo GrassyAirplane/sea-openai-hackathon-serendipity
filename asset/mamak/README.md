@@ -15,4 +15,6 @@ Drag to orbit, right-drag to pan, scroll to zoom. Buttons change camera, toggle 
 
 These are prototype models based on our generated reference art. Glass appearance depends on transmission support. People use existing procedural animations; this viewer is a staged scene, not an agent simulation.
 
+The scene picker also opens the sibling Malaysian MRT station and train interior in `../mrt/`. Walkers follow clear authored paths, stop to talk, and resume walking. Head-anchored speech bubbles show scripted Malay dialogue. The simulation pause freezes walking, animation and dialogue time; visibility and speech can be toggled independently. These are demo behaviors, not live agent decisions. Run `node motion.test.mjs` to check movement and waiting along every route.
+
 Validation: `node check-scene.mjs` loads all six GLBs, their skeletons and sitting clips, and the assembled room using Three.js. Headless checks decode image dimensions only; the browser supplies visual verification. Camera presets, visibility and animation pause were checked in the browser. `viewer_preview.jpg` shows the populated overview.

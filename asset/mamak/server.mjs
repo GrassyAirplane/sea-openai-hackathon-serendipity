@@ -12,8 +12,8 @@ const server=http.createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,'http://localhost');
   const name=decodeURIComponent(url.pathname);
-  const base=name.startsWith('/vendor/')?three:root;
-  const rel=name.startsWith('/vendor/')?name.slice(8):name==='/'?'index.html':name.slice(1);
+  const base=name.startsWith('/vendor/')?three:name.startsWith('/mrt/')?path.resolve(root,'../mrt'):root;
+  const rel=name.startsWith('/vendor/')?name.slice(8):name.startsWith('/mrt/')?name.slice(5):name==='/'?'index.html':name.slice(1);
   const file=path.resolve(base,rel);
   if(!file.startsWith(base+path.sep)){res.writeHead(403).end();return;}
   const bytes=await readFile(file);
