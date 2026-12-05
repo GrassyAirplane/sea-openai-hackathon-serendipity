@@ -9,8 +9,10 @@ The viewer uses Three.js directly; no Next.js app is required. All scene and ava
 - `Mamak_Scene.glb`: assembled room.
 - `props/`: separate GLBs, metre units, base origins, embedded atlas.
 - `people/`: six normalized animated civilians plus catalog.
-- `build_mamak.py`: Blender build source (original workspace layout is documented in BLENDER_KIT.txt).
+- `build_mamak.py`: Blender build source. Run `blender --background --factory-startup --python build_mamak.py` from this directory to rebuild the room and individual props.
 
 Drag to orbit, right-drag to pan, scroll to zoom. Buttons change camera, toggle people, pause motion, and orbit automatically.
 
 These are prototype models based on our generated reference art. Glass appearance depends on transmission support. People use existing procedural animations; this viewer is a staged scene, not an agent simulation.
+
+Validation: `node check-scene.mjs` loads all six GLBs, their skeletons and sitting clips, and the assembled room using Three.js. Headless checks decode image dimensions only; the browser supplies visual verification. Camera presets, visibility and animation pause were checked in the browser. `viewer_preview.jpg` shows the populated overview.
