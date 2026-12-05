@@ -4,7 +4,7 @@ Run `npm ci`, then `npm run dev -- --port 3001` from this folder. `npm run build
 
 ## Routes
 
-- `/`: the complete clickable platform walkthrough. The intentions phase has been removed; onboarding moves from welcome to context connection. The main platform uses a soft lavender/pink background.
+- `/`: the complete clickable platform walkthrough. The intentions phase has been removed; onboarding moves from welcome to Meet Cupid, then context connection, then profile review. The main platform uses a soft lavender/pink background.
 - `/daily`: a minimal, Cupid-led personal-context demo, with one of each interaction: feeling slider, resonance multi-select, social scenario with optional nuance, priority sorting (drag/drop or accessible selection), swipe statement, daily moment reflection, correction of a clearly labelled sample impression, and an original abstract inkblot with typed reflection.
 - `/orchestrator`: the preserved activity, energy, and availability flow for exploring potential plans.
 

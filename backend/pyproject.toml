@@ -1,0 +1,13 @@
+[project]
+name = "serendipity-backend"
+version = "0.1.0"
+description = "Final FastAPI backend for Serendipity"
+requires-python = ">=3.11"
+dependencies = ["fastapi[standard]>=0.115,<1"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "httpx>=0.27,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
