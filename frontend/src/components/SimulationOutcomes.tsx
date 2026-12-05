@@ -75,7 +75,7 @@ export default function SimulationOutcomes({ onCheckIn }: {
         localStorage.setItem(key, value);
     }
     catch { } }
-    const cityOrigin = process.env.NEXT_PUBLIC_MALAYSIA_CITY_ORIGIN || 'http://127.0.0.1:4317';
+    const cityOrigin = '/world-view';
     const mapUrl = `${cityOrigin}/?scene=world&people=100&day=${day}&seed=42`;
     const followUrl = `${mapUrl}&resident=${encodeURIComponent(resident)}`;
     return <section className={styles.shell} aria-label="Your simulation recap">

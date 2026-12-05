@@ -90,3 +90,9 @@ body{background:transparent;animation:none} main{max-width:800px} header{display
 #cupid-avatar{animation:sia-flight 32s ease-in-out infinite;transform-origin:center} @keyframes sia-flight{0%,75%,100%{transform:translate(0,0)}78.125%{transform:translate(12px,9px)}81.25%{transform:translate(18px,0)}84.375%{transform:translate(12px,-9px)}87.5%{transform:translate(0,0)}90.625%{transform:translate(-12px,9px)}93.75%{transform:translate(-18px,0)}96.875%{transform:translate(-12px,-9px)}}@media(prefers-reduced-motion:reduce){#cupid-avatar{animation:none}}
 html,body{background:transparent!important;background-image:none!important;animation:none!important}body::before,body::after{display:none!important}
 main{width:100%;margin-inline:auto}
+
+/* Edit the name directly in the welcome headline. */
+#welcome #name-entry{display:inline-block;max-width:100%;vertical-align:baseline}
+#welcome #person-name{display:inline-block;box-sizing:content-box;width:4ch;max-width:100%;min-width:3ch;margin:0;padding:0 0 2px;background:transparent;border:0;border-bottom:1px solid #aa92b666;border-radius:0;box-shadow:none;color:#81708e;-webkit-text-fill-color:#81708e;font:inherit;letter-spacing:inherit;text-align:center;outline:none}
+#welcome #person-name::placeholder{color:#ad99b8;-webkit-text-fill-color:#ad99b8;opacity:1}
+#welcome #person-name:focus{border-bottom-color:#9976ad;box-shadow:0 2px 0 #9976ad33}

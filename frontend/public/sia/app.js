@@ -2,6 +2,17 @@ const interviewParams = new URLSearchParams(location.search);
 const reflection = interviewParams.get('purpose') === 'reflection';
 const reflectionContext = (interviewParams.get('context') || '').slice(0,2000);
 const $ = id => document.getElementById(id);
+let personName = (interviewParams.get('name') || '').trim().slice(0,80);
+$('person-name').value = personName;
+function updateName() {
+  personName = $('person-name').value.trim().slice(0,80);
+  $('start').disabled = !reflection && !personName;
+  $('person-name').style.width = Math.min(20, Math.max(4, personName.length + .5)) + 'ch';
+}
+$('person-name').addEventListener('input', updateName);
+updateName();
+if (reflection) { $('name-entry').hidden = true; $('person-name').required = false; }
+
 let session;
 let started;
 let timer;
@@ -218,7 +229,9 @@ function question(text) {
 }
 $('read').onclick = speak;
 $('start').onclick = action($('start'), async () => {
-  session = await api('start', { consent: true, purpose: reflection ? 'reflection' : 'onboarding', context: reflectionContext });
+  if (!reflection && !personName) { $('person-name').focus(); return; }
+  if (personName) parent.postMessage({type:'sia-name-updated',name:personName},location.origin);
+  session = await api('start', { consent: true, name:personName, purpose: reflection ? 'reflection' : 'onboarding', context: reflectionContext });
   $('welcome').hidden = true;
   $('conversation').hidden = false;
   started = Date.now();
@@ -524,5 +537,4 @@ try {
   $('guide').value = config.guide;
   $('status').textContent = config.provider === 'kyle' ? 'Adaptive AI · Kyle API' : config.useAI ? 'Adaptive AI mode' : 'Local demo mode · add an OpenAI API key for adaptive AI';
 } catch (error) { report(error.message); }
-
 

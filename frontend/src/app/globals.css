@@ -18,3 +18,5 @@ body{background:radial-gradient(ellipse at 45% 20%,#fff8f5 0%,#f2e7f1 45%,#e5e4f
 .phase-0{padding-top:0}@media(max-width:700px){.phase-0{padding:0 8px}}
 
 .review-continue{display:flex;align-items:center;gap:18px;margin:28px auto 0;padding:12px 16px;border:0;background:transparent;color:#776481;font:13px system-ui;cursor:pointer;min-height:44px}.review-continue:hover{color:#4e365c}.review-continue:focus-visible{outline:2px solid #9976ad;outline-offset:4px;border-radius:12px}
+
+.reflection-complete{text-align:center;padding:24px 0;background:transparent}.reflection-complete h1{max-width:520px;margin:18px auto;font-size:clamp(28px,4vw,38px);line-height:1.25;color:#665173}.reflection-complete .review-continue{margin:28px auto 0;background:#fff9;border:1px solid #fff;border-radius:999px;padding:15px 24px;color:#6c5779;box-shadow:0 6px 24px #70587c0a}.reflection-complete .review-continue:hover{background:#f4eaf8;border-color:#d9c7e3}.reflection-complete .review-continue span{font-size:18px}
