@@ -1,0 +1,121 @@
+{
+  "passed": true,
+  "uv_checked_meshes": 1080,
+  "files": [
+    {
+      "file": "props\\Canopy_Bay_4m.glb",
+      "textured_materials": 2,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Carriage_Door_Pair.glb",
+      "textured_materials": 2,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Carriage_Seat_3.glb",
+      "textured_materials": 4,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Exit_Keluar.glb",
+      "textured_materials": 0,
+      "embedded_images": 0
+    },
+    {
+      "file": "props\\Fare_Gate.glb",
+      "textured_materials": 2,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Grab_Pole.glb",
+      "textured_materials": 1,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Hanging_Grip.glb",
+      "textured_materials": 2,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Interior_Cutaway_Shell.glb",
+      "textured_materials": 6,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Platform_ScreenDoor_3m.glb",
+      "textured_materials": 2,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Platform_Tile_2m.glb",
+      "textured_materials": 1,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Priority_Seat.glb",
+      "textured_materials": 2,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Rail_Track_4m.glb",
+      "textured_materials": 2,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Route_Map_Panel.glb",
+      "textured_materials": 3,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Station_Bench.glb",
+      "textured_materials": 1,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Station_Column.glb",
+      "textured_materials": 2,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Station_Name_Putrajaya.glb",
+      "textured_materials": 2,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Tactile_Strip_2m.glb",
+      "textured_materials": 2,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Ticket_Machine.glb",
+      "textured_materials": 2,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Train_Exterior.glb",
+      "textured_materials": 8,
+      "embedded_images": 1
+    },
+    {
+      "file": "props\\Wayfinding_Sign.glb",
+      "textured_materials": 2,
+      "embedded_images": 1
+    },
+    {
+      "file": "MRT_Station.glb",
+      "textured_materials": 11,
+      "embedded_images": 1
+    },
+    {
+      "file": "MRT_Interior.glb",
+      "textured_materials": 12,
+      "embedded_images": 1
+    },
+    {
+      "file": "MRT_Train.glb",
+      "textured_materials": 8,
+      "embedded_images": 1
+    }
+  ]
+}

@@ -14,6 +14,8 @@ const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:tru
 function viewportWidth(){return innerWidth>650?innerWidth-260:innerWidth;}
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(viewportWidth(),innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;document.body.prepend(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color('#e8e6de');
+const isMRT=config!==SCENES.mamak;
+if(isMRT){scene.environmentIntensity=.65;renderer.toneMappingExposure=.95;}
 const pmrem=new THREE.PMREMGenerator(renderer);const room=new RoomEnvironment();scene.environment=pmrem.fromScene(room,.04).texture;room.dispose();pmrem.dispose();
 const camera=new THREE.PerspectiveCamera(40,viewportWidth()/innerHeight,.05,200);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.minDistance=2;controls.maxDistance=100;controls.maxPolarAngle=Math.PI*.49;controls.autoRotateSpeed=.5;
@@ -24,8 +26,8 @@ function view(p,t,fit=false){
  else camera.position.multiplyScalar(Math.max(1,.95/camera.aspect));
  camera.position.add(controls.target);controls.update();
 }view(...config.overview,true);
-scene.add(new THREE.HemisphereLight(0xffffff,0x68786a,2));
-const sun=new THREE.DirectionalLight(0xfff0d8,3);sun.position.set(-3,12,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:.1,far:35});sun.shadow.bias=-.0003;scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xffffff,0x68786a,isMRT?.8:2));
+const sun=new THREE.DirectionalLight(0xfff0d8,isMRT?1.8:3);sun.position.set(-3,12,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:.1,far:35});sun.shadow.bias=-.0003;scene.add(sun);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:'#e8e6de',roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=config===SCENES.station?-.8:-.15;ground.receiveShadow=true;scene.add(ground);
 const loader=new GLTFLoader(),actors=[];
 const library=new WorldboxAvatars({catalogURL:new URL('./people/catalog.json',import.meta.url)});

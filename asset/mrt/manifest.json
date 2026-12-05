@@ -4,37 +4,37 @@
     {
       "name": "Platform_Tile_2m",
       "file": "props/Platform_Tile_2m.glb",
-      "triangles": 12
+      "triangles": 32
     },
     {
       "name": "Tactile_Strip_2m",
       "file": "props/Tactile_Strip_2m.glb",
-      "triangles": 1452
+      "triangles": 1468
     },
     {
       "name": "Platform_ScreenDoor_3m",
       "file": "props/Platform_ScreenDoor_3m.glb",
-      "triangles": 1860
+      "triangles": 1924
     },
     {
       "name": "Station_Column",
       "file": "props/Station_Column.glb",
-      "triangles": 24
+      "triangles": 40
     },
     {
       "name": "Canopy_Bay_4m",
       "file": "props/Canopy_Bay_4m.glb",
-      "triangles": 52
+      "triangles": 96
     },
     {
       "name": "Station_Name_Putrajaya",
       "file": "props/Station_Name_Putrajaya.glb",
-      "triangles": 5760
+      "triangles": 5784
     },
     {
       "name": "Wayfinding_Sign",
       "file": "props/Wayfinding_Sign.glb",
-      "triangles": 9096
+      "triangles": 9120
     },
     {
       "name": "Exit_Keluar",
@@ -44,32 +44,32 @@
     {
       "name": "Station_Bench",
       "file": "props/Station_Bench.glb",
-      "triangles": 132
+      "triangles": 148
     },
     {
       "name": "Fare_Gate",
       "file": "props/Fare_Gate.glb",
-      "triangles": 2416
+      "triangles": 1452
     },
     {
       "name": "Ticket_Machine",
       "file": "props/Ticket_Machine.glb",
-      "triangles": 1236
+      "triangles": 1244
     },
     {
       "name": "Train_Exterior",
       "file": "props/Train_Exterior.glb",
-      "triangles": 868
+      "triangles": 6376
     },
     {
       "name": "Rail_Track_4m",
       "file": "props/Rail_Track_4m.glb",
-      "triangles": 108
+      "triangles": 284
     },
     {
       "name": "Carriage_Seat_3",
       "file": "props/Carriage_Seat_3.glb",
-      "triangles": 84
+      "triangles": 92
     },
     {
       "name": "Priority_Seat",
@@ -89,17 +89,17 @@
     {
       "name": "Route_Map_Panel",
       "file": "props/Route_Map_Panel.glb",
-      "triangles": 12704
+      "triangles": 12736
     },
     {
       "name": "Carriage_Door_Pair",
       "file": "props/Carriage_Door_Pair.glb",
-      "triangles": 4200
+      "triangles": 6060
     },
     {
       "name": "Interior_Cutaway_Shell",
       "file": "props/Interior_Cutaway_Shell.glb",
-      "triangles": 260
+      "triangles": 9972
     }
   ],
   "scene": "MRT_Station.glb",

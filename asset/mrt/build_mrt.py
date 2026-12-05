@@ -11,21 +11,74 @@ def mat(n,c,metal=0,rough=.65):
  m=bpy.data.materials.new(n);m.use_nodes=True;b=m.node_tree.nodes.get('Principled BSDF');b.inputs['Base Color'].default_value=(*c,1);b.inputs['Metallic'].default_value=metal;b.inputs['Roughness'].default_value=rough;return m
 ivory=mat('Warm_white',(.77,.79,.78));steel=mat('Brushed_steel',(.36,.43,.47),.7,.38);floor=mat('Station_granite',(.47,.50,.52));navy=mat('Sign_navy',(.015,.05,.10));red=mat('Putrajaya_red',(.65,.018,.045));yellow=mat('Tactile_yellow',(.95,.65,.025));black=mat('Rubber',(.018,.025,.03));blue=[mat('Seat_blue_'+str(i),c) for i,c in enumerate([(.025,.20,.48),(.04,.35,.68),(.22,.54,.75)])];window=mat('Tinted_window',(.035,.12,.17),.3,.19);green=mat('Exit_green',(.015,.32,.12));cyan=mat('Screen',(.03,.3,.42));light=mat('LED',(.88,.94,1));b=light.node_tree.nodes.get('Principled BSDF');b.inputs['Emission Color'].default_value=(.88,.94,1,1);b.inputs['Emission Strength'].default_value=1.5
 glass=mat('Safety_glass',(.6,.79,.82),0,.12);b=glass.node_tree.nodes.get('Principled BSDF');b.inputs['Transmission Weight'].default_value=.8;b.inputs['IOR'].default_value=1.45
-# Subtle procedural speckle uses the same coordinate scale on every platform module.
-nt=floor.node_tree;noise=nt.nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=65;noise.inputs['Detail'].default_value=1;ramp=nt.nodes.new('ShaderNodeValToRGB');ramp.color_ramp.elements[0].color=(.38,.41,.43,1);ramp.color_ramp.elements[1].color=(.52,.55,.57,1);nt.links.new(noise.outputs['Fac'],ramp.inputs[0]);nt.links.new(ramp.outputs[0],nt.nodes.get('Principled BSDF').inputs['Base Color'])
-# GLB uses the material's constant fallback colour; Blender retains procedural speckle.
+atlas_path=OUT/'mrt_material_atlas_v1.png'
+if not atlas_path.exists():raise RuntimeError('Generate mrt_material_atlas_v1.png before rebuilding the textured kit.')
+atlas=bpy.data.images.load(str(atlas_path));atlas.pack()
+def textured(m,cell,metres):
+ m['atlas_cell']=cell;m['tile_metres']=metres
+ nt=m.node_tree;tex=nt.nodes.new('ShaderNodeTexImage');tex.image=atlas;tex.interpolation='Closest'
+ nt.links.new(tex.outputs['Color'],nt.nodes.get('Principled BSDF').inputs['Base Color'])
+textured(floor,0,1.0);textured(ivory,9,1.2);textured(steel,2,.8)
+textured(black,3,.8);textured(red,8,1.5);textured(window,10,1.5);textured(navy,13,.8);textured(yellow,14,.8)
+for m,cell in zip(blue,(4,5,6)):textured(m,cell,.6)
+wall_tile=mat('Station_wall_cladding',(.77,.79,.78));textured(wall_tile,1,1.2)
+vinyl=mat('Carriage_non_slip_vinyl',(.42,.45,.46));textured(vinyl,11,1)
+tactile_mat=mat('Tactile_tile',(.85,.6,.02));textured(tactile_mat,12,.8)
+door_mat=mat('Door_aluminium',(.4,.46,.48),.65,.4);textured(door_mat,15,1)
+priority_mat=mat('Priority_seat_yellow',(.9,.65,.02));textured(priority_mat,7,.6)
+lettering={}
 assets=[];current=None
 def asset(n):
  global current
  current=bpy.data.objects.new(n,None);scene.collection.objects.link(current);assets.append(current);return current
-def finish(o,m):o.parent=current;o.data.materials.append(m);return o
+def finish(o,m):
+ o.parent=current;o.data.materials.append(m)
+ if 'atlas_cell' in m:
+  if not o.data.uv_layers:raise RuntimeError('Missing UVs: '+o.name)
+  row,col=divmod(m['atlas_cell'],4)
+  for uv in o.data.uv_layers.active.data:
+   u,v=uv.uv;uv.uv=((col+.012+u*.976)/4,(3-row+.012+v*.976)/4)
+ return o
 def box(n,p,s,m):
- bpy.ops.mesh.primitive_cube_add(size=1,location=p);o=bpy.context.object;o.name=n;o.scale=s;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);return finish(o,m)
+ # Subdivide at material repeat boundaries so repetition stays inside one atlas
+ # cell and exports directly to glTF without unsupported shader nodes.
+ if n in ('Column','Roof'):m=wall_tile
+ if n=='Non_slip_floor':m=vinyl
+ if n=='Yellow_base':m=tactile_mat
+ if n=='Door':m=door_mat
+ if current and current.name=='Priority_Seat' and n in ('Seat','Back'):m=priority_mat
+ if 'atlas_cell' not in m:
+  bpy.ops.mesh.primitive_cube_add(size=1,location=p);o=bpy.context.object;o.name=n;o.scale=s;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);return finish(o,m)
+ verts=[];faces=[];uvs=[];period=m['tile_metres']
+ for axis in range(3):
+  a,b=[k for k in range(3) if k!=axis];na=max(1,math.ceil(s[a]/period));nb=max(1,math.ceil(s[b]/period))
+  for sign in (-1,1):
+   for i in range(na):
+    for j in range(nb):
+     coords=[(i,j),(i+1,j),(i+1,j+1),(i,j+1)]
+     if (-1 if axis==1 else 1)!=sign:coords.reverse()
+     face=[];face_uv=[]
+     for ia,jb in coords:
+      v=[0,0,0];v[axis]=sign*s[axis]/2;v[a]=-s[a]/2+ia*s[a]/na;v[b]=-s[b]/2+jb*s[b]/nb
+      face.append(len(verts));verts.append(v);face_uv.append(((ia-i)*s[a]/na/period,(jb-j)*s[b]/nb/period))
+     faces.append(face);uvs.append(face_uv)
+ mesh=bpy.data.meshes.new(n);mesh.from_pydata(verts,[],faces);mesh.update();uv=mesh.uv_layers.new()
+ for poly,coords in zip(mesh.polygons,uvs):
+  for li,coord in zip(poly.loop_indices,coords):uv.data[li].uv=coord
+ o=bpy.data.objects.new(n,mesh);scene.collection.objects.link(o);o.location=p;return finish(o,m)
 def cyl(n,p,r,d,m,v=12):
  bpy.ops.mesh.primitive_cylinder_add(vertices=v,radius=r,depth=d,location=p);o=bpy.context.object;o.name=n;return finish(o,m)
 def bar(n,a,b,r,m):
  a,b=Vector(a),Vector(b);o=cyl(n,(a+b)/2,r,(b-a).length,m,8);o.rotation_euler=(b-a).to_track_quat('Z','Y').to_euler();return o
 def text(s,p,size=.14,m=ivory,rot=(math.pi/2,0,0)):
+ if 'atlas_cell' in m:
+  if m.name not in lettering:
+   copy=m.copy();copy.name=m.name+'_Lettering';del copy['atlas_cell'];del copy['tile_metres']
+   bs=copy.node_tree.nodes.get('Principled BSDF')
+   for link in list(copy.node_tree.links):
+    if link.to_socket==bs.inputs['Base Color']:copy.node_tree.links.remove(link)
+   lettering[m.name]=copy
+  m=lettering[m.name]
  bpy.ops.object.text_add(location=p,rotation=rot);o=bpy.context.object;o.data.body=s;o.data.align_x='CENTER';o.data.size=size;o.data.extrude=.001;bpy.ops.object.convert(target='MESH');return finish(bpy.context.object,m)
 def dup(root,p,n=None):
  r=root.copy();r.name=n or root.name+'_instance';scene.collection.objects.link(r);r.location=p
@@ -64,7 +117,7 @@ bench=assets[-1]
 asset('Fare_Gate')
 for x in (-.44,.44):box('Gate_housing',(x,0,.50),(.22,1.1,1),steel);box('Reader',(x,-.30,1.02),(.16,.20,.04),black);cyl('Touch_area',(x,-.30,1.045),.053,.008,cyan)
 for x in (-.25,.25):box('Gate_flap',(x,0,.60),(.30,.018,.6),glass)
-text('Touch n Go',(0,-.57,.75),.09,navy)
+text('SENTUH / TAP',(0,-.57,.75),.09,navy)
 gate=assets[-1]
 asset('Ticket_Machine');box('Body',(0,0,.77),(.65,.45,1.54),ivory);box('Display',(0,-.235,1.15),(.43,.025,.40),cyan);text('TIKET / TICKETS',(0,-.25,1.43),.075,navy);box('Card_slot',(.15,-.25,.72),(.20,.05,.05),black);box('Ticket_out',(0,-.25,.40),(.4,.04,.12),black)
 machine=assets[-1]
@@ -80,6 +133,8 @@ for y in (-1.44,1.44):
 box('Cab_red',(-6.5,0,1.28),(1,2.8,2.56),red);box('Cab_mask',(-7.01,0,1.80),(.035,2.38,1.32),window)
 for y in (-1,1):box('Headlight',(-7.04,y,.61),(.04,.36,.16),light)
 box('Cab_destination',(-7.04,0,2.28),(.04,1.7,.22),navy)
+text('PUTRAJAYA SENTRAL',(-7.065,0,2.25),.10,ivory,(math.pi/2,0,-math.pi/2))
+text('MRT  /  LALUAN PUTRAJAYA',(2,-1.48,.50),.12,ivory)
 for x in (-4,4):
  box('Bogie',(x,0,-.38),(1.5,2.2,.5),black)
  for y in (-1,1):
@@ -107,13 +162,16 @@ text('Kwasa Damansara  >  TRX  >  Putrajaya Sentral',(0,-.03,2.18),.064,navy)
 route=assets[-1]
 asset('Carriage_Door_Pair')
 for x in (-.33,.33):box('Door',(x,0,1.1),(.64,.065,2.2),steel);box('Window',(x,-.04,1.5),(.46,.02,.75),window)
-text('BERDIRI DI BELAKANG GARISAN',(0,-.05,2.30),.065,navy)
+text('STAND BEHIND THE LINE /\nBERDIRI DI BELAKANG GARISAN',(0,-.05,2.40),.05,navy)
 doors=assets[-1]
 asset('Interior_Cutaway_Shell');box('Non_slip_floor',(0,0,-.06),(9.6,2.9,.12),floor);box('Back_lower_wall',(0,1.43,.55),(9.6,.08,1.1),ivory);box('Back_header',(0,1.43,2.34),(9.6,.08,.32),ivory)
 for x in (-3.8,-2.8,-1.8,1.8,2.8,3.8):box('Window',(x,1.43,1.62),(.85,.06,.9),window)
 for x in (-4.7,-.8,.8,4.7):box('Pillar',(x,1.43,1.65),(.10,.12,1.15),ivory)
 for x in (-4.8,4.8):box('End_wall',(x,0,1.25),(.10,2.9,2.5),ivory);box('Gangway',(x*1.015,0,1.1),(.08,1.1,2.2),black)
 for y in (-.60,.60):bar('Overhead_rail',(-4.5,y,2.3),(4.5,y,2.3),.022,yellow)
+for x,notice in [(-2.8,'PRIORITY SEAT /\nTEMPAT DUDUK KEUTAMAAN'),(2.8,'NO FOOD OR DRINK /\nDILARANG MAKAN DAN MINUM')]:
+ box('Passenger_notice',(x,1.37,2.30),(1.5,.025,.28),navy)
+ text(notice,(x,1.35,2.36),.055,ivory)
 shell=assets[-1]
 
 manifest=[]
