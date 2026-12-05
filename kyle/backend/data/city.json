@@ -1,0 +1,6 @@
+[
+  {"id":"kopi","name":"Kopi & Kata cafe","capacity":6,"hours":["09:00","11:00","13:00","15:00","18:00"],"interests":["coffee","food","sketching"]},
+  {"id":"park","name":"KLCC Park run club","capacity":6,"hours":["09:00","11:00","13:00","15:00","18:00","21:00"],"interests":["running","photography","birds"]},
+  {"id":"books","name":"Kinokuniya corner","capacity":6,"hours":["11:00","13:00","15:00","18:00","21:00"],"interests":["books","poetry","sketching"]},
+  {"id":"jazz","name":"Bangsar jazz bar","capacity":6,"hours":["18:00","21:00"],"interests":["jazz","music","photography"]}
+]

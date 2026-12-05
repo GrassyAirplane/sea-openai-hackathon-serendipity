@@ -1,0 +1,622 @@
+{
+  "aina": {
+    "occupation": "Sign painter and lettering designer",
+    "workplace": "market",
+    "workdays": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "project": "Paint the old coffee-shop signs before their owners replace them.",
+    "habits": "Keeps pencil rubbings in a battered tin. Protects Sunday breakfast with her sister.",
+    "breakfast": "kopi",
+    "lunch": "mamak",
+    "evenings": [
+      "court",
+      "gym",
+      "books"
+    ],
+    "days_off": [
+      "trail",
+      "market",
+      "grocer"
+    ],
+    "voice": "My ruler stays home on weekends.",
+    "stories": [
+      [
+        "I got permission to trace the old sign above the kopitiam. The last letter leans a little.",
+        "Will you straighten it in the drawing?",
+        "No chance. That lean is how I know which shop it is."
+      ],
+      [
+        "My sister kept the first menu I painted for her. I spelled noodles wrong.",
+        "Did she make you paint it again?",
+        "Worse. She framed the mistake and put it next to the till."
+      ]
+    ],
+    "commitments": [
+      {
+        "day": 1,
+        "time": "18:00",
+        "venue": "court",
+        "activity": "Tuesday doubles with the neighbourhood club"
+      },
+      {
+        "day": 5,
+        "time": "09:00",
+        "venue": "trail",
+        "activity": "Sketch the trail before the crowd arrives"
+      }
+    ],
+    "followups": [
+      [
+        "How's that crooked letter coming along?",
+        "Still crooked! The owner brought out a photo from 1984 so I could get the colour right."
+      ],
+      [
+        "Has your sister taken the menu off the wall yet?",
+        "She's put a price sticker on it. Says the spelling mistake makes it collectible."
+      ]
+    ]
+  },
+  "mei": {
+    "occupation": "Independent bookseller and reading-group host",
+    "workplace": "books",
+    "workdays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "project": "Put together a lending shelf for readers who work late shifts.",
+    "habits": "Tucks paper receipts into books as bookmarks. Saves Monday afternoons for the wholesale book run.",
+    "breakfast": "kopi",
+    "lunch": "noodles",
+    "evenings": [
+      "gym",
+      "books",
+      "music"
+    ],
+    "days_off": [
+      "trail",
+      "books",
+      "grocer"
+    ],
+    "voice": "I have a bookmark for exactly this emergency.",
+    "stories": [
+      [
+        "Someone returned a paperback with three possible endings pencilled in.",
+        "Which ending did you like?",
+        "The tiny fourth one in the margin. Two people miss the same train."
+      ],
+      [
+        "I put a blank notebook on the swap shelf. It's coming back with recipes.",
+        "Are people leaving their names?",
+        "Only their favourite breakfast orders. I quite like it that way."
+      ]
+    ],
+    "commitments": [
+      {
+        "day": 2,
+        "time": "18:00",
+        "venue": "gym",
+        "activity": "Strength session before the evening book swap"
+      },
+      {
+        "day": 6,
+        "time": "11:00",
+        "venue": "books",
+        "activity": "Host the paperback swap"
+      }
+    ],
+    "followups": [
+      [
+        "Did anyone write another ending in that paperback?",
+        "Someone pencilled in a railway timetable. Whoever it was has jokes."
+      ],
+      [
+        "Anything new in that notebook of recipes?",
+        "A recipe for kaya and a note saying to call your mum while it cools."
+      ]
+    ]
+  },
+  "dev": {
+    "occupation": "Civil engineer and volunteer run leader",
+    "workplace": "office",
+    "workdays": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "project": "Make his Saturday running group welcoming to the person who finishes last.",
+    "habits": "Pauses his watch for birds. Chooses a social doubles game over keeping score.",
+    "breakfast": "mamak",
+    "lunch": "alor",
+    "evenings": [
+      "park",
+      "court",
+      "gym"
+    ],
+    "days_off": [
+      "trail",
+      "park",
+      "court"
+    ],
+    "voice": "Timing us? Give me a second to find my watch.",
+    "stories": [
+      [
+        "We had a runner turn back halfway just to bring the last person some water.",
+        "Did the whole group wait?",
+        "At the bridge. First time we've finished together without planning it."
+      ],
+      [
+        "I lost twelve minutes on my usual loop watching a kingfisher.",
+        "Did you get a picture?",
+        "No. Best twelve minutes on the watch, though."
+      ]
+    ],
+    "commitments": [
+      {
+        "day": 3,
+        "time": "18:00",
+        "venue": "court",
+        "activity": "Mixed doubles practice"
+      },
+      {
+        "day": 5,
+        "time": "09:00",
+        "venue": "park",
+        "activity": "Pace the beginners' run club"
+      }
+    ],
+    "followups": [
+      [
+        "How did the beginners get on this week?",
+        "The runner who turned back for water led the warm-up. I barely had to say a word."
+      ],
+      [
+        "Seen your kingfisher again?",
+        "Twice. This time I left the watch at home."
+      ]
+    ]
+  },
+  "hafiz": {
+    "occupation": "Wildlife photo editor",
+    "workplace": "office",
+    "workdays": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "project": "Print a little field guide to birds seen from KL footbridges.",
+    "habits": "Carries a lens cloth in every pocket. Won't move a branch for a cleaner photograph.",
+    "breakfast": "kopi",
+    "lunch": "noodles",
+    "evenings": [
+      "park",
+      "gym",
+      "grocer"
+    ],
+    "days_off": [
+      "trail",
+      "market",
+      "park"
+    ],
+    "voice": "I'll believe it when I see the contact sheet.",
+    "stories": [
+      [
+        "I spent a whole morning waiting for a heron. The good photo was its reflection.",
+        "Did you keep the bird in the frame?",
+        "Just one foot. It took me three prints to stop cropping it out."
+      ],
+      [
+        "My dad identified a bird in my picture from the shadow alone.",
+        "What gave it away?",
+        "That ridiculous long bill. He drew it on the back of my receipt."
+      ]
+    ],
+    "commitments": [
+      {
+        "day": 2,
+        "time": "18:00",
+        "venue": "gym",
+        "activity": "Strength work for carrying camera gear"
+      },
+      {
+        "day": 6,
+        "time": "09:00",
+        "venue": "trail",
+        "activity": "Walk the loop with a long lens"
+      }
+    ],
+    "followups": [
+      [
+        "Did that heron print turn out the way you wanted?",
+        "Yes. You can see one ripple and one foot. That's enough."
+      ],
+      [
+        "Did your dad get any of the other bird shadows?",
+        "He got four out of five. I haven't told him the fifth was a clothes peg."
+      ]
+    ]
+  },
+  "priya": {
+    "occupation": "Piano teacher and rehearsal accompanist",
+    "workplace": "studio",
+    "workdays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "project": "Write a tune her beginner ensemble can play together.",
+    "habits": "Taps odd time signatures on cups. Keeps Sundays for a jam and a family lunch.",
+    "breakfast": "mamak",
+    "lunch": "mamak",
+    "evenings": [
+      "music",
+      "gym",
+      "studio"
+    ],
+    "days_off": [
+      "music",
+      "trail",
+      "court"
+    ],
+    "voice": "Hang on, there's a rhythm in that.",
+    "stories": [
+      [
+        "One of my students played the wrong chord and everyone stopped. It was gorgeous.",
+        "Did you ask her to try it again?",
+        "We wrote it into the piece. She thinks I'm letting her teach next week."
+      ],
+      [
+        "Our drummer suggested rehearsing the silence between the notes.",
+        "How do you rehearse silence?",
+        "So far by laughing at whoever comes in early. It's mostly me."
+      ]
+    ],
+    "commitments": [
+      {
+        "day": 3,
+        "time": "18:00",
+        "venue": "studio",
+        "activity": "Rehearse arrangements with the rhythm section"
+      },
+      {
+        "day": 6,
+        "time": "18:00",
+        "venue": "music",
+        "activity": "Sunday jam on keys"
+      }
+    ],
+    "followups": [
+      [
+        "Did your student get to play her chord with the group?",
+        "At the end of the piece. She held it until everyone looked up."
+      ],
+      [
+        "Who's coming in early on the rests now?",
+        "Still me. The drummer gave me a pencil with WAIT written down the side."
+      ]
+    ]
+  },
+  "jin": {
+    "occupation": "Restaurant cook and supper-club organiser",
+    "workplace": "noodles",
+    "workdays": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "project": "Serve one small supper built around recipes from the night shift.",
+    "habits": "Tastes broth before touching the salt. Monday is for laundry and a long coffee.",
+    "breakfast": "kopi",
+    "lunch": "noodles",
+    "evenings": [
+      "music",
+      "grocer",
+      "gym"
+    ],
+    "days_off": [
+      "grocer",
+      "court",
+      "music"
+    ],
+    "voice": "Save me the corner piece.",
+    "stories": [
+      [
+        "I tried making my auntie's broth from her written recipe. It just says 'listen'.",
+        "Listen for what?",
+        "The first quiet bubble. I phoned her and held the pot up to the speaker."
+      ],
+      [
+        "My supper club has one seat we leave empty until the last minute.",
+        "Who got it last time?",
+        "The bus driver who helped us carry the chairs. He brought a very serious chilli sauce."
+      ]
+    ],
+    "commitments": [
+      {
+        "day": 1,
+        "time": "18:00",
+        "venue": "grocer",
+        "activity": "Buy ingredients for the supper club"
+      },
+      {
+        "day": 0,
+        "time": "11:00",
+        "venue": "court",
+        "activity": "Doubles on the kitchen's day off"
+      }
+    ],
+    "followups": [
+      [
+        "Did listening to the broth work?",
+        "It did. My auntie still made me taste it with my eyes closed."
+      ],
+      [
+        "Who claimed the spare supper-club chair this time?",
+        "The driver sent his sister. Same fierce chilli sauce, different jar."
+      ]
+    ]
+  },
+  "farah": {
+    "occupation": "Community illustrator and print workshop tutor",
+    "workplace": "market",
+    "workdays": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    "project": "Turn market conversations into a hand-printed neighbourhood zine.",
+    "habits": "Works in two ink colours to keep prints affordable. Leaves a spare pencil at every table.",
+    "breakfast": "kopi",
+    "lunch": "mamak",
+    "evenings": [
+      "court",
+      "market",
+      "books"
+    ],
+    "days_off": [
+      "trail",
+      "market",
+      "studio"
+    ],
+    "voice": "Give me a pencil and thirty seconds.",
+    "stories": [
+      [
+        "The lady at the fruit stall asked why I'd drawn her weighing scale instead of her face.",
+        "What did you tell her?",
+        "That my mum remembers those scales. Now she wants a print for her stall."
+      ],
+      [
+        "I printed the second colour upside down and now the whole street looks underwater.",
+        "Are you keeping that version?",
+        "Absolutely. Only edition I've ever sold out of before lunch."
+      ]
+    ],
+    "commitments": [
+      {
+        "day": 4,
+        "time": "18:00",
+        "venue": "studio",
+        "activity": "Pull the last two-colour proofs"
+      },
+      {
+        "day": 6,
+        "time": "09:00",
+        "venue": "trail",
+        "activity": "Collect shapes for a new lino print"
+      }
+    ],
+    "followups": [
+      [
+        "Did the fruit seller get her print?",
+        "She swapped me three guavas for it. Best invoice I've sent all month."
+      ],
+      [
+        "Did you print the underwater street again?",
+        "A few. This time I had to make a very deliberate mistake."
+      ]
+    ]
+  },
+  "arun": {
+    "occupation": "Museum archive photographer",
+    "workplace": "studio",
+    "workdays": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "project": "Make a family recipe book his nieces can actually cook from.",
+    "habits": "Labels every photo twice. Moves the tripod away when someone wants to eat.",
+    "breakfast": "mamak",
+    "lunch": "alor",
+    "evenings": [
+      "gym",
+      "court",
+      "books"
+    ],
+    "days_off": [
+      "trail",
+      "grocer",
+      "books"
+    ],
+    "voice": "You can eat first. The camera will survive.",
+    "stories": [
+      [
+        "My niece asked why the recipe photo showed the pan and not the food.",
+        "What was special about the pan?",
+        "Nothing to her. Everything to my mum. So I'm taking both pictures now."
+      ],
+      [
+        "My uncle measures spices in the lid of a jam jar.",
+        "How do you put that in a recipe?",
+        "I photographed the lid next to a spoon. He says the spoon looks suspicious."
+      ]
+    ],
+    "commitments": [
+      {
+        "day": 2,
+        "time": "18:00",
+        "venue": "court",
+        "activity": "Book the back court for family doubles"
+      },
+      {
+        "day": 5,
+        "time": "11:00",
+        "venue": "grocer",
+        "activity": "Shop for the family recipe shoot"
+      }
+    ],
+    "followups": [
+      [
+        "What did your niece think of the two photos?",
+        "She chose the one with my mum's hand in it. I should have asked her sooner."
+      ],
+      [
+        "Any progress on the jam-jar measurements?",
+        "My uncle gave me the actual lid. That feels like a promotion."
+      ]
+    ]
+  },
+  "sam": {
+    "occupation": "Audio technician and community fitness coach",
+    "workplace": "gym",
+    "workdays": [
+      0,
+      1,
+      2,
+      4,
+      6
+    ],
+    "project": "Make a running mix with transitions gentle enough for a first five-kilometre run.",
+    "habits": "Tests playlists on the train with the volume down. Calls a water break before anyone asks.",
+    "breakfast": "mamak",
+    "lunch": "noodles",
+    "evenings": [
+      "court",
+      "park",
+      "music"
+    ],
+    "days_off": [
+      "trail",
+      "court",
+      "grocer"
+    ],
+    "voice": "Bet we can do that in one take.",
+    "stories": [
+      [
+        "I tested a running mix on the train. Three stops later I was still counting beats.",
+        "Which song broke the count?",
+        "The quiet one. It turned out to be the station announcement."
+      ],
+      [
+        "A beginner at my class asked for a playlist with no big finish.",
+        "What did you use for the last track?",
+        "Rain on a tin roof. We all ended up stretching for another ten minutes."
+      ]
+    ],
+    "commitments": [
+      {
+        "day": 1,
+        "time": "18:00",
+        "venue": "park",
+        "activity": "Test the easy-paced running mix"
+      },
+      {
+        "day": 5,
+        "time": "09:00",
+        "venue": "trail",
+        "activity": "Lead a walk with plenty of water breaks"
+      }
+    ],
+    "followups": [
+      [
+        "Did the station announcement make it onto the mix?",
+        "I tapped out the rhythm on a practice pad. Dev says it sounds like a train trying to dance."
+      ],
+      [
+        "How did the quiet finish go down in class?",
+        "Someone asked for a longer cooldown. That's a first."
+      ]
+    ]
+  },
+  "ren": {
+    "occupation": "Stage designer and gig poster illustrator",
+    "workplace": "studio",
+    "workdays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "project": "Build a portable backdrop that fits into a single train carriage.",
+    "habits": "Draws silhouettes before faces. Keeps Friday nights for stage setup and tea with the crew.",
+    "breakfast": "kopi",
+    "lunch": "alor",
+    "evenings": [
+      "music",
+      "books",
+      "gym"
+    ],
+    "days_off": [
+      "trail",
+      "market",
+      "court"
+    ],
+    "voice": "That deserves a better poster.",
+    "stories": [
+      [
+        "I made the backdrop fold into six panels. It fits on the train but not through my front door.",
+        "Where did you test it in the end?",
+        "In the stairwell. My neighbour got a private dress rehearsal."
+      ],
+      [
+        "I drew the crowd during a sound check. The only person dancing was the cleaner.",
+        "Did you show them the sketch?",
+        "They asked for brighter shoes. Fair note."
+      ]
+    ],
+    "commitments": [
+      {
+        "day": 4,
+        "time": "18:00",
+        "venue": "music",
+        "activity": "Set the stage for the Friday band"
+      },
+      {
+        "day": 6,
+        "time": "11:00",
+        "venue": "market",
+        "activity": "Swap gig prints with other illustrators"
+      }
+    ],
+    "followups": [
+      [
+        "Did the six-panel backdrop survive the trip?",
+        "Yes, after I labelled the hinges. The neighbour came to the gig to see it unfolded."
+      ],
+      [
+        "Did you fix the cleaner's shoes in the sketch?",
+        "Bright orange. They asked me to sign the shoelaces too."
+      ]
+    ]
+  }
+}
