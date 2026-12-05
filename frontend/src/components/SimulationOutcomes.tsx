@@ -37,36 +37,60 @@ const place = (id: string) => venues[id] || id;
 export default function SimulationOutcomes({ onCheckIn }: {
     onCheckIn?: () => void;
 }) {
-    const [day, setDay] = useState(1), [resident, setResident] = useState('aina'), [data, setData] = useState<City | null>(null), [error, setError] = useState(''), [retry, setRetry] = useState(0), [map, setMap] = useState(false), [decision, setDecision] = useState<'saved' | 'passed' | null>(null), [ready, setReady] = useState(false);
-    useEffect(() => { const controller = new AbortController(); setData(null); setError(''); setDecision(null); setReady(false); fetch(`/api/malaysia/day?day=${day}`, { signal: controller.signal }).then(async (r) => { const body = await r.json(); if (!r.ok)
-        throw Error(body.error); setData(body); }).catch(e => { if (!controller.signal.aborted)
-        setError(e.message || 'Could not load the city.'); }); return () => controller.abort(); }, [day, retry]);
+    const [day, setDay] = useState(1), [resident, setResident] = useState('aina'), [data, setData] = useState<City | null>(null), [error, setError] = useState(''), [retry, setRetry] = useState(0), [decision, setDecision] = useState<'saved' | 'passed' | null>(null), [ready, setReady] = useState(false);
+    useEffect(() => {
+        const controller = new AbortController();
+        Promise.resolve().then(() => {
+            if (controller.signal.aborted) return;
+            setData(null); setError(''); setDecision(null); setReady(false);
+            return fetch(`/api/malaysia/day?day=${day}`, { signal: controller.signal }).then(async (r) => {
+                const body = await r.json();
+                if (!r.ok) throw Error(body.error);
+                if (!controller.signal.aborted) setData(body);
+            });
+        }).catch(e => { if (!controller.signal.aborted) setError(e.message || 'Could not load the city.'); });
+        return () => controller.abort();
+    }, [day, retry]);
     const encounters = useMemo(() => data?.ticks.flatMap(t => t.encounters.filter(e => e.participants.includes(resident)).map(e => ({ ...e, time: t.time }))) || [], [data, resident]);
     const activity = data?.ticks.map(t => ({ time: t.time, agent: t.agents.find(a => a.persona_id === resident) })).filter(t => t.agent) || [];
     const met = [...new Set(encounters.flatMap(e => e.participants.filter(p => p !== resident)))];
     const opening = encounters.find(e => e.turns.some(t => /\?|want to|would you|let's/i.test(t.text))) || encounters[0];
     const key = opening ? `serendipity-opening:42:${day}:${resident}:${opening.id}` : '';
-    useEffect(() => { setDecision(null); setReady(false); if (key) {
-        try {
-            const saved = localStorage.getItem(key);
-            if (saved === 'saved' || saved === 'passed')
-                setDecision(saved);
-        }
-        catch { }
-    } setReady(true); }, [key]);
+    useEffect(() => {
+        let cancelled = false;
+        Promise.resolve().then(() => {
+            if (cancelled) return;
+            setDecision(null); setReady(false);
+            if (key) {
+                try {
+                    const saved = localStorage.getItem(key);
+                    if (saved === 'saved' || saved === 'passed') setDecision(saved);
+                } catch { }
+            }
+            setReady(true);
+        });
+        return () => { cancelled = true; };
+    }, [key]);
     function decide(value: 'saved' | 'passed') { setDecision(value); try {
         localStorage.setItem(key, value);
     }
     catch { } }
     const cityOrigin = process.env.NEXT_PUBLIC_MALAYSIA_CITY_ORIGIN || 'http://127.0.0.1:4317';
-    const mapUrl = `${cityOrigin}/?scene=world&people=100&day=${day}&seed=42&resident=${encodeURIComponent(resident)}`;
+    const mapUrl = `${cityOrigin}/?scene=world&people=100&day=${day}&seed=42`;
+    const followUrl = `${mapUrl}&resident=${encodeURIComponent(resident)}`;
     return <section className={styles.shell} aria-label="Your simulation recap">
     <header className={styles.header}>
     <div>
     <span className={styles.eyebrow}>YOUR WORLD · DUNIA ANDA</span>
-    <h1>A day, through one agent’s eyes.</h1>
-    <p>See where they went, who they met, and the conversation behind an opening.</p>
+    <h1>Your world box.</h1>
+    <p>A living neighbourhood to explore, with the moments from your agent’s day below.</p>
     </div>{onCheckIn ? <button className="secondary" onClick={onCheckIn}>Change today’s check-in ↗</button> : null}</header>
+
+    <section className={styles.map} aria-label="Live city preview">
+        <div className={styles.mapHeading}><span><i/> MALAYSIA 2 · LIVE CITY</span><a href={mapUrl} target="_blank" rel="noreferrer" aria-label="Expand city map">Expand ↗</a></div>
+        <iframe key={day} title="Your World Box — live Malaysia 2 city" src={mapUrl} loading="eager"/>
+        <div className={styles.mapCaption}><span>Drag to look around · scroll to zoom · click a place to explore</span><a href={followUrl} target="_blank" rel="noreferrer">Follow {label(resident)} ↗</a></div>
+    </section>
     <div className={styles.demo}>
     <strong>Synthetic preview</strong>
     <span>You’re following {label(resident)}, a fictional resident in Kyle’s offline simulation. Your interview and check-in have not been connected to this resident.</span>
@@ -80,13 +104,7 @@ export default function SimulationOutcomes({ onCheckIn }: {
     <label>Simulated day <select value={day} onChange={e => setDay(Number(e.target.value))}>{Array.from({ length: 7 }, (_, i) => <option key={i} value={i + 1}>Day {i + 1}</option>)}</select>
     </label>
     <span>{data ? `${data.population} residents · Kyle offline engine · seed ${data.seed}` : 'Connecting to Malaysia 2…'}</span>
-    <button className="text-button" onClick={() => setMap(!map)}>{map ? 'Hide city' : 'Explore the 3D city'} ↗</button>
     </div>
-    {map ? <div className={styles.map}>
-        <iframe key={day} title="Malaysia 2 city simulation" src={mapUrl} loading="lazy"/>
-        <a href={mapUrl} target="_blank" rel="noreferrer">Open full city ↗</a>
-        <small>City playback runs independently. This recap covers the selected simulated day.</small>
-        </div> : null}
     {error ? <div role="alert" className={styles.empty}>
         <h2>We couldn’t reach the city.</h2>
         <p>{error}</p>
