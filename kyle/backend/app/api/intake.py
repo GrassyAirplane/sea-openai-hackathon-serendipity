@@ -15,6 +15,7 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from ..gpt_city import GPTCity
+from ..hybrid import run_year
 from ..kl_city import KLCity
 from ..llm import ModelError, ResponsesModel
 from ..profiles import load_personas, parse_personas
@@ -22,18 +23,7 @@ from ..run_logs import RUN_TYPES, run_path
 from ..season import simulate
 from ..worldbox import DATA
 from . import interview as interview_chat
-
-
-def require(ok, message):
-    if not ok:
-        raise ValueError(message)
-
-
-def strings(value):
-    require(isinstance(value, list) and len(value) <= 40 and
-            all(isinstance(s, str) and 0 < len(s.strip()) <= 160 for s in value),
-            "Expected a list of short text entries")
-    return list(dict.fromkeys(s.strip() for s in value))
+from .team import agent_context, approved_brief, require, strings
 
 
 VOICE_FIELDS = ("bio", "humour", "conversation_style", "daily_rhythm")
@@ -57,14 +47,21 @@ def clean_interview(payload):
     for field in ("seeking", "interests", "values", "deal_breakers", "consent_share"):
         clean[field] = strings(payload.get(field, []))
     require(bool(clean["seeking"]), "Explicit seeking preferences required")
-    require(set(clean["consent_share"]) <= {"name", "interests", "values", *VOICE_FIELDS}, "Unknown sharing field")
+    require(set(clean["consent_share"]) <= {"name", "interests", "values", "interview_preferences", *VOICE_FIELDS}, "Unknown sharing field")
     return clean
 
 
-def make_profile(pid, interview, signals, confirmed):
+def make_profile(pid, interview, signals, confirmed, brief=None, context=None):
     profile = dict(dict.fromkeys(VOICE_FIELDS, ""), **interview)
     profile.update(id=pid, is_real_user=True, matching_opt_in=confirmed, answers={}, feedback_notes=[])
     profile["interests"] = list(dict.fromkeys(interview["interests"] + [s for group in signals.values() for s in group]))
+    if brief:
+        profile["interview_preferences"] = brief["preferences"]
+        profile["deal_breakers"] = list(dict.fromkeys(profile["deal_breakers"] + brief["requirements"]))
+    if context:
+        likes = [f["topic_tag"].split(".", 1)[1].replace("_", " ").replace("-", " ")
+                 for f in context["facts"] if f["preference"] == "likes"]
+        profile["interests"] = list(dict.fromkeys(profile["interests"] + likes))
     return asdict(parse_personas([profile])[0])
 
 
@@ -80,35 +77,87 @@ class Intake:
             with db:
                 db.execute("ALTER TABLE profiles ADD COLUMN openai_opt_in INTEGER NOT NULL DEFAULT 0")
 
+        columns = {row[1] for row in db.execute("PRAGMA table_info(profiles)")}
+        with db:
+            for column in ("zoe_brief", "agent_context"):
+                if column not in columns:
+                    db.execute(f"ALTER TABLE profiles ADD COLUMN {column} TEXT")
+
     def dispatch(self, method, path, payload):
         if path == "/v1/interview/chat" and method == "POST":
             return interview_chat.chat(payload)
         if path == "/v1/runs" and method == "POST":
             return self.run(payload)
-        route = re.fullmatch(r"/v1/profiles/([a-zA-Z0-9_-]{1,64})(?:/(interview|signals|confirm))?", path)
+        replay = re.fullmatch(r"/v1/runs/(test|actual)/([a-f0-9]{32})/(matches|scenes/([A-Za-z0-9_-]{1,100}))", path)
+        if method == "GET" and replay:
+            run_type, run_id, _, scene_id = replay.groups()
+            directory = run_path(run_type, run_id, root=self.runs_root)
+            manifest = directory / "manifest.json"
+            if not manifest.is_file() or json.loads(manifest.read_text())["status"] != "completed":
+                raise LookupError("Completed retained run not found")
+            if not scene_id:
+                return json.loads((directory / "matches.json").read_text())
+            with (directory / "events.jsonl").open() as stream:
+                for line in stream:
+                    tick = json.loads(line)
+                    for event in tick["encounters"]:
+                        if event["id"] == scene_id:
+                            return dict(day=tick["day"], time=tick["time"], **event)
+            raise LookupError("Encounter not found in this run")
+        route = re.fullmatch(r"/v1/profiles/([a-zA-Z0-9_-]{1,64})(?:/(interview|signals|confirm|zoe-interview|agent-context))?", path)
         if not route:
             raise LookupError("Unknown endpoint")
         pid, part = route.groups()
-        row = self.db.execute("SELECT interview, signals, revision, confirmed, openai_opt_in FROM profiles WHERE id=?",
+        row = self.db.execute("SELECT interview, signals, revision, confirmed, openai_opt_in, zoe_brief, agent_context FROM profiles WHERE id=?",
                               (pid,)).fetchone()
-        if not row and not (method == "PUT" and part == "interview"):
+        if not row and not (method == "PUT" and part in ("interview", "zoe-interview")):
             raise LookupError("Unknown profile")
-        interview, signals, revision, confirmed, opted_in = (json.loads(row[0]), json.loads(row[1]), *row[2:]) if row else ({}, {}, "", False, False)
+        interview, signals, revision, confirmed, opted_in = (
+            (json.loads(row[0]), json.loads(row[1]), *row[2:5]) if row else ({}, {}, "", False, False))
+        brief, context = (json.loads(v) if v else None for v in (row[5:] if row else (None, None)))
+
+        def draft():
+            return dict(revision=revision, openai_opt_in=bool(opted_in), source_interests=signals,
+                        zoe_brief=brief, agent_context=context,
+                        profile=make_profile(pid, interview, signals, bool(confirmed), brief, context))
+
         if method == "GET" and part is None:
-            return {"revision": revision, "openai_opt_in": bool(opted_in), "source_interests": signals,
-                    "profile": make_profile(pid, interview, signals, bool(confirmed))}
+            return draft()
         if method == "DELETE" and part is None:
             with self.db:
                 self.db.execute("DELETE FROM profiles WHERE id=?", (pid,))
             return {"deleted": True}
         if method == "PUT" and part == "interview":
             interview = clean_interview(payload)
+        elif method == "PUT" and part == "zoe-interview":
+            require(set(payload) == {"brief", "participant"} and isinstance(payload["participant"], dict),
+                    "Send approved brief and participant-declared matching fields")
+            incoming = approved_brief(pid, payload["brief"])
+            participant = clean_interview(payload["participant"])
+            if brief:
+                require(incoming["approvedAt"] >= brief["approvedAt"], "Stale interview approval")
+                if incoming["approvedAt"] == brief["approvedAt"]:
+                    require(incoming == brief and interview == participant,
+                            "Conflicting interview at the same approval timestamp")
+                    return draft()
+            brief, interview = incoming, participant
+        elif method == "PUT" and part == "agent-context":
+            incoming = agent_context(pid, payload)
+            if context:
+                if incoming == context:
+                    return draft()
+                require(incoming["profile_revision"] > context["profile_revision"] or
+                        (incoming["profile_revision"] == context["profile_revision"] and
+                         context["agent_active"] and not incoming["agent_active"]),
+                        "Stale or conflicting agent projection. Increment profile_revision for changes.")
+            context = incoming
         elif method == "PUT" and part == "signals":
             require(set(payload) == {"source", "interests", "collection_consent"} and
                     payload["source"] in ("self_report", "instagram_export") and payload["collection_consent"] is True,
                     "Expected participant-selected interests from self_report or instagram_export")
             signals[payload["source"]] = strings(payload["interests"])
         elif method == "POST" and part == "confirm":
+            require(not context or context["agent_active"], "User agent is paused")
             require(payload.get("revision") == revision and payload.get("matching_opt_in") is True,
                     "Confirm the current revision and explicitly opt into partner matching")
             require(type(payload.get("openai_opt_in", False)) is bool, "openai_opt_in must be boolean")
@@ -117,24 +166,27 @@ class Intake:
         confirmed = part == "confirm"
         opted_in = confirmed and payload.get("openai_opt_in", False)
         revision = revision if confirmed else secrets.token_hex(12)
-        profile = make_profile(pid, interview, signals, confirmed)
+        result = draft()
         with self.db:
-            self.db.execute("INSERT OR REPLACE INTO profiles (id, interview, signals, revision, confirmed, updated, openai_opt_in) VALUES (?,?,?,?,?,?,?)",
-                            (pid, json.dumps(interview), json.dumps(signals), revision, int(confirmed),
-                             datetime.now(timezone.utc).isoformat(), int(opted_in)))
-        return {"revision": revision, "openai_opt_in": bool(opted_in), "source_interests": signals, "profile": profile}
+            self.db.execute("""INSERT OR REPLACE INTO profiles
+                (id, interview, signals, revision, confirmed, updated, openai_opt_in, zoe_brief, agent_context)
+                VALUES (?,?,?,?,?,?,?,?,?)""",
+                (pid, json.dumps(interview), json.dumps(signals), revision, int(confirmed),
+                 datetime.now(timezone.utc).isoformat(), int(opted_in),
+                 json.dumps(brief) if brief else None, json.dumps(context) if context else None))
+        return result
 
     def run(self, payload):
         engine = payload.get("engine", "offline")
-        require(engine in ("offline", "gpt"), "Choose offline or gpt")
+        require(engine in ("offline", "gpt", "hybrid"), "Choose offline, hybrid or gpt")
         run_type = payload.get("run_type", "test")
         require(run_type in RUN_TYPES, "run_type must be test or actual")
         run_id = uuid4().hex
-        retained = "run_type" in payload or (engine == "gpt" and payload.get("source") == "demo")
+        retained = "run_type" in payload or (engine in ("gpt", "hybrid") and payload.get("source") == "demo")
         with TemporaryDirectory() as tmp:
             directory = run_path(run_type, run_id, root=self.runs_root if retained else Path(tmp))
             try:
-                if engine == "gpt":
+                if engine in ("gpt", "hybrid"):
                     result = self.run_gpt(payload, directory, run_type)
                 else:
                     result = self.run_offline(payload, directory, run_type, Path(tmp))
@@ -174,8 +226,9 @@ class Intake:
                     ticks=world.tick, dialogue="simulated")
 
     def run_gpt(self, payload, directory, run_type):
-        require(set(payload) <= {"engine", "resident_ids", "ticks", "source", "run_type"},
-                "GPT runs accept engine, source, resident_ids, ticks and run_type")
+        hybrid = payload["engine"] == "hybrid"
+        allowed = {"engine", "resident_ids", "source", "run_type"} | ({"days", "max_scenes"} if hybrid else {"ticks"})
+        require(set(payload) <= allowed, "Allowed run fields: " + ", ".join(sorted(allowed)))
         source = payload.get("source", "intake")
         require(source in ("demo", "intake"), "Choose demo or intake profiles")
         ticks = payload.get("ticks", 1)
@@ -196,6 +249,10 @@ class Intake:
                         "Every selected participant must confirm this revision for matching and OpenAI simulation")
                 profiles.append(record["profile"])
             people = parse_personas(profiles)
+        if hybrid:
+            return dict(run_year(people, directory, run_type=run_type, days=payload.get("days", 365),
+                                 max_scenes=payload.get("max_scenes", 50), model_factory=self.model_factory),
+                        source=source)
         return dict(GPTCity(people).simulate(ticks, self.model_factory, directory=directory, run_type=run_type), source=source)
 
 
@@ -225,7 +282,8 @@ def main():
                 if self.command in {"POST", "PUT"}:
                     require(self.headers.get_content_type() == "application/json", "Expected application/json")
                     length = int(self.headers.get("Content-Length", "0"))
-                    require(0 < length <= 32768, "Expected a JSON body up to 32 KiB")
+                    limit = 192 * 1024 if self.path.endswith("/zoe-interview") else 32768
+                    require(0 < length <= limit, f"Expected a JSON body up to {limit // 1024} KiB")
                     payload = json.loads(self.rfile.read(length))
                     require(isinstance(payload, dict), "Expected a JSON object")
                 result = api.dispatch(self.command, self.path, payload)

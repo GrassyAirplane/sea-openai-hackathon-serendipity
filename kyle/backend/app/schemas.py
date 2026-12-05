@@ -24,6 +24,7 @@ class Persona:
     feedback_notes: List[str]
     relationship_goal: str = ""
     matching_opt_in: bool = False
+    interview_preferences: List[str] = field(default_factory=list)
 
 
 @dataclass

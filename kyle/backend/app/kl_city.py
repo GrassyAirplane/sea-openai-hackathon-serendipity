@@ -11,6 +11,7 @@ from pathlib import Path
 from .orchestrator import Orchestrator
 from .run_logs import RUN_TYPES, run_path, write_json
 from .schemas import Action, Venue
+from .social import SocialMemory
 from .season import simulate, SCHEDULE
 from .worldbox import DATA, compatible
 
@@ -74,6 +75,8 @@ class KLCity(Orchestrator):
                          personas_path=personas_path, people=people)
         self.homes = {p.id: HOMES[i % len(HOMES)] for i, p in enumerate(self.people)}
 
+        self.social = SocialMemory(self.people) if self.lives else None
+
     def routine(self, person, hour):
         life = self.lives[person.id]
         weekday = city_life.calendar_day(self.day).weekday()
@@ -103,10 +106,24 @@ class KLCity(Orchestrator):
         return life["days_off"] + life["evenings"]
 
     def converse(self, group, venue, tick, index):
-        if not self.lives:
-            return super().converse(group, venue, tick, index)
-        return city_life.conversation(group, venue, tick, index, self.lives, self.previous_meetings,
-                                      self.rng, self.blocks, self)
+        if self.lives:
+            event = city_life.conversation(group, venue, tick, index, self.lives, self.previous_meetings,
+                                           self.rng, self.blocks, self)
+        else:
+            event = super().converse(group, venue, tick, index)
+        cue = self.social.prepare(event) if self.social else None
+        if cue:
+            self.social.add_dialogue(event, cue)
+        self.apply_generated_dialogue(event, cue)
+        if self.social:
+            self.social.remember(event, cue)
+        if cue:
+            self.social_events[event.id] = cue
+        return event
+
+    def apply_generated_dialogue(self, event, cue):
+        """Hybrid simulations can supply the final spoken lines before residents remember them."""
+
 
     def available_outing(self, a, b, venue, tick):
         """Find an open shared evening without displacing a standing commitment."""
@@ -193,11 +210,15 @@ class KLCity(Orchestrator):
     def advance(self, tick, hour, compact=False, day=1):
         self.day = day
         self.new_bookings = []
+        self.social_events = {}
         self.current_bookings = self.bookings.get(tick, [])
         previous = {id_: state.location for id_, state in self.states.items()}
         record = super().advance(tick, hour, compact, day)
         record["agent_mode"] = "kl_routine_stub_social"
         record["calendar_updates"] = self.new_bookings
+        for event in record["encounters"]:
+            if event["id"] in self.social_events:
+                event["social_context"] = self.social_events[event["id"]]
         for agent in record["agents"]:
             id_ = agent["persona_id"]
             origin, destination = previous[id_], agent["location"]

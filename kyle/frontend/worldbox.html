@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serendipity City · World Box</title><style><!--worldbox.css--></style></head>
+<body><header><div class="brand"><span class="logo" aria-hidden="true">♥</span> SERENDIPITY CITY</div><label class="view-picker">View as <select id="perspective"><option value="">City overview</option></select></label></header>
+<main><div class="left"><section class="board" aria-label="City replay">
+<div class="hud"><label id="day">DAY 01</label><b id="clock"></b><span id="tick"></span><span id="count"></span></div>
+<div id="calendar" hidden>
+<button id="yesterday" aria-label="Previous day">‹</button><label>Date <input id="date" type="date"></label><button id="tomorrow" aria-label="Next day">›</button>
+<label class="scrub">Year <input type="range" id="year" min="1" aria-label="Day of the year"></label><output id="position"></output></div>
+<div class="map-scroll"><div id="city"><canvas id="terrain" width="480" height="300" aria-hidden="true"></canvas><div id="venues"></div><div id="people"></div></div></div><div id="city-key" hidden></div>
+<nav class="transport" aria-label="Replay timeline"><button id="play">▶ PLAY</button><div id="timeline"></div><label class="speed">Speed <select id="speed"><option value="2400">1×</option><option value="1200">2×</option><option value="600">4×</option><option value="300">8×</option></select></label><span id="play-status" role="status"></span></nav></section>
+<section class="panel dialogue"><div class="section-title"><span class="yellow">▸ ENCOUNTER LOG</span><span class="meta" id="encTime"></span></div><h2 id="encTitle"></h2><div id="turns"></div></section>
+<section id="agenda" class="panel" hidden aria-label="Resident calendar">
+<div class="section-title mint">RESIDENT CALENDAR <span class="meta">SIMULATED · KL TIME</span></div>
+<div class="agenda-controls"><label>Resident <select id="agenda-person"></select></label>
+<div><button id="prev-week" aria-label="Previous week">‹</button> <strong id="week-label"></strong> <button id="next-week" aria-label="Next week">›</button></div>
+<button id="agenda-now">Replay week</button></div>
+<div class="agenda-scroll"><table id="week-grid" aria-label="Weekly timetable"></table></div>
+<div id="slot-detail" aria-live="polite"></div></section>
+<section class="panel relationships" id="relationships" hidden>
+<div class="section-title mint">♥ RELATIONSHIP HISTORY <span class="meta">SIMULATED</span></div>
+<div id="rel-controls"></div><div id="rel-summary" aria-live="polite"></div><canvas id="rel-chart" width="680" height="65" hidden></canvas><div id="rel-events"></div></section>
+</div><aside><section class="panel" id="mobility" hidden><div class="section-title mint">▸ CITY JOURNEYS</div><div id="trips"></div><details id="profile-card" hidden><summary>Resident profile &amp; routine</summary><div id="profile-content"></div></details></section><section class="panel"><div class="section-title mint"><span id="feedTitle">▸ LIVE FEED</span><span class="meta">TICK EVENTS</span></div><div id="feed"></div></section>
+<section class="panel"><div class="section-title pink"><span id="matchTitle">♥ MATCH DOSSIER</span><span class="meta" id="scope">END OF RUN</span></div><div id="match"></div></section>
+<section class="panel"><div class="section-title yellow"><span id="metricsTitle">▪ RUN METRICS</span><span class="meta">SIMULATION</span></div><div id="metrics"></div></section></aside>
+</main><footer><span>KUALA LUMPUR <em>◆</em> WORLD BOX</span><span id="run"></span></footer>
+<script id="run-data" type="application/json"><!--RUN_DATA--></script><script><!--city-art.js--></script><script><!--kl-art.js--></script><script><!--relationship-view.js--></script><script><!--agenda.js--></script><script><!--worldbox.js--></script></body></html>
