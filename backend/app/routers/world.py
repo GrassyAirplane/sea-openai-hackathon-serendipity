@@ -18,7 +18,7 @@ def simulate_day(day,seed,run,run_type):
         for index,hour in enumerate(SCHEDULE):
             tick=world.advance((current_day-1)*len(SCHEDULE)+index+1,hour,compact=True,day=current_day)
             if current_day==day:ticks.append({key:tick[key] for key in ('tick','time','agents','encounters','day') if key in tick})
-    return dict(source='KLCity · fresh offline simulation',engine='kl_offline',seed=seed,day=day,population=len(world.people),profiles=profiles,ticks=ticks)
+    return dict(source='KLCity · fresh offline simulation',engine='kl_offline',seed=seed,day=day,population=len(world.people),profiles=profiles,ticks=ticks,introductions=world.fake_agent_introductions)
 @router.get('/world/api/kyle/day')
 def day(day:int=1,seed:int=42,run:str='',run_type:str='test'):
     if not 1<=day<=(365 if run else 7) or not 0<=seed<=2147483647 or run_type not in ('test','actual') or (run and not re.fullmatch(r'[A-Za-z0-9_-]{1,100}',run)):return JSONResponse({'error':'Invalid simulation day or seed.'},status_code=400)

@@ -27,7 +27,7 @@ def build(day=1,seed=42,run_id=None,run_type='test',people=100):
             tick=world.advance((current_day-1)*len(SCHEDULE)+i+1,hour,compact=True,day=current_day)
             if current_day==day:
                 ticks.append({key:tick[key] for key in ('tick','time','agents','encounters','day') if key in tick})
-    return dict(source='Kyle KLCity · fresh offline simulation',engine='kl_offline',seed=seed,day=day,population=len(world.people),profiles=profiles,ticks=ticks)
+    return dict(source='Kyle KLCity · fresh offline simulation',engine='kl_offline',seed=seed,day=day,population=len(world.people),profiles=profiles,ticks=ticks,introductions=world.fake_agent_introductions)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

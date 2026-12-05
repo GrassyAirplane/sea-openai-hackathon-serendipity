@@ -22,13 +22,15 @@ import {assetURL,preloadScenes} from './scene-preload.mjs';
 
 const params=new URLSearchParams(location.search),key=params.get('scene')||'world',isWorld=key==='world',isTrain=key==='interior',isStop=key==='station';
 
-const [plan,roster,catalog,profiles]=await Promise.all(['/outdoor/city-plan-built.json','./city-residents.json','/venues/catalog.json','./resident-profiles.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json();})));
+const [plan,roster,catalog,profiles,fakeAgents]=await Promise.all(['/outdoor/city-plan-built.json','./city-residents.json','/venues/catalog.json','./resident-profiles.json','./fake-agents.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json();})));
 
 const crowdCount=Math.min(150,Math.max(10,Math.floor(Number(params.get('people'))||100)));
 
 for(let i=roster.length;i<crowdCount;i++)roster.push({id:'neighbour-'+i,name:'Neighbour '+(i+1)+' / Jiran',avatarId:roster[i%10].avatarId,crowd:true});
 
-const storageKey='malaysia2-physical-'+(plan.revision||2)+'-'+(plan.buildId||'legacy');
+for(const identity of fakeAgents){const person=roster.find(p=>p.id===identity.id);if(person)Object.assign(person,{name:identity.name,avatarId:identity.avatarId,fakeAgent:true});profiles[identity.id]=identity;}
+const applyFakeProfiles=()=>{for(const identity of fakeAgents)profiles[identity.id]={...profiles[identity.id],...identity};};
+const storageKey='malaysia2-fake-agents-introductions-v2-physical-'+(plan.revision||2)+'-'+(plan.buildId||'legacy');
 
 let saved;try{saved=JSON.parse(sessionStorage.getItem(storageKey));}catch{}
 
@@ -38,7 +40,7 @@ const sim=new CitySimulation(plan,roster,saved);
 
 let kyle=null,kyleLoading=false;try{const data=JSON.parse(sessionStorage.getItem(storageKey+'-kyle'));if(saved&&data&&(data.data.engine!=='kl_offline'||data.data.population===crowdCount)&&(!params.has('run')||data.data.run===params.get('run'))&&(!params.has('day')||data.data.day===Number(params.get('day')))&&(!params.has('seed')||data.data.seed===Number(params.get('seed'))))kyle=new KylePlayback(sim,data.data,data);}catch{sim.scheduleMode=false;}
 
-sim.scheduleMode=!!kyle;if(kyle?.data.profiles)Object.assign(profiles,kyle.data.profiles);
+sim.scheduleMode=!!kyle;if(kyle?.data.profiles)Object.assign(profiles,kyle.data.profiles);applyFakeProfiles();
 
 const selected=key==='mamak'?plan.venues.find(v=>v.id==='mamak-original'):plan.venues.find(v=>v.id===params.get('id'));
 
@@ -175,7 +177,7 @@ async function connectKyle(){
 
  const response=await fetch('/api/kyle/day?'+query);const data=await response.json();if(!response.ok)throw Error(data.error||'Kyle backend unavailable');
 
- Object.assign(profiles,data.profiles||{});kyle=new KylePlayback(sim,data);if(isWorld&&params.get('resident'))interactions.selectResident(params.get('resident'));try{sessionStorage.setItem(storageKey+'-enabled','1');}catch{}scheduleLabel();save();
+ Object.assign(profiles,data.profiles||{});applyFakeProfiles();kyle=new KylePlayback(sim,data);if(isWorld&&params.get('resident'))interactions.selectResident(params.get('resident'));try{sessionStorage.setItem(storageKey+'-enabled','1');}catch{}scheduleLabel();save();
 
  }catch(error){kyle=null;sim.scheduleMode=false;scheduleLabel();kyleInfo.textContent=error.message;}
 
