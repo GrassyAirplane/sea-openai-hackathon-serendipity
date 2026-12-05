@@ -96,3 +96,9 @@ main{width:100%;margin-inline:auto}
 #welcome #person-name{display:inline-block;box-sizing:content-box;width:4ch;max-width:100%;min-width:3ch;margin:0;padding:0 0 2px;background:transparent;border:0;border-bottom:1px solid #aa92b666;border-radius:0;box-shadow:none;color:#81708e;-webkit-text-fill-color:#81708e;font:inherit;letter-spacing:inherit;text-align:center;outline:none}
 #welcome #person-name::placeholder{color:#ad99b8;-webkit-text-fill-color:#ad99b8;opacity:1}
 #welcome #person-name:focus{border-bottom-color:#9976ad;box-shadow:0 2px 0 #9976ad33}
+
+#welcome .cupid-display{display:flex;align-items:baseline;justify-content:center;gap:.22em;max-width:100%;font-size:clamp(18px,4.8vw,46px);white-space:nowrap;text-wrap:nowrap}
+#welcome .cupid-display>span:first-child{flex-shrink:0}
+#welcome #name-entry{display:inline-flex;align-items:baseline;gap:.04em;min-width:0;flex-shrink:1}
+#welcome #person-name{box-sizing:border-box;min-width:2.5ch;max-width:100%;flex-shrink:1;padding-inline:.04em}
+#welcome .name-period{flex-shrink:0;color:var(--ink);-webkit-text-fill-color:currentColor}

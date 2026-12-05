@@ -32,6 +32,8 @@ def test_native_interview_keeps_literal_answers_and_approves(client,monkeypatch)
     approved=post(client,'approve',id=session['id'],brief=json.dumps(review['draft']))['record']
     assert approved['transcript']==review['transcript']
     assert approved['name']=='Aisha'
+    assert 'selfie' not in approved
+    assert 'photo' not in approved
     assert client.post('/api/sia/review',json={'id':session['id']}).status_code==404
 
 def test_reflection_is_capped_at_three_even_if_model_wants_more(client,monkeypatch):

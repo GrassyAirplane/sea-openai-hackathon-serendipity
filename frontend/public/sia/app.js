@@ -35,6 +35,50 @@ let draftBrief;
 let camera;
 let cameraRequest = 0;
 let selfie;
+let avatarResult;
+let avatarGeneration = 0;
+let demoMode = true;
+let avatarGenerationEnabled = false;
+function clearAvatar() {
+  avatarGeneration++;
+  avatarResult = undefined;
+  $('avatar-status').textContent = '';
+}
+async function createAvatar(photo) {
+  clearAvatar();
+  const generation = avatarGeneration;
+  if (!demoMode && !avatarGenerationEnabled) {
+    avatarResult = {status:'representative',source:'representative'};
+    $('avatar-status').textContent = 'Continue with a representative character. No likeness was generated.';
+    return;
+  }
+  const id = crypto.randomUUID();
+  avatarResult = {jobId:id,status:'queued'};
+  $('avatar-status').textContent = demoMode ? 'Preparing a representative character…' : 'Creating your character…';
+  try {
+    let response = await fetch('/api/avatars',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...(demoMode?{}:{photo}),consent:true,id})});
+    let job = await response.json();
+    if (!response.ok) throw new Error(job.error || 'Your character could not be created.');
+    const deadline = Date.now() + 240000;
+    while (generation === avatarGeneration && ['queued','processing'].includes(job.status) && Date.now() < deadline) {
+      avatarResult = {...job,jobId:job.jobId || id};
+      $('avatar-status').textContent = job.status === 'queued' ? 'Your character is queued…' : 'Fitting your character…';
+      await new Promise(resolve => setTimeout(resolve,2000));
+      if (generation !== avatarGeneration) return;
+      response = await fetch('/api/avatars/'+encodeURIComponent(id),{cache:'no-store'});
+      job = await response.json();
+      if (!response.ok) throw new Error(job.error || 'Your character could not be created.');
+    }
+    if (generation !== avatarGeneration) return;
+    avatarResult = {...job,jobId:job.jobId || id};
+    $('avatar-status').textContent = job.status === 'ready' ? 'Your character is ready.' : job.status === 'representative' ? 'A representative character is ready. No likeness was generated.' : job.status === 'failed' ? (job.error || 'You can continue with a representative character.') : 'Your character is still being created. You can continue.';
+  } catch (error) {
+    if (generation !== avatarGeneration) return;
+    avatarResult = {jobId:id,status:'failed',error:error.message};
+    $('avatar-status').textContent = 'Continue with a representative character, or retake your photo to try again.';
+  }
+}
+window.addEventListener('pagehide',()=>{avatarGeneration++});
 function cupidState(state) {
   $('cupid-stage').dataset.state = state;
   $('cupid-state').textContent = { idle: 'Take your time', speaking: 'SIA is speaking', listening: 'SIA is listening', thinking: 'SIA is thinking', preparing: 'SIA is about to speak' }[state];
@@ -456,14 +500,16 @@ $('capture-photo').onclick = () => {
   $('open-camera').hidden = false;
   $('approve').hidden = false;
   report('');
+  void createAvatar(selfie);
 };
 $('remove-photo').onclick = () => {
+  clearAvatar();
   selfie = undefined;
   closeCamera();
   $('selfie-preview').removeAttribute('src');
   $('selfie-preview').hidden = true;
   $('remove-photo').hidden = true;
-  $('approve').hidden = true;
+  $('approve').hidden = false;
   void openCamera();
 };
 async function review() {
@@ -516,10 +562,12 @@ $('skip').onclick = action($('skip'), () => turn(''));
 $('finish').onclick = action($('finish'), review);
 $('approve').onclick = action($('approve'), async () => {
   closeCamera();
-  const { record } = await api('approve', { id: session.id, brief: JSON.stringify(draftBrief), selfie });
+  const { record } = await api('approve', { id: session.id, brief: JSON.stringify(draftBrief) });
+  selfie = undefined;
+  $('selfie-preview').removeAttribute('src');
   $('review').hidden = true;
   $('saved').hidden = false;
-  parent.postMessage({type:'sia-interview-approved',transcript:record.transcript},location.origin);
+  parent.postMessage({type:'sia-interview-approved',transcript:record.transcript,avatar:reflection?undefined:(avatarResult||{status:'representative',source:'demo'})},location.origin);
   $('agent-id').textContent = 'Agent ID ' + record.agentId;
   $('download').href = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' }));
 });
@@ -531,6 +579,11 @@ if (reflection) {
 }
 try {
   const config = await api('guide');
+  demoMode = config.mode === 'demo';
+  avatarGenerationEnabled = config.avatarGeneration === true;
+  $('avatar-disclosure').hidden = reflection;
+  $('avatar-disclosure').textContent = demoMode ? 'Demo uses a representative character. Your photo is not uploaded.' : avatarGenerationEnabled ? 'Your photo is sent to OpenAI to create your character.' : 'You can continue with a representative character.';
+  $('capture-photo').textContent = !demoMode && avatarGenerationEnabled ? 'Create my character with OpenAI' : 'Take photo';
   elevenLabs = config.elevenLabs === true;
   $('read').disabled = !elevenLabs && !window.speechSynthesis;
   $('voice-disclosure').hidden = !elevenLabs;

@@ -15,7 +15,7 @@
     </figure>
 
   <div id="welcome">
-    <h1 class="cupid-display">Let’s start with you <span id="name-entry"><input id="person-name" name="name" aria-label="Your name" autocomplete="given-name" maxlength="80" required placeholder="name" size="4"></span>.</h1>
+    <h1 class="cupid-display"><span>Let’s start with you</span> <span id="name-entry"><input id="person-name" name="name" aria-label="Your name" autocomplete="given-name" maxlength="80" required placeholder="name" size="4"><span class="name-period">.</span></span></h1>
     <p id="voice-disclosure" hidden>SIA’s questions are sent to ElevenLabs to generate speech.</p>
     <button id="start" class="primary" disabled>Begin with SIA</button>
   </div>
@@ -43,6 +43,8 @@
   </div>
   <div id="review" hidden>
     <h1 id="review-title" tabindex="-1">A face to go with your story.</h1>
+    <p id="avatar-disclosure" hidden></p>
+    <p id="avatar-status" role="status" aria-live="polite"></p>
     <div id="photo-frame" hidden>
       <video id="camera-preview" autoplay playsinline muted hidden aria-label="Your camera preview"></video>
       <img id="selfie-preview" alt="Your captured selfie" hidden>

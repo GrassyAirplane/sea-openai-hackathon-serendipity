@@ -103,8 +103,7 @@ class Interview:
                 if not session.get('draft') or not isinstance(brief,str) or not brief.strip() or len(brief)>18000:raise ValueError('Review a valid brief first.')
                 approved=json.loads(brief)
                 if not isinstance(approved,dict):raise ValueError('The brief must be a JSON object.')
-                selfie=args.get('selfie')
-                if selfie is not None and (not isinstance(selfie,str) or len(selfie)>320000 or not re.fullmatch(r'data:image/jpeg;base64,/9j/[A-Za-z0-9+/]+={0,2}',selfie)):raise ValueError('The selfie must be a JPEG from the camera.')
-                record={**approved,'name':session.get('name',''),'agentId':session['personId'],'approvedAt':datetime.now(timezone.utc).isoformat(),'transcript':session['turns'],'selfie':selfie}
+                approved.pop('selfie',None);approved.pop('photo',None)
+                record={**approved,'name':session.get('name',''),'agentId':session['personId'],'approvedAt':datetime.now(timezone.utc).isoformat(),'transcript':session['turns']}
                 self.save(session['personId']+'.json',record);del self.sessions[args['id']];return {'record':record}
             raise LookupError('Unknown interview route.')

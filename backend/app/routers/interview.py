@@ -1,11 +1,12 @@
 import os
 from fastapi import APIRouter,Request
 from fastapi.responses import JSONResponse
+from .avatars import configured as avatar_configured
 from ..services.interview import Interview
 from ..services.voice import demo_voice,DEMO_LINES
 router=APIRouter();interview=Interview()
 @router.get('/api/sia/guide')
-async def guide():return {'guide':interview.guide(),'useAI':bool(os.getenv('OPENAI_API_KEY') or os.getenv('KYLE_INTERVIEW_URL')),'provider':'kyle' if os.getenv('KYLE_INTERVIEW_URL') else 'openai' if os.getenv('OPENAI_API_KEY') else 'local','elevenLabs':bool(os.getenv('ELEVENLABS_API_KEY'))}
+async def guide():return {'guide':interview.guide(),'avatarGeneration':avatar_configured(),'useAI':bool(os.getenv('OPENAI_API_KEY') or os.getenv('KYLE_INTERVIEW_URL')),'provider':'kyle' if os.getenv('KYLE_INTERVIEW_URL') else 'openai' if os.getenv('OPENAI_API_KEY') else 'local','elevenLabs':bool(os.getenv('ELEVENLABS_API_KEY'))}
 @router.post('/api/sia/{action}')
 async def handle(action:str,request:Request):
     if action not in {'guide','start','speech','turn','review','approve'}:return JSONResponse({'error':'Unknown interview route.'},status_code=404)

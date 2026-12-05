@@ -1,8 +1,8 @@
 # Serendipity user agent and Euan component plan
 
-Status: reviewed by Fable through Claude Code on 5 December 2026; revised first slice below. Integration contracts remain proposals until agreed with Zoe and Kyle.
+Status: reviewed on 5 December 2026; revised first slice below. Integration contracts remain proposals until agreed with Zoe and Kyle.
 
-## Fable review: adopted revisions
+## Review: adopted revisions
 
 Integrate early: freeze fixture JSON and a small shared tag vocabulary before memory implementation; prove one hardcoded decision can drive Kyle's world. Tags must be shared across interview extraction, venue attributes, preferences, and peer question topics (for example hiking, board_games, mamak, small_group, quiet). Use explicit value types rather than unstructured prose for policy matching.
 
@@ -110,6 +110,6 @@ Implementation destination: start in the application repository's euan/ director
 - Duplicate ticks/events do not duplicate moves, messages, or opportunities; invalid actions cannot mutate the world.
 - A check-in visibly changes agent behavior and produces an explainable candidate, with final attendance decided by the user.
 
-## Review questions for Fable
+## Review questions
 
 Is the agent's representation understandable and editable? Are simulated behavior and real user facts clearly separated? Are component boundaries practical for parallel team work? Does the first slice show genuine adaptation without needing the complete world or external connectors? Identify missing failure cases and cut scope before expanding features.
