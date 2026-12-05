@@ -215,7 +215,6 @@ function question(text) {
 }
 $('read').onclick = speak;
 $('start').onclick = action($('start'), async () => {
-  if (!$('consent').checked) throw new Error('Please confirm consent before starting.');
   session = await api('start', { consent: true });
   $('welcome').hidden = true;
   $('conversation').hidden = false;
@@ -513,4 +512,5 @@ try {
   $('guide').value = config.guide;
   $('status').textContent = config.provider === 'kyle' ? 'Adaptive AI · Kyle API' : config.useAI ? 'Adaptive AI mode' : 'Local demo mode · add an OpenAI API key for adaptive AI';
 } catch (error) { report(error.message); }
+
 
