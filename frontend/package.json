@@ -7,13 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "sia": "node scripts/start-sia.mjs",
-    "connectors": "python scripts/start-connectors.py"
+    "backend": "node ../scripts/dev.mjs --backend-only"
   },
   "dependencies": {
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

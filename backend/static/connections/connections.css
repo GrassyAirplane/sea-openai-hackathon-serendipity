@@ -1,0 +1,26 @@
+:root{color:#233b33;background:#f7f7f0;font:16px/1.55 "DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}header{height:78px;padding:0 max(6vw,24px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d9dfd3;background:#fbfbf6}
+.wordmark{font:600 1.4rem Georgia,serif;display:flex;gap:10px;align-items:center}.mark{font-size:2rem;color:#bd623b}
+nav{border:1px solid #c8d1c6;border-radius:30px;padding:3px;display:flex;gap:3px}button{font:inherit;cursor:pointer}nav button{border:none;background:none;color:#42594f;font-size:.8rem;font-weight:650;border-radius:22px;padding:4px 12px}nav [aria-pressed=true]{background:#27483c;color:white}button:focus-visible,summary:focus-visible{outline:3px solid #af692b;outline-offset:3px}
+main{width:min(800px,calc(100% - 40px));margin:48px auto 70px}.intro{display:flex;align-items:center;justify-content:space-between;gap:20px}.section-label{margin:0;color:#526b59;font-size:.8rem;font-weight:650}.intro h1{font:500 clamp(2.4rem,6vw,3.6rem)/1.08 "DM Serif Text",Georgia,serif;letter-spacing:-.045em;margin:8px 0 14px}.intro p:last-child{max-width:500px;color:#4c6257;margin:0}.orbit{flex:none;width:112px;height:100px;position:relative;display:grid;place-items:center;overflow:hidden}.orbit i{position:absolute;width:92px;height:47px;border:1px solid #a0b8a2;border-radius:50%;transform:rotate(42deg)}.orbit i:last-child{transform:rotate(-42deg)}.orbit b{color:#bd623b;font-size:1.7rem}
+#notice{font-size:.9rem;color:#4b5e53;margin:24px 0 12px}#notice:empty{margin:24px 0 0}
+article{background:#fffefa;border:1px solid #d7ded1;border-radius:16px;margin:10px 0;padding:20px;display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:16px}article h2{margin:0;font-size:1.08rem;line-height:1.4}article p{font-size:.88rem;color:#506357;margin:3px 0 0}.icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;font:bold 1.5rem Arial}.spotify{background:#dcf4d9;color:#1d6039}.youtube{background:#ffe4dd;color:#b93825}.linkedin{background:#e1edf8;color:#245e92}.state{display:block;font-size:.76rem;font-weight:600;color:#59685e;margin-top:4px}.linked{color:#1f6946}.action{border-radius:24px;background:#244738;color:white;border:0;font-size:.85rem;font-weight:650;padding:10px 18px;min-width:100px}.action.disconnect{background:#edf2e9;color:#274536}.action:disabled{background:#edf0e8;color:#5c685e;cursor:default}
+details{margin-top:24px;border-top:1px solid #d7ded1;padding:17px 0;color:#43594d;font-size:.88rem}summary{cursor:pointer;font-weight:650}details p{max-width:73ch} @media(max-width:550px){header{height:64px}main{margin-top:32px}.orbit{display:none}article{grid-template-columns:40px 1fr;gap:10px 12px;padding:16px}.icon{width:40px;height:40px}article button{grid-column:2;justify-self:start}}
+
+.data-access{grid-column:2/-1;margin:0;padding:8px 0 0;overflow-wrap:anywhere}.data-access p{margin:.4em 0}
+.instagram{background:#fae5ef;color:#963763}.reddit{background:#ffeadf;color:#923c19}
+.x,.threads,.tiktok{background:#e9e8eb;color:#232127}.facebook{background:#e1ecff;color:#2657a3}
+.discord{background:#eae8fc;color:#4e4ba4}
+.icon svg{width:28px;height:28px;fill:currentColor}
+.icon.spotify{color:#168348}.icon.youtube{color:#f03}.icon.linkedin{color:#0a66c2}
+.icon.instagram{color:#c13584}.icon.reddit{color:#e54100}.icon.facebook{color:#0866ff}.icon.discord{color:#5865f2}
+.action[aria-busy=true]{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;background:#244738;color:white}
+.action[aria-busy=true]::before{content:"";width:.9em;height:.9em;border:2px solid #ffffff68;border-top-color:white;border-radius:50%;animation:connect-spin .8s linear infinite}
+@keyframes connect-spin{to{transform:rotate(360deg)}}
+#toast{position:fixed;z-index:2;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);border-radius:12px;background:#213c31;color:white;box-shadow:0 6px 24px #132a202d;font-size:.95rem}
+#toast:not(:empty){padding:12px 20px}
+@media(prefers-reduced-motion:reduce){.action[aria-busy=true]::before{animation:none}}
+.demo-heading{font-size:.85rem;margin:12px 0 4px}
+.demo-profile{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 8px;font-size:.85rem}
+.demo-profile dt{color:#506357}.demo-profile dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:550px){.demo-profile{display:block}.demo-profile dt:not(:first-child){margin-top:6px}}

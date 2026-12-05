@@ -5,3 +5,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+.data/
+app/engine/data/runs/

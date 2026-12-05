@@ -1,8 +1,4 @@
 import {NextRequest} from 'next/server';
-async function proxy(request:NextRequest,{params}:{params:Promise<{path?:string[]}>}){
- const {path=[]}=await params;const route=path.join('/');const providers=new Set(['spotify','youtube','linkedin','instagram','reddit','x','threads','facebook','tiktok','discord']);const valid=['','status','session','authorize','authorize.js','brands.js','style.css','page.js'].includes(route)||(path.length===2&&['callback','link'].includes(path[0])&&providers.has(path[1]));if(!valid)return new Response('Not found',{status:404});
- const origin=request.nextUrl.origin;if(['POST','DELETE'].includes(request.method)&&request.headers.get('origin')!==origin)return Response.json({error:'Open connections from this app.'},{status:403});
- const target=process.env.KYLE_CONNECTIONS_URL||'http://127.0.0.1:8768';const headers=new Headers();for(const key of ['content-type','cookie','origin']){const value=request.headers.get(key);if(value)headers.set(key,value)}
- try{const upstream=await fetch(target+'/connections'+(route?'/'+route:'')+request.nextUrl.search,{method:request.method,headers,body:['GET','HEAD'].includes(request.method)?undefined:await request.text(),cache:'no-store',redirect:'manual',signal:AbortSignal.timeout(15000)});const outgoing=new Headers({'cache-control':'no-store'});for(const key of ['content-type','set-cookie','location','referrer-policy']){const value=upstream.headers.get(key);if(value)outgoing.set(key,value)}return new Response(upstream.status===303||upstream.status===302?null:await upstream.arrayBuffer(),{status:upstream.status,headers:outgoing})}catch{return Response.json({error:'Connection service unavailable.'},{status:503})}
-}
-export const GET=proxy;export const POST=proxy;export const DELETE=proxy;
+import {forwardBackend} from '@/lib/backend';
+async function handle(request:NextRequest,{params}:{params:Promise<{path?:string[]}>}){const {path=[]}=await params;if(path.some(piece=>piece==='..'||piece.includes('/')))return new Response('Not found',{status:404});return forwardBackend(request,'/connections'+(path.length?'/'+path.map(encodeURIComponent).join('/') : ''))}
+export const GET=handle;export const POST=handle;export const DELETE=handle;

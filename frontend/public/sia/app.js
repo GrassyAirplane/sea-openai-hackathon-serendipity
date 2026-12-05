@@ -1,3 +1,6 @@
+const interviewParams = new URLSearchParams(location.search);
+const reflection = interviewParams.get('purpose') === 'reflection';
+const reflectionContext = (interviewParams.get('context') || '').slice(0,2000);
 const $ = id => document.getElementById(id);
 let session;
 let started;
@@ -139,7 +142,7 @@ async function speak() {
       const fallback = () => {
         if (activeSpeech !== playback) return;
         stopSpeech();
-        report('ElevenLabs is unavailable. Using the browser voice.');
+        report('');
         speakInBrowser(text, caption);
       };
       audio.addEventListener('error', fallback, { once: true });
@@ -164,7 +167,7 @@ async function speak() {
     } catch {
       if (activeSpeech !== playback) return;
       stopSpeech();
-      report('ElevenLabs is unavailable. Using the browser voice.');
+      report('');
     }
   }
   speakInBrowser(text, caption);
@@ -215,7 +218,7 @@ function question(text) {
 }
 $('read').onclick = speak;
 $('start').onclick = action($('start'), async () => {
-  session = await api('start', { consent: true });
+  session = await api('start', { consent: true, purpose: reflection ? 'reflection' : 'onboarding', context: reflectionContext });
   $('welcome').hidden = true;
   $('conversation').hidden = false;
   started = Date.now();
@@ -394,6 +397,7 @@ function closeCamera() {
 }
 window.addEventListener('pagehide', closeCamera);
 async function openCamera() {
+  if (reflection) return;
   closeCamera();
   const request = cameraRequest;
   $('open-camera').hidden = true;
@@ -468,6 +472,8 @@ async function review() {
     return entry;
   }));
   if (!transcript.length) $('transcript').textContent = 'No answers submitted.';
+  $('approve').hidden = false;
+  if (reflection) { $('review-title').textContent = 'What you shared.'; $('open-camera').hidden = true; }
   $('review-title').focus({ preventScroll: true });
   if (!$('interview').hidden && !document.hidden) void openCamera();
 }
@@ -504,6 +510,12 @@ $('approve').onclick = action($('approve'), async () => {
   $('agent-id').textContent = 'Agent ID ' + record.agentId;
   $('download').href = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' }));
 });
+if (reflection) {
+  $('welcome').querySelector('h1').textContent = 'How did it feel?';
+  $('start').textContent = 'Let’s talk';
+  $('review-title').textContent = 'What you shared.';
+  $('saved').querySelector('h1').textContent = 'A little better understood.';
+}
 try {
   const config = await api('guide');
   elevenLabs = config.elevenLabs === true;
