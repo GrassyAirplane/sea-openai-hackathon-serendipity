@@ -9,7 +9,6 @@ The viewer uses Three.js directly; no Next.js app is required. All scene and ava
 - `Mamak_Scene.glb`: assembled room.
 - `props/`: separate GLBs, metre units, base origins, embedded atlas.
 - `people/`: six normalized animated civilians plus catalog.
-- `../civilians/`: complete 23-character cast, 39 clips per character, editable Blender project and interactive animation studio. The six scene civilians use these revised clips. Choose **Animation studio** in the scene navigation to inspect walk/run, jump, wave, sleep/wake, crouch, clap, cheer and dance.
 - `build_mamak.py`: Blender build source. Run `blender --background --factory-startup --python build_mamak.py` from this directory to rebuild the room and individual props.
 
 Drag to orbit, right-drag to pan, scroll to zoom. Buttons change camera, toggle people, pause motion, and orbit automatically.

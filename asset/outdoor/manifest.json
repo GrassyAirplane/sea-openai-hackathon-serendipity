@@ -1,0 +1,95 @@
+{
+  "units": "metres",
+  "modules": [
+    {
+      "name": "Road_Straight_10m",
+      "file": "props/Road_Straight_10m.glb"
+    },
+    {
+      "name": "Junction_10m",
+      "file": "props/Junction_10m.glb"
+    },
+    {
+      "name": "Road_Link_6_3m",
+      "file": "props/Road_Link_6_3m.glb"
+    },
+    {
+      "name": "Sidewalk_10m",
+      "file": "props/Sidewalk_10m.glb"
+    },
+    {
+      "name": "Storm_Drain_2m",
+      "file": "props/Storm_Drain_2m.glb"
+    },
+    {
+      "name": "Zebra_Crossing",
+      "file": "props/Zebra_Crossing.glb"
+    },
+    {
+      "name": "Street_Lamp",
+      "file": "props/Street_Lamp.glb"
+    },
+    {
+      "name": "MRT_T_Pier",
+      "file": "props/MRT_T_Pier.glb"
+    },
+    {
+      "name": "MRT_Double_Track_8m",
+      "file": "props/MRT_Double_Track_8m.glb"
+    },
+    {
+      "name": "MRT_Curve_30deg",
+      "file": "props/MRT_Curve_30deg.glb"
+    },
+    {
+      "name": "Station_Stair_6m",
+      "file": "props/Station_Stair_6m.glb"
+    },
+    {
+      "name": "Roadside_Tree",
+      "file": "props/Roadside_Tree.glb"
+    },
+    {
+      "name": "Mamak_Exterior_Sign",
+      "file": "props/Mamak_Exterior_Sign.glb"
+    },
+    {
+      "name": "Demo_Station_Sign",
+      "file": "props/Demo_Station_Sign.glb"
+    }
+  ],
+  "static_batches": 58,
+  "static_triangles": 130784,
+  "train_route": [
+    [
+      -20,
+      6,
+      -10.5
+    ],
+    [
+      20,
+      6,
+      -10.5
+    ]
+  ],
+  "venues": {
+    "mamak": [
+      0,
+      0,
+      11
+    ],
+    "stations": [
+      [
+        -20,
+        6,
+        -6
+      ],
+      [
+        20,
+        6,
+        -6
+      ]
+    ]
+  },
+  "note": "Fictional boxed Malaysian-inspired demo district, not a map of actual station locations. Metre scale. Train movement and clickable interiors are supplied by viewer."
+}

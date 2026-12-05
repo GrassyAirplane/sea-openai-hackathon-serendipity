@@ -1,0 +1,165 @@
+{
+  "passed": true,
+  "avatars": [
+    {
+      "id": "civilian_01",
+      "top_cell": 0,
+      "bottom_cell": 4,
+      "textured_faces": 288,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_02",
+      "top_cell": 8,
+      "bottom_cell": 6,
+      "textured_faces": 212,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_03",
+      "top_cell": 14,
+      "bottom_cell": 7,
+      "textured_faces": 386,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_04",
+      "top_cell": 6,
+      "bottom_cell": 7,
+      "textured_faces": 274,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_05",
+      "top_cell": 10,
+      "bottom_cell": 6,
+      "textured_faces": 260,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_06",
+      "top_cell": 3,
+      "bottom_cell": 3,
+      "textured_faces": 236,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_07",
+      "top_cell": 12,
+      "bottom_cell": 7,
+      "textured_faces": 460,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_08",
+      "top_cell": 0,
+      "bottom_cell": 7,
+      "textured_faces": 396,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_09",
+      "top_cell": 9,
+      "bottom_cell": 6,
+      "textured_faces": 396,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_10",
+      "top_cell": 11,
+      "bottom_cell": 7,
+      "textured_faces": 324,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_11",
+      "top_cell": 1,
+      "bottom_cell": 7,
+      "textured_faces": 408,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_12",
+      "top_cell": 1,
+      "bottom_cell": 7,
+      "textured_faces": 460,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_13",
+      "top_cell": 13,
+      "bottom_cell": 7,
+      "textured_faces": 408,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_14",
+      "top_cell": 3,
+      "bottom_cell": 4,
+      "textured_faces": 240,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_15",
+      "top_cell": 2,
+      "bottom_cell": 7,
+      "textured_faces": 340,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_16",
+      "top_cell": 11,
+      "bottom_cell": 7,
+      "textured_faces": 292,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_17",
+      "top_cell": 9,
+      "bottom_cell": 5,
+      "textured_faces": 240,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_18",
+      "top_cell": 12,
+      "bottom_cell": 7,
+      "textured_faces": 460,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_19",
+      "top_cell": 0,
+      "bottom_cell": 7,
+      "textured_faces": 460,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    },
+    {
+      "id": "civilian_20",
+      "top_cell": 12,
+      "bottom_cell": 7,
+      "textured_faces": 460,
+      "preserved_face_hair_skin_uvs": true,
+      "animation_count": 23
+    }
+  ]
+}

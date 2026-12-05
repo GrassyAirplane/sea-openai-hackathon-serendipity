@@ -1,0 +1,282 @@
+[
+  {
+    "id": "telawi-terraces",
+    "name": "Telawi Terraces",
+    "district": "Bangsar",
+    "malay": "Rumah teres",
+    "kind": "home",
+    "position": [
+      -32,
+      2,
+      -32
+    ],
+    "interior": "interiors/telawi-terraces.glb",
+    "exterior": "exteriors/telawi-terraces.glb"
+  },
+  {
+    "id": "brickfields-flats",
+    "name": "Brickfields Flats",
+    "district": "Brickfields",
+    "malay": "Kediaman",
+    "kind": "tower",
+    "position": [
+      -16,
+      2,
+      -32
+    ],
+    "interior": "interiors/brickfields-flats.glb",
+    "exterior": "exteriors/brickfields-flats.glb"
+  },
+  {
+    "id": "central-market-print-studio",
+    "name": "Central Market Print Studio",
+    "district": "Pasar Seni",
+    "malay": "Studio cetakan",
+    "kind": "print",
+    "position": [
+      0,
+      2,
+      -32
+    ],
+    "interior": "interiors/central-market-print-studio.glb",
+    "exterior": "exteriors/central-market-print-studio.glb"
+  },
+  {
+    "id": "pavilion-food-court",
+    "name": "Pavilion Food Court",
+    "district": "Bukit Bintang",
+    "malay": "Kedai makan",
+    "kind": "food",
+    "position": [
+      16,
+      2,
+      -32
+    ],
+    "interior": "interiors/pavilion-food-court.glb",
+    "exterior": "exteriors/pavilion-food-court.glb"
+  },
+  {
+    "id": "suria-food-hall",
+    "name": "Suria Food Hall",
+    "district": "KLCC",
+    "malay": "Kedai makan",
+    "kind": "food",
+    "position": [
+      32,
+      2,
+      -32
+    ],
+    "interior": "interiors/suria-food-hall.glb",
+    "exterior": "exteriors/suria-food-hall.glb"
+  },
+  {
+    "id": "village-grocery-aisle",
+    "name": "Village Grocery Aisle",
+    "district": "Bangsar",
+    "malay": "Kedai runcit",
+    "kind": "grocery",
+    "position": [
+      -32,
+      2,
+      -48
+    ],
+    "interior": "interiors/village-grocery-aisle.glb",
+    "exterior": "exteriors/village-grocery-aisle.glb"
+  },
+  {
+    "id": "sentral-design-office",
+    "name": "Sentral Design Office",
+    "district": "Brickfields",
+    "malay": "Pejabat reka bentuk",
+    "kind": "office",
+    "position": [
+      -16,
+      2,
+      -48
+    ],
+    "interior": "interiors/sentral-design-office.glb",
+    "exterior": "exteriors/sentral-design-office.glb"
+  },
+  {
+    "id": "chinatown-kopitiam",
+    "name": "Chinatown Kopitiam",
+    "district": "Pasar Seni",
+    "malay": "Kedai makan",
+    "kind": "food",
+    "position": [
+      0,
+      2,
+      -48
+    ],
+    "interior": "interiors/chinatown-kopitiam.glb",
+    "exterior": "exteriors/chinatown-kopitiam.glb"
+  },
+  {
+    "id": "alor-grill-stall",
+    "name": "Alor Grill Stall",
+    "district": "Bukit Bintang",
+    "malay": "Gerai panggang",
+    "kind": "grill",
+    "position": [
+      16,
+      2,
+      -48
+    ],
+    "interior": "interiors/alor-grill-stall.glb",
+    "exterior": "exteriors/alor-grill-stall.glb"
+  },
+  {
+    "id": "klcc-park",
+    "name": "KLCC Park",
+    "district": "KLCC",
+    "malay": "Taman",
+    "kind": "park",
+    "position": [
+      32,
+      2,
+      -48
+    ],
+    "interior": "interiors/klcc-park.glb",
+    "exterior": "exteriors/klcc-park.glb"
+  },
+  {
+    "id": "telawi-clinic",
+    "name": "Telawi Clinic",
+    "district": "Bangsar",
+    "malay": "Klinik",
+    "kind": "clinic",
+    "position": [
+      -32,
+      2,
+      30
+    ],
+    "interior": "interiors/telawi-clinic.glb",
+    "exterior": "exteriors/telawi-clinic.glb"
+  },
+  {
+    "id": "banana-leaf-canteen",
+    "name": "Banana-leaf Canteen",
+    "district": "Brickfields",
+    "malay": "Kedai makan",
+    "kind": "food",
+    "position": [
+      -16,
+      2,
+      30
+    ],
+    "interior": "interiors/banana-leaf-canteen.glb",
+    "exterior": "exteriors/banana-leaf-canteen.glb"
+  },
+  {
+    "id": "petaling-book-exchange",
+    "name": "Petaling Book Exchange",
+    "district": "Pasar Seni",
+    "malay": "Kedai buku",
+    "kind": "books",
+    "position": [
+      0,
+      2,
+      30
+    ],
+    "interior": "interiors/petaling-book-exchange.glb",
+    "exterior": "exteriors/petaling-book-exchange.glb"
+  },
+  {
+    "id": "changkat-jazz-room",
+    "name": "Changkat Jazz Room",
+    "district": "Bukit Bintang",
+    "malay": "Ruang muzik",
+    "kind": "jazz",
+    "position": [
+      16,
+      2,
+      30
+    ],
+    "interior": "interiors/changkat-jazz-room.glb",
+    "exterior": "exteriors/changkat-jazz-room.glb"
+  },
+  {
+    "id": "klcc-residences",
+    "name": "KLCC Residences",
+    "district": "KLCC",
+    "malay": "Kediaman",
+    "kind": "tower",
+    "position": [
+      32,
+      2,
+      30
+    ],
+    "interior": "interiors/klcc-residences.glb",
+    "exterior": "exteriors/klcc-residences.glb"
+  },
+  {
+    "id": "bangsar-badminton-hall",
+    "name": "Bangsar Badminton Hall",
+    "district": "Bangsar",
+    "malay": "Dewan badminton",
+    "kind": "badminton",
+    "position": [
+      -32,
+      2,
+      46
+    ],
+    "interior": "interiors/bangsar-badminton-hall.glb",
+    "exterior": "exteriors/bangsar-badminton-hall.glb"
+  },
+  {
+    "id": "anytime-fitness",
+    "name": "Anytime Fitness",
+    "district": "Brickfields",
+    "malay": "Gim kejiranan",
+    "kind": "gym",
+    "position": [
+      -16,
+      2,
+      46
+    ],
+    "interior": "interiors/anytime-fitness.glb",
+    "exterior": "exteriors/anytime-fitness.glb"
+  },
+  {
+    "id": "forest-loop-trail",
+    "name": "Forest Loop Trail",
+    "district": "Pasar Seni",
+    "malay": "Denai hutan",
+    "kind": "trail",
+    "position": [
+      0,
+      2,
+      46
+    ],
+    "interior": "interiors/forest-loop-trail.glb",
+    "exterior": "exteriors/forest-loop-trail.glb"
+  },
+  {
+    "id": "wok-&-broth",
+    "name": "Wok & Broth",
+    "district": "Bukit Bintang",
+    "malay": "Kedai makan",
+    "kind": "food",
+    "position": [
+      16,
+      2,
+      46
+    ],
+    "interior": "interiors/wok-&-broth.glb",
+    "exterior": "exteriors/wok-&-broth.glb"
+  },
+  {
+    "id": "community-arts-studio",
+    "name": "Community Arts Studio",
+    "district": "KLCC",
+    "malay": "Studio seni",
+    "kind": "art",
+    "position": [
+      32,
+      2,
+      46
+    ],
+    "interior": "interiors/community-arts-studio.glb",
+    "exterior": "exteriors/community-arts-studio.glb"
+  }
+]
