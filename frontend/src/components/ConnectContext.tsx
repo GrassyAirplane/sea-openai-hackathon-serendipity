@@ -1,20 +1,168 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
-import ContextFeed,{sourceFeed} from './ContextFeed';
+
+import {useState} from 'react';
 import TalkingCupid from './TalkingCupid';
 import brands from './connectorBrands';
 import styles from './ConnectContext.module.css';
-export default function ConnectContext({onContinue}:{onContinue:()=>void}){
- const providers=Object.keys(brands).map(id=>({id}));
- const [handles,setHandles]=useState<Record<string,string>>({}),[selected,setSelected]=useState<string[]>([]),[previews,setPreviews]=useState<string[]>([]),[busy,setBusy]=useState<string|null>(null),[message,setMessage]=useState(''),[error,setError]=useState(''),[feed,setFeed]=useState<string[]>([]),[webOpen,setWebOpen]=useState(false),[webUrl,setWebUrl]=useState(''),[webPage,setWebPage]=useState<{title:string;text:string;url:string}|null>(null),[webResults,setWebResults]=useState<{title:string;text:string;url:string}[]>([]);
- const feedRoot=useRef<HTMLDivElement>(null);
- const alive=useRef(true);
- useEffect(()=>{alive.current=true;return()=>{alive.current=false}},[]);
- useEffect(()=>{if(feed.length===1&&busy)feedRoot.current?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'})},[feed.length,busy]);
- function remove(id:string){setSelected(current=>current.filter(value=>value!==id));setPreviews(current=>current.filter(value=>value!==id));setFeed(current=>current.filter(key=>!key.startsWith(id+':')));setError('')}
- function toggle(id:string){if(selected.includes(id)){remove(id);return}setSelected(current=>[...current,id]);setError('');requestAnimationFrame(()=>document.getElementById('source-'+id)?.focus())}
- function update(id:string,value:string){setHandles(current=>({...current,[id]:value}));setPreviews(current=>current.filter(key=>key!==id));setFeed(current=>current.filter(key=>!key.startsWith(id+':')))}
- const missing=selected.some(id=>!handles[id]?.trim());
- async function explore(){if(missing){return}setError('');for(const id of selected.filter(id=>!previews.includes(id))){setBusy(id);setMessage('SIA is exploring '+brands[id].name+' · '+handles[id].trim());for(let i=0;i<(sourceFeed[id]?.length||0);i++){await new Promise(r=>setTimeout(r,500));if(!alive.current)return;setFeed(current=>[...current,id+':'+i])}setPreviews(current=>[...current,id])}setBusy(null);setMessage('Keep what feels like you.')}
- return <section className={styles.shell}><TalkingCupid portraitOnly text="What should I get to know?"/><h1>What makes you, <em>you?</em></h1><p className={styles.intro}>Pick a few corners of your world for SIA to explore.</p><div className={styles.sources} aria-label="Choose sources">{providers.map(p=><button key={p.id} disabled={!!busy} aria-pressed={selected.includes(p.id)} onClick={()=>toggle(p.id)} className={styles.source}><svg viewBox={brands[p.id].viewBox} aria-hidden="true"><path d={brands[p.id].path}/></svg><span>{brands[p.id].name}</span><span className={styles.check}>{selected.includes(p.id)?'✓':'+'}</span></button>)}<button className={styles.source} onClick={()=>setWebOpen(!webOpen)} aria-expanded={webOpen} disabled={!!busy}><span aria-hidden="true">◎</span><span>Web search</span><span className={styles.check}>↗</span></button></div>{selected.length?<div className={styles.entryGroup}><div className={styles.entries}>{selected.map(id=><div key={id} className={styles.entry}><label htmlFor={'source-'+id}>{brands[id].name}<span>username or profile link</span></label><div><input id={'source-'+id} type="text" required maxLength={500} autoComplete="off" spellCheck={false} disabled={!!busy} placeholder={id==='discord'?'Your Discord username':'@username or https://…'} value={handles[id]||''} onChange={event=>update(id,event.target.value)}/><button type="button" disabled={!!busy} aria-label={'Remove '+brands[id].name+' source'} onClick={()=>remove(id)}>×</button></div>{previews.includes(id)?<small>Using {handles[id]}</small>:null}</div>)}</div><button type="button" className={styles.explore} disabled={!!busy||missing} onClick={explore}><span>{busy?'SIA is exploring…':'Let SIA explore'}</span><span aria-hidden="true">↗</span></button></div>:null}{webOpen?<form className={styles.web} onSubmit={async event=>{event.preventDefault();setBusy('web');setError('');setMessage('SIA is looking for your public pages…');try{const response=await fetch('/api/context/web',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:webUrl}),signal:AbortSignal.timeout(20000)});const data=await response.json();if(!response.ok)throw Error(data.error);setWebResults(data.results);setWebPage(null);setMessage(data.mode==='demo'?'Your public links are ready.':'Choose the pages that are you.')}catch(e){setError((e as Error).message)}finally{setBusy(null)}}}><label htmlFor="context-url">Your name or a public profile</label><div><input id="context-url" type="text" value={webUrl} onChange={e=>setWebUrl(e.target.value)} required placeholder="Name, LinkedIn, personal website…"/><button disabled={!!busy||!webUrl.trim()} type="submit">Let SIA search ↗</button></div></form>:null}{error?<div className={styles.error} role="alert">{error}</div>:null}<p className={styles.status} role="status" aria-live="polite">{busy?<span className={styles.pulse}/>:null}{message}</p>{webResults.length?<div className={styles.results}>{webResults.map(result=><article key={result.url}><a href={result.url} target="_blank" rel="noopener noreferrer"><h3>{result.title}</h3></a><p>{result.text}</p><button disabled={!!busy} onClick={async()=>{setBusy('web');setError('');setMessage('SIA is reading this page…');try{const response=await fetch('/api/context/web',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:result.url}),signal:AbortSignal.timeout(20000)});const data=await response.json();if(!response.ok)throw Error(data.error);setWebPage(data);setMessage('Page ready to review.')}catch(e){setError((e as Error).message)}finally{setBusy(null)}}}>This is me · read page ↗</button></article>)}</div>:null}<div ref={feedRoot}><ContextFeed items={feed} onRemove={id=>{remove(id)}}/></div>{webPage?<article className={styles.webResult}><span>Webpage</span><h3>{webPage.title}</h3><a href={webPage.url} target="_blank" rel="noopener noreferrer">{new URL(webPage.url).hostname} ↗</a><p>{webPage.text.slice(0,650)}{webPage.text.length>650?'…':''}</p><button onClick={()=>setWebPage(null)}>Remove</button></article>:null}{feed.length?<details className={styles.provenance}><summary>About this feed</summary><p>Illustrative demo content, not activity imported from your accounts. Usernames and links identify your selected sources; no account activity has been fetched or verified. Web links in demo mode are not scraped.</p></details>:null}<button className={styles.continue} onClick={onContinue} disabled={!!busy}>{previews.length||webPage||webResults.length?'Continue':'I’ll tell SIA myself'} <span>→</span></button></section>
+
+type Page = {title: string; url: string; text: string};
+export type ConnectedSource = Page & {
+  provider: string;
+  source: 'profile' | 'index' | 'link' | 'web';
+  items: {label: string; url: string}[];
+};
+
+const labels = {
+  profile: 'Public profile', index: 'Search index preview',
+  link: 'Link only · public details unavailable', web: 'Public webpage',
+};
+const platform = (id: string) => brands[id]?.name || 'Web search';
+
+async function post<T>(route: string, body: Record<string, string>): Promise<T> {
+  const response = await fetch('/api/context/' + route, {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(body), signal: AbortSignal.timeout(60000),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'Search is unavailable. Try again.');
+  return data;
+}
+
+function ProfileDetails({profile, showItems = false}: {profile: ConnectedSource; showItems?: boolean}) {
+  return <>
+    <small>{platform(profile.provider)} · {labels[profile.source]}</small>
+    <h3>{profile.title}</h3>
+    <a className={styles.profileLink} href={profile.url} target="_blank" rel="noopener noreferrer">{profile.url} ↗</a>
+    {profile.text && <p>{profile.text}</p>}
+    {showItems && profile.items.length > 0 && <>
+      <h4>{profile.provider === 'spotify' ? 'Public playlists' : 'Recent public uploads'}</h4>
+      <ul>{profile.items.map(item => <li key={item.url}>
+        <a href={item.url} target="_blank" rel="noopener noreferrer">{item.label} ↗</a>
+      </li>)}</ul>
+    </>}
+  </>;
+}
+
+type Props = {
+  connected: ConnectedSource[];
+  onChange: (sources: ConnectedSource[]) => void;
+  onContinue: () => void;
+};
+
+export default function ConnectContext({connected, onChange, onContinue}: Props) {
+  const [active, setActive] = useState('');
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState<ConnectedSource[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState('');
+  const [error, setError] = useState('');
+
+  function clearSearch() {
+    setResults([]);
+    setError('');
+    setStatus('');
+  }
+
+  function choose(id: string) {
+    setActive(active === id ? '' : id);
+    setQuery('');
+    clearSearch();
+  }
+
+  async function search() {
+    clearSearch();
+    setBusy(true);
+    try {
+      let matches: ConnectedSource[];
+      if (active === 'web') {
+        const data = await post<{results: Page[]; mode?: string}>('web', {query: query.trim()});
+        if (data.mode === 'demo') {
+          setStatus('Open a result to explore it. Connecting a webpage requires live mode.');
+          matches = data.results.map(page => ({...page, provider: 'web', source: 'link', items: []}));
+        } else {
+          matches = data.results.map(page => ({...page, provider: 'web', source: 'index', items: []}));
+        }
+      } else {
+        const data = await post<{results: ConnectedSource[]}>('profiles', {provider: active, query: query.trim()});
+        matches = data.results;
+      }
+      setResults(matches);
+      if (!matches.length) setStatus('No public profile found. Try pasting the full profile link.');
+      else if (active === 'spotify') setStatus('Names can be shared. Open the profile to confirm it is yours before connecting.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Search is unavailable. Try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function connect(result: ConnectedSource) {
+    let profile = result;
+    if (result.provider === 'web') {
+      setBusy(true);
+      setError('');
+      try {
+        const page = await post<Page>('web', {url: result.url});
+        profile = {...result, ...page, text: page.text.slice(0, 650), source: 'web'};
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Unable to read this page.');
+        return;
+      } finally {
+        setBusy(false);
+      }
+    }
+    onChange([...connected.filter(item => item.url !== profile.url), profile]);
+    setStatus(profile.source === 'link' ? 'Link saved below.' : 'Profile added to your connected sources below.');
+  }
+
+  return <section className={styles.shell}>
+    <TalkingCupid portraitOnly text="What should I get to know?"/>
+    <h1>What makes you, <em>you?</em></h1>
+    <p className={styles.intro}>Find your public profiles and choose what to share.</p>
+    <div className={styles.sources} aria-label="Choose sources">
+      {[...Object.keys(brands), 'web'].map(id => <button key={id} className={styles.source}
+        disabled={busy} aria-pressed={active === id} onClick={() => choose(id)}>
+        {brands[id] ? <svg viewBox={brands[id].viewBox} aria-hidden="true"><path d={brands[id].path}/></svg> : <span aria-hidden="true">◎</span>}
+        {platform(id)}<span className={styles.check} aria-hidden="true">{connected.some(row => row.provider === id) ? '✓' : '+'}</span>
+      </button>)}
+    </div>
+    {active && <form className={styles.web} onSubmit={event => {event.preventDefault(); void search();}}>
+      <label htmlFor="profile-query">{active === 'web' ? 'Your name or a public profile' : 'Find your ' + platform(active) + ' profile'}</label>
+      <div>
+        <input id="profile-query" value={query} disabled={busy} required maxLength={250}
+          autoComplete="off" spellCheck={false}
+          placeholder={active === 'discord' ? 'Numeric user ID or profile link' : 'Name, handle, or profile link'}
+          onChange={event => {setQuery(event.target.value); clearSearch();}}/>
+        <button disabled={busy || !query.trim()}>{busy ? 'Looking up…' : 'Search'}</button>
+      </div>
+    </form>}
+    {error && <p role="alert" className={styles.error}>{error}</p>}
+    <p role="status" className={styles.status}>{busy ? 'Reading public sources…' : status}</p>
+    {!!results.length && <section className={styles.results} aria-label="Search results">
+      {results.map(row => {
+        const saved = connected.some(item => item.url === row.url);
+        return <article key={row.url}>
+          <ProfileDetails profile={row}/>
+          {!(row.provider === 'web' && row.source === 'link') && <button disabled={busy || saved} onClick={() => void connect(row)}>
+            {saved ? 'Added ✓' : row.source === 'link' ? 'Save link only' : 'Connect'}
+          </button>}
+        </article>;
+      })}
+    </section>}
+    <section className={styles.connected} aria-labelledby="connected-heading">
+      <h2 id="connected-heading">Connected sources{connected.length > 0 && ' (' + connected.length + ')'}</h2>
+      {!connected.length ? <p>Your selected profiles will appear here.</p> : <div className={styles.results}>
+        {connected.map(row => <article key={row.url}>
+          <ProfileDetails profile={row} showItems/>
+          <button disabled={busy} onClick={() => {
+            onChange(connected.filter(item => item.url !== row.url));
+            setStatus('Source removed.');
+          }}>Remove</button>
+        </article>)}
+      </div>}
+    </section>
+    <button className={styles.continue} disabled={busy} onClick={onContinue}>
+      {connected.length ? 'Continue' : 'I’ll tell SIA myself'} <span>→</span>
+    </button>
+  </section>;
 }

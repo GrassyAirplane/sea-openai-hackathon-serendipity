@@ -30,3 +30,7 @@ npm test
 `npm run dev` (or `npm run dev:full`) starts the root frontend on port 3000 and root backend on port 8000. `npm run dev:demo` starts only the frontend with mock APIs. No personal-folder app or standalone city server is required. Shared 3D files remain in the repository's root `asset` directory.
 
 Server credentials load from the ignored repository-level `.env`, then `backend/.env` for additional local options such as `BLENDER_BIN`. Keep credentials out of Git. Live questions, plans and simulated activity use the configured OpenAI key; live avatar generation additionally requires the avatar dependencies, face weights and Blender described in the backend setup.
+
+## Public context sources
+
+Connect context supports public usernames, profile links and web pages through the root `/api/context/profiles` and `/api/context/web` endpoints. Selected source context is retained by the platform and passed to the generated question, events and matching flow.
