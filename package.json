@@ -2,12 +2,13 @@
   "name": "serendipity",
   "private": true,
   "scripts": {
-    "dev": "node scripts/dev.mjs",
+    "dev": "node scripts/dev.mjs --full",
     "backend": "node scripts/dev.mjs --backend-only",
     "frontend": "npm --prefix frontend run dev -- --port 3000",
     "build": "npm --prefix frontend run build",
     "test": "uv run --project backend pytest backend/tests",
     "setup": "npm --prefix frontend ci && uv sync --project backend",
-    "dev:full": "node scripts/dev.mjs --full"
+    "dev:full": "node scripts/dev.mjs --full",
+    "dev:demo": "node scripts/dev.mjs"
   }
 }

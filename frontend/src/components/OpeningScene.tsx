@@ -18,7 +18,7 @@ export default function OpeningScene({opening,onOpeningResolved}:{opening?:World
 
  const [discovered,setDiscovered]=useState<WorldOpening|null>(null);
 
- useEffect(()=>{const controller=new AbortController();Promise.all([fetch('/world-data/day-1.json',{signal:controller.signal}).then(r=>r.json()) as Promise<Day>,fetch('/world-view/outdoor/city-plan-built.json',{signal:controller.signal}).then(r=>r.json()) as Promise<{venues:Venue[]}>]).then(([day,plan])=>{for(const tick of day.ticks){const encounter=tick.encounters.find(e=>e.participants.includes('aina'));if(!encounter)continue;const venue=plan.venues.find(v=>v.kyleId===encounter.venue_id||v.id===encounter.venue_id);if(venue){const found:WorldOpening={...encounter,time:tick.time,venue_id:venue.id,venue_name:venue.name,scene:'venue'};setDiscovered(found);onOpeningResolved?.(found);break;}}}).catch(()=>{});return()=>controller.abort();},[onOpeningResolved]);
+ useEffect(()=>{if(opening)return;const controller=new AbortController();Promise.all([fetch('/world-data/day-1.json',{signal:controller.signal}).then(r=>r.json()) as Promise<Day>,fetch('/world-view/outdoor/city-plan-built.json',{signal:controller.signal}).then(r=>r.json()) as Promise<{venues:Venue[]}>]).then(([day,plan])=>{for(const tick of day.ticks){const encounter=tick.encounters.find(e=>e.participants.includes('aina'));if(!encounter)continue;const venue=plan.venues.find(v=>v.kyleId===encounter.venue_id||v.id===encounter.venue_id);if(venue){const found:WorldOpening={...encounter,time:tick.time,venue_id:venue.id,venue_name:venue.name,scene:'venue'};setDiscovered(found);onOpeningResolved?.(found);break;}}}).catch(()=>{});return()=>controller.abort();},[opening,onOpeningResolved]);
 
  const current=opening||discovered;
 

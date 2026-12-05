@@ -11,5 +11,5 @@ async def activity(request:Request):
         if len(raw)>80000:return JSONResponse({'error':'Context is too large.'},status_code=413)
         body=json.loads(raw)
         if not isinstance(body,dict) or not isinstance(body.get('context',{}),dict) or not isinstance(body.get('encounters',[]),list):raise ValueError()
-        return await generate(body.get('context',{}),body.get('encounters',[])[:12])
+        return await generate(body.get('context',{}),body.get('encounters',[])[:12],body.get('sceneEvidence') if isinstance(body.get('sceneEvidence'),dict) else {})
     except (ValueError,TypeError):return JSONResponse({'error':'Provide context and simulation encounters.'},status_code=400)

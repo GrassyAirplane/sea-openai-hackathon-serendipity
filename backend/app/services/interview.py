@@ -64,11 +64,11 @@ class Interview:
         return next((line.split('|')[-1].strip() for line in session['guide'].splitlines() if line.strip() and line.split('|')[-1].strip() not in asked),'')
     async def profile(self,session):
         if session.get('purpose')=='reflection':
-            return {'agentId':session['personId'],'name':session.get('name',''),'purpose':'reflection','summary':'Your self-reported reflection.','requirements':[],'preferences':[],'flexibility':[],'unknowns':[],'evidence':[{'claim':t['question'],'excerpt':t['answer']} for t in session['turns'] if t['answer']]}
+            return {'agentId':session['personId'],'name':session.get('name',''),'gender':session.get('gender',''),'purpose':'reflection','summary':'Your self-reported reflection.','requirements':[],'preferences':[],'flexibility':[],'unknowns':[],'evidence':[{'claim':t['question'],'excerpt':t['answer']} for t in session['turns'] if t['answer']]}
         if os.getenv('OPENAI_API_KEY') and not os.getenv('KYLE_INTERVIEW_URL'):
             result=await self.model('Draft a search brief strictly from the person’s explicit statements. Never infer sensitive traits, diagnoses, labels or permission to share. Requirements must be explicit. Include unknowns and short verbatim evidence excerpts. No contact details or third-party identifiers. The person will edit and approve this draft.',{'name':session.get('name',''),'turns':session['turns']},schema({'summary':STRING,'requirements':array(STRING),'preferences':array(STRING),'flexibility':array(STRING),'unknowns':array(STRING),'evidence':array(schema({'claim':STRING,'excerpt':STRING}))}))
         else:result={'summary':await self.kyle_chat(session,True) if os.getenv('KYLE_INTERVIEW_URL') and any(t['answer'] for t in session['turns']) else 'Review these self-reported answers before approving.','requirements':[],'preferences':[],'flexibility':[],'unknowns':['Confirm firm requirements, preferences, and where the search can widen.'],'evidence':[{'claim':t['question'],'excerpt':t['answer']} for t in session['turns'] if t['answer']]}
-        return {'agentId':session['personId'],'name':session.get('name',''),**result}
+        return {'agentId':session['personId'],'name':session.get('name',''),'gender':session.get('gender',''),**result}
     async def dispatch(self,action,args):
         if action=='guide':
             guide=args.get('guide')
@@ -77,9 +77,9 @@ class Interview:
         if action=='start':
             if args.get('consent') is not True:raise ValueError('Consent is required.')
             now=time.time();self.sessions={k:v for k,v in self.sessions.items() if now-v['started']<3600}
-            ident=str(uuid4());session={'personId':str(uuid4()),'guide':self.guide(),'turns':[],'started':now,'lock':asyncio.Lock(),'speech':{},'name':args.get('name','').strip()[:80] if isinstance(args.get('name',''),str) else '', 'purpose':'reflection' if args.get('purpose')=='reflection' else 'onboarding','context':str(args.get('context',''))[:2000]}
+            ident=str(uuid4());session={'personId':str(uuid4()),'guide':self.guide(),'turns':[],'started':now,'lock':asyncio.Lock(),'speech':{},'gender':args.get('gender') if args.get('gender') in ('man','woman','nonbinary','prefer_not_to_say') else '', 'name':args.get('name','').strip()[:80] if isinstance(args.get('name',''),str) else '', 'purpose':'reflection' if args.get('purpose')=='reflection' else 'onboarding','context':str(args.get('context',''))[:2000]}
             session['question']=await self.next_question(session) or 'What are you hoping to find in a relationship right now?';self.sessions[ident]=session
-            return {'id':ident,'personId':session['personId'],'name':session['name'],'question':session['question']}
+            return {'id':ident,'personId':session['personId'],'name':session['name'],'gender':session['gender'],'question':session['question']}
         session=self.sessions.get(args.get('id'))
         if session is None:raise LookupError('Interview session not found.')
         if session['lock'].locked():raise RuntimeError('Another action is in progress.')
@@ -104,6 +104,6 @@ class Interview:
                 approved=json.loads(brief)
                 if not isinstance(approved,dict):raise ValueError('The brief must be a JSON object.')
                 approved.pop('selfie',None);approved.pop('photo',None)
-                record={**approved,'name':session.get('name',''),'agentId':session['personId'],'approvedAt':datetime.now(timezone.utc).isoformat(),'transcript':session['turns']}
+                record={**approved,'name':session.get('name',''),'gender':session.get('gender',''),'agentId':session['personId'],'approvedAt':datetime.now(timezone.utc).isoformat(),'transcript':session['turns']}
                 self.save(session['personId']+'.json',record);del self.sessions[args['id']];return {'record':record}
             raise LookupError('Unknown interview route.')

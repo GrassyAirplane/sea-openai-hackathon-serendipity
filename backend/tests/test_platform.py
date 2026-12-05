@@ -21,8 +21,9 @@ def post(client,action,**payload):
 
 def test_native_interview_keeps_literal_answers_and_approves(client,monkeypatch):
     monkeypatch.setattr(interview_routes.interview,'guide',lambda:'One?\nTwo?\nThree?')
-    session=post(client,'start',consent=True,name='Aisha')
+    session=post(client,'start',consent=True,name='Aisha',gender='woman')
     assert session['name']=='Aisha'
+    assert session['gender']=='woman'
     for index in range(3):
         result=post(client,'turn',id=session['id'],answer='My exact answer '+str(index))
         assert bool(result['question'])==(index<2)
@@ -32,6 +33,7 @@ def test_native_interview_keeps_literal_answers_and_approves(client,monkeypatch)
     approved=post(client,'approve',id=session['id'],brief=json.dumps(review['draft']))['record']
     assert approved['transcript']==review['transcript']
     assert approved['name']=='Aisha'
+    assert approved['gender']=='woman'
     assert 'selfie' not in approved
     assert 'photo' not in approved
     assert client.post('/api/sia/review',json={'id':session['id']}).status_code==404

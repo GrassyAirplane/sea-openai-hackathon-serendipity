@@ -11,15 +11,9 @@ npm run setup
 npm run dev
 ```
 
-Open http://localhost:3000. The default starts **only the frontend**, with local mock APIs: three-question SIA interviews and reflections, selectable connectors, and illustrative context feeds. No API keys or backend services are needed. Web links are not fetched in this mode. The world uses the committed synthetic Kyle simulation data.
+Open http://localhost:3000. This starts the root Next.js frontend on 3000 and FastAPI backend on 8000. Server credentials load from the ignored repo-level `.env`, with additional options in `backend/.env`. Without an OpenAI key, the backend uses local deterministic fallbacks.
 
-To run the native root backend and frontend together:
-
-```powershell
-npm run dev:full
-```
-
-This starts Next.js on 3000 and FastAPI on 8000. Optional service credentials belong in `backend/.env`; copy `backend/.env.example` as a starting point. Existing environment variables take precedence. Credentials from teammates’ folders are not migrated automatically. Without model or voice keys, the backend supports deterministic interview questions and browser speech.
+`npm run dev:demo` starts only the frontend with mock APIs. Mock interviews/reflections ask three questions, connectors use illustrative feeds, and photo capture does not upload a portrait. The world uses committed synthetic Kyle simulation data.
 
 `npm run backend` starts only FastAPI; `npm run frontend` starts only Next.js. Frontend routes proxy to the root backend in full mode. See [frontend/README.md](frontend/README.md) and [backend/README.md](backend/README.md).
 
@@ -30,3 +24,9 @@ npm run build
 npm --prefix frontend run lint
 npm test
 ```
+
+## Current platform modes
+
+`npm run dev` (or `npm run dev:full`) starts the root frontend on port 3000 and root backend on port 8000. `npm run dev:demo` starts only the frontend with mock APIs. No personal-folder app or standalone city server is required. Shared 3D files remain in the repository's root `asset` directory.
+
+Server credentials load from the ignored repository-level `.env`, then `backend/.env` for additional local options such as `BLENDER_BIN`. Keep credentials out of Git. Live questions, plans and simulated activity use the configured OpenAI key; live avatar generation additionally requires the avatar dependencies, face weights and Blender described in the backend setup.

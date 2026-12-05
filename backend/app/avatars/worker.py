@@ -2,6 +2,7 @@
 
 import base64
 import io
+import json
 import os
 import shutil
 import subprocess
@@ -15,6 +16,7 @@ from PIL import Image, ImageOps
 
 from .face import best_frame, single_face
 from .mesh import write_mesh
+from .bodies import select_body
 
 BACKEND = Path(__file__).resolve().parents[2]
 MODELS = BACKEND / ".data/avatar-models"
@@ -110,6 +112,9 @@ def edit_reference(crop, key, model):
 
 def build(folder, media, settings, reference_editor=edit_reference):
     yunet, task, blender, key, model = settings
+    state_file = folder / "status.json"
+    body_id = json.loads(state_file.read_text(encoding="utf8")).get("bodyId") if state_file.is_file() else None
+    body = select_body(body_id)
     source = folder / "upload"
     detector = cv2.FaceDetectorYN.create(str(yunet), "", (320, 320), 0.85)
     try:
@@ -131,7 +136,7 @@ def build(folder, media, settings, reference_editor=edit_reference):
         raise ValueError("The modeling reference did not yield a single usable face.")
     h, w = rgb.shape[:2]
     points = np.array([(p.x * w, p.y * h, p.z * w) for p in result.face_landmarks[0]])
-    write_mesh(rgb, points, folder / "avatar.glb")
+    write_mesh(rgb, points, folder / "avatar.glb", body_path=body)
     subprocess.run(
         [
             blender,
@@ -149,4 +154,4 @@ def build(folder, media, settings, reference_editor=edit_reference):
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
-    return {"frame_seconds": seconds, "image_model": model}
+    return {"frame_seconds": seconds, "image_model": model, "bodyId": body.stem}

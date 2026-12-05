@@ -150,3 +150,19 @@ def test_only_public_artifact_allowlist_is_served(avatar_api):
         response = client.get(f'/api/avatars/{job_id}/{tail}')
         assert response.status_code in (400, 404, 422), tail
         assert b'private-source-project' not in response.content
+
+
+def test_compatible_body_choice_is_retained_without_running_real_worker(avatar_api):
+    from app.avatars.bodies import compatible_bodies
+    client, _, _, _ = avatar_api
+    choice=compatible_bodies()[0].stem
+    response, job_id=start(client,bodyId=choice)
+    assert response.status_code==202,response.text
+    assert finished(client,job_id)['bodyId']==choice
+
+
+def test_invalid_body_choice_is_rejected_before_worker(avatar_api):
+    client, root, calls, _=avatar_api
+    response, _=start(client,bodyId='../untrusted-body')
+    assert response.status_code==400,response.text
+    assert not calls and not list(root.iterdir())

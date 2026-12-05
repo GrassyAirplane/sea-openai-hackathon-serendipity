@@ -6,6 +6,7 @@ from uuid import UUID
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse, FileResponse
 from ..config import DATA, BACKEND
+from ..avatars.bodies import select_body
 router=APIRouter()
 executor=ThreadPoolExecutor(max_workers=1,thread_name_prefix='avatar')
 slots=threading.BoundedSemaphore(3)
@@ -37,6 +38,7 @@ def status(folder):
     value=load(folder)
     result={'jobId':folder.name,'status':value['status'],'source':'photo-generated'}
     if value.get('error'):result['error']=value['error']
+    if value.get('bodyId'):result['bodyId']=value['bodyId']
     if value['status']=='ready':result.update(modelUrl=f'/api/avatars/{folder.name}/avatar.glb',previewUrl=f'/api/avatars/{folder.name}/preview.png')
     return result
 def owner(token):return hashlib.sha256(token.encode()).hexdigest()
@@ -49,7 +51,8 @@ def process(folder,media,build,settings):
     final={**state,'status':'ready'}
     try:
         save(folder,{**state,'status':'processing'})
-        build(folder,media,settings)
+        metadata=build(folder,media,settings)
+        if isinstance(metadata,dict) and metadata.get("bodyId"):final["bodyId"]=metadata["bodyId"]
     except Exception:
         for name in ('avatar.glb','preview.png'):(folder/name).unlink(missing_ok=True)
         final={**state,'status':'failed','error':'Your character could not be created. Try a clear front-facing photo.'}
@@ -75,13 +78,14 @@ async def create(request:Request):
         if folder.exists():
             if not authorized(folder,request):return JSONResponse({'error':'Character not found.'},status_code=404)
             return JSONResponse(status(folder),status_code=202)
+        selected_body=select_body(body.get("bodyId"))
         try:build,settings=load_worker()
         except (ImportError,ValueError):return JSONResponse({'status':'failed','error':'Photo characters are not configured yet. Continue with your existing character.'},status_code=503)
         if not slots.acquire(blocking=False):return JSONResponse({'error':'Try again shortly.'},status_code=429)
         try:
             folder.mkdir(parents=True,mode=0o700)
             (folder/'upload').write_bytes(binary)
-            save(folder,{'status':'queued','owner':owner(token)})
+            save(folder,{'status':'queued','owner':owner(token),'bodyId':selected_body.stem})
             executor.submit(process,folder,match[1],build,settings)
         except Exception:
             (folder/'upload').unlink(missing_ok=True)

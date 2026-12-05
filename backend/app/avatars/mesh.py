@@ -73,7 +73,7 @@ def sample(image, x, y):
     )
 
 
-def write_mesh(reference, landmarks, output):
+def write_mesh(reference, landmarks, output, body_path=None):
     """reference is RGB; landmark coordinates and depth use its pixel scale."""
     lm = landmarks[:468]
     h, w = reference.shape[:2]
@@ -207,7 +207,7 @@ def write_mesh(reference, landmarks, output):
     neck_texture = np.broadcast_to(
         skin * (0.91 + 0.09 * np.linspace(0, 1, 32)[:, None, None]), (32, 64, 3)
     )
-    model = RiggedModel(BODY)
+    model = RiggedModel(body_path or BODY)
     model.replace_head(skin)
     model.surface("Fitted head", "Head", head, head_texture)
     model.surface("Wider neck", "Neck", neck, neck_texture)

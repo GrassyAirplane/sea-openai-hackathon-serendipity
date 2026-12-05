@@ -5,7 +5,7 @@ import type { AvatarResult } from '@/lib/avatar';
 import { safeAvatarModel } from '@/lib/avatar';
 import styles from './CharacterReview.module.css';
 
-export default function CharacterReview({ name, avatar }: { name?: string; avatar?: AvatarResult }) {
+export default function CharacterReview({ name, avatar, gender }: { name?: string; avatar?: AvatarResult; gender?: string }) {
   const sia = useRef<HTMLIFrameElement>(null);
   const [speaking, setSpeaking] = useState(false);
   const [job, setJob] = useState<AvatarResult | undefined>(avatar);
@@ -29,6 +29,8 @@ export default function CharacterReview({ name, avatar }: { name?: string; avata
   },[avatar]);
   const current=job?.jobId===avatar?.jobId ? job||avatar : avatar;
   const model=current?.status==='ready' ? safeAvatarModel(current.modelUrl) : undefined;
+  const representative='/world-view/people/models/'+(gender==='man'?'civilian_03':'civilian_02')+'.glb';
+  const displayModel=model||representative;
   const pending=!!current&&['queued','processing'].includes(current.status);
   const compliment = `${name ? `${name}, l` : 'L'}ooking dashing. Ready to make a little room for possibility?`;
   useEffect(() => () => { if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); }, []);
@@ -44,7 +46,7 @@ export default function CharacterReview({ name, avatar }: { name?: string; avata
   }
   return <section className={styles.review} aria-label="Your character and SIA">
     <div className={styles.stage}>
-      <iframe className={styles.person} src={'/character/view.html'+(model?'?model='+encodeURIComponent(model):'')} title={model?'Your photo-created 3D character':'Your representative 3D character'} />
+      <iframe className={styles.person} src={'/character/view.html?model='+encodeURIComponent(displayModel)} title={model?'Your photo-created 3D character':'Your representative 3D character'} />
       <div className={styles.companion}><iframe ref={sia} src="/cupid/avatar.html" title="SIA flying beside your character" tabIndex={-1} /></div>
       <span className={styles.shadow} />
     </div>
@@ -53,4 +55,5 @@ export default function CharacterReview({ name, avatar }: { name?: string; avata
     <h1 className={styles.heading}>Does this sound like you?</h1>
   </section>;
 }
+
 

@@ -3,15 +3,21 @@ const reflection = interviewParams.get('purpose') === 'reflection';
 const reflectionContext = (interviewParams.get('context') || '').slice(0,2000);
 const $ = id => document.getElementById(id);
 let personName = (interviewParams.get('name') || '').trim().slice(0,80);
+let personGender = interviewParams.get('gender') === 'woman' ? 'woman' : 'man';
 $('person-name').value = personName;
+
 function updateName() {
   personName = $('person-name').value.trim().slice(0,80);
-  $('start').disabled = !reflection && !personName;
+  $('gender-man').setAttribute('aria-pressed', String(personGender === 'man'));
+  $('gender-woman').setAttribute('aria-pressed', String(personGender === 'woman'));
+  $('start').disabled = !reflection && (!personName || !personGender);
   $('person-name').style.width = Math.min(20, Math.max(4, personName.length + .5)) + 'ch';
 }
 $('person-name').addEventListener('input', updateName);
+$('gender-man').onclick = () => { personGender = 'man'; updateName(); };
+$('gender-woman').onclick = () => { personGender = 'woman'; updateName(); };
 updateName();
-if (reflection) { $('name-entry').hidden = true; $('person-name').required = false; }
+if (reflection) { $('name-entry').hidden = true; $('person-name').required = false; $('gender-entry').hidden = true; $('gender-entry').style.display = 'none'; }
 
 let session;
 let started;
@@ -273,9 +279,9 @@ function question(text) {
 }
 $('read').onclick = speak;
 $('start').onclick = action($('start'), async () => {
-  if (!reflection && !personName) { $('person-name').focus(); return; }
-  if (personName) parent.postMessage({type:'sia-name-updated',name:personName},location.origin);
-  session = await api('start', { consent: true, name:personName, purpose: reflection ? 'reflection' : 'onboarding', context: reflectionContext });
+  if (!reflection && (!personName || !personGender)) { $('person-name').focus(); return; }
+  if (personName) parent.postMessage({type:'sia-name-updated',name:personName,gender:personGender},location.origin);
+  session = await api('start', { consent: true, name:personName, gender:personGender, purpose: reflection ? 'reflection' : 'onboarding', context: reflectionContext });
   $('welcome').hidden = true;
   $('conversation').hidden = false;
   started = Date.now();

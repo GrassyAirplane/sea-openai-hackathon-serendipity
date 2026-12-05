@@ -2,7 +2,7 @@ import type {NextRequest} from 'next/server';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 type Turn={question:string;answer:string;answeredAt:string};
-type Session={name:string;id:string;personId:string;purpose:string;turns:Turn[];questions:string[];draft?:Record<string,unknown>};
+type Session={gender:string;name:string;id:string;personId:string;purpose:string;turns:Turn[];questions:string[];draft?:Record<string,unknown>};
 const globalStore=globalThis as typeof globalThis & {siaMockSessions?:Map<string,Session>};
 const sessions=globalStore.siaMockSessions??=new Map<string,Session>();
 const providers=['spotify','youtube','linkedin','instagram','reddit','x','threads','facebook','tiktok','discord'];
@@ -26,13 +26,13 @@ export async function mockBackend(request:NextRequest,route:string):Promise<Resp
  if(route==='/api/sia/start'){
   if(sessions.size>100)sessions.delete(sessions.keys().next().value!);
   const id=crypto.randomUUID(),purpose=body.purpose==='reflection'?'reflection':'onboarding';
-  const session:Session={name:typeof body.name==='string'?body.name.trim().slice(0,80):'',id,personId:crypto.randomUUID(),purpose,turns:[],questions:purpose==='reflection'?reflection:onboarding};sessions.set(id,session);
-  return json({id,personId:session.personId,name:session.name,question:session.questions[0],mode:'demo'});
+  const session:Session={gender:['man','woman','nonbinary','prefer_not_to_say'].includes(String(body.gender))?String(body.gender):'',name:typeof body.name==='string'?body.name.trim().slice(0,80):'',id,personId:crypto.randomUUID(),purpose,turns:[],questions:purpose==='reflection'?reflection:onboarding};sessions.set(id,session);
+  return json({id,personId:session.personId,name:session.name,gender:session.gender,question:session.questions[0],mode:'demo'});
  }
  if(route.startsWith('/api/sia/')){
   const session=sessions.get(String(body.id||''));if(!session)return json({error:'Start a new conversation with SIA.'},404);
   if(route.endsWith('/turn')){if(session.turns.length>=3||session.draft)return json({error:'Ready to review.'},409);if(typeof body.answer!=='string'||body.answer.length>4000)return json({error:'Keep your answer under 4,000 characters.'},400);session.turns.push({question:session.questions[session.turns.length],answer:body.answer.trim(),answeredAt:new Date().toISOString()});return json({question:session.questions[session.turns.length]||''})}
-  if(route.endsWith('/review')){session.draft??={agentId:session.personId,name:session.name,summary:'Your own words, ready to keep.',purpose:session.purpose,requirements:[],preferences:[],flexibility:[],unknowns:[],evidence:session.turns.filter(t=>t.answer).map(t=>({claim:t.question,excerpt:t.answer}))};return json({draft:session.draft,transcript:session.turns})}
+  if(route.endsWith('/review')){session.draft??={agentId:session.personId,name:session.name,gender:session.gender,summary:'Your own words, ready to keep.',purpose:session.purpose,requirements:[],preferences:[],flexibility:[],unknowns:[],evidence:session.turns.filter(t=>t.answer).map(t=>({claim:t.question,excerpt:t.answer}))};return json({draft:session.draft,transcript:session.turns})}
   if(route.endsWith('/approve')){if(!session.draft)return json({error:'Review your answers first.'},400);const record={...session.draft,agentId:session.personId,approvedAt:new Date().toISOString(),transcript:session.turns};sessions.delete(session.id);return json({record})}
  }
  if(route==='/connections/status')return json({providers:providers.map(id=>({id,configured:false,linked:false})),mode:'demo'});

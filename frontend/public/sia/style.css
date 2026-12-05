@@ -102,3 +102,5 @@ main{width:100%;margin-inline:auto}
 #welcome #name-entry{display:inline-flex;align-items:baseline;gap:.04em;min-width:0;flex-shrink:1}
 #welcome #person-name{box-sizing:border-box;min-width:2.5ch;max-width:100%;flex-shrink:1;padding-inline:.04em}
 #welcome .name-period{flex-shrink:0;color:var(--ink);-webkit-text-fill-color:currentColor}
+
+#gender-entry .gender-icon{display:inline-grid;place-items:center;width:38px;min-width:38px;height:38px;min-height:38px;padding:0;border:1px solid transparent;border-radius:50%;background:transparent;font:24px Georgia,serif;line-height:1;color:#b19abd;cursor:pointer}#gender-entry .gender-icon[aria-pressed=true]{background:#e7d6f0;border-color:#ccb2dc;color:#8d5da4}#gender-entry .gender-icon:hover{background:#eee0f4}#gender-entry .gender-icon:focus-visible{outline:2px solid #b392c4;outline-offset:3px}

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "aina",
+    "name": "Aina",
+    "gender": "woman",
+    "age": 28,
+    "bio": "Aina draws old kopitiam signs over breakfast.",
+    "interests": [
+      "sketching",
+      "coffee",
+      "books"
+    ],
+    "avatarId": "civilian_01"
+  },
+  {
+    "id": "mei",
+    "name": "Mei",
+    "gender": "woman",
+    "age": 31,
+    "bio": "Mei trades annotated novels at a PJ book swap.",
+    "interests": [
+      "books",
+      "poetry",
+      "coffee"
+    ],
+    "avatarId": "civilian_02"
+  },
+  {
+    "id": "dev",
+    "name": "Dev",
+    "gender": "man",
+    "age": 27,
+    "bio": "Dev stops his KLCC training watch for kingfishers.",
+    "interests": [
+      "running",
+      "coffee",
+      "birds"
+    ],
+    "avatarId": "civilian_03"
+  },
+  {
+    "id": "hafiz",
+    "name": "Hafiz",
+    "gender": "man",
+    "age": 30,
+    "bio": "Hafiz keeps a photo diary of birds along the Klang River.",
+    "interests": [
+      "photography",
+      "birds",
+      "running"
+    ],
+    "avatarId": "civilian_04"
+  },
+  {
+    "id": "priya",
+    "name": "Priya",
+    "gender": "woman",
+    "age": 29,
+    "bio": "Priya plays keys at a Sunday jam in Bangsar.",
+    "interests": [
+      "music",
+      "jazz",
+      "books"
+    ],
+    "avatarId": "civilian_05"
+  },
+  {
+    "id": "jin",
+    "name": "Jin",
+    "gender": "man",
+    "age": 32,
+    "bio": "Jin plans supper stops around the last jazz set.",
+    "interests": [
+      "food",
+      "jazz",
+      "coffee"
+    ],
+    "avatarId": "civilian_06"
+  },
+  {
+    "id": "farah",
+    "name": "Farah",
+    "gender": "woman",
+    "age": 26,
+    "bio": "Farah brings a sketchbook to Chow Kit on Saturdays.",
+    "interests": [
+      "poetry",
+      "sketching",
+      "food"
+    ],
+    "avatarId": "civilian_07"
+  },
+  {
+    "id": "arun",
+    "name": "Arun",
+    "gender": "man",
+    "age": 30,
+    "bio": "Arun photographs Brickfields family recipes for his nieces.",
+    "interests": [
+      "food",
+      "photography",
+      "books"
+    ],
+    "avatarId": "civilian_08"
+  },
+  {
+    "id": "sam",
+    "name": "Sam",
+    "gender": "man",
+    "age": 28,
+    "bio": "Sam collects running playlists on the Ampang line.",
+    "interests": [
+      "running",
+      "music",
+      "coffee"
+    ],
+    "avatarId": "civilian_09"
+  },
+  {
+    "id": "ren",
+    "name": "Ren",
+    "gender": "woman",
+    "age": 29,
+    "bio": "Ren draws the crowd between sets at KL gigs.",
+    "interests": [
+      "jazz",
+      "coffee",
+      "sketching"
+    ],
+    "avatarId": "civilian_10"
+  }
+]

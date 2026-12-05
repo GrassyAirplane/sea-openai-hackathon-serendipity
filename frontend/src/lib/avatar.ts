@@ -1,5 +1,6 @@
 export type AvatarResult = {
   jobId?: string;
+  bodyId?: string;
   status: 'ready' | 'queued' | 'processing' | 'failed' | 'representative';
   modelUrl?: string;
   textureUrl?: string;

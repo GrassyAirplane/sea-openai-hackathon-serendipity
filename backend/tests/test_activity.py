@@ -33,3 +33,22 @@ def test_ai_generation_requests_private_structured_fiction(monkeypatch):
             return Reply()
     monkeypatch.setattr(activity.httpx,'AsyncClient',Client)
     assert asyncio.run(activity.generate({},[]))['source']=='ai'
+
+
+def test_activity_api_validates_context_and_size(monkeypatch):
+    from fastapi.testclient import TestClient
+    from app.main import app
+    monkeypatch.delenv('OPENAI_API_KEY',raising=False)
+    with TestClient(app) as client:
+        response=client.post('/api/activity',json={'context':{'name':'Mira'},'encounters':[]})
+        assert response.status_code==200
+        assert len(response.json()['entries'])==6
+        assert client.post('/api/activity',json={'context':'not-an-object'}).status_code==400
+        assert client.post('/api/activity',json={'context':{'note':'x'*81000}}).status_code==413
+
+
+def test_story_locations_are_real_provided_scene_ids(monkeypatch):
+    monkeypatch.delenv('OPENAI_API_KEY',raising=False)
+    evidence={'venues':[{'id':'chinatown-kopitiam','kyleId':'kopi'},{'id':'central-market-print-studio','kyleId':'market'}]}
+    result=asyncio.run(activity.generate({'name':'Mira'},[],evidence))
+    assert all(e['venueId'] in {'chinatown-kopitiam','central-market-print-studio'} for e in result['entries'])

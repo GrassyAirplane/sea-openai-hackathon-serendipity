@@ -14,7 +14,7 @@ export async function GET(request:Request,{params}:{params:Promise<{path?:string
  try{
  const bytes=await readFile(resolved);const extension=path.extname(resolved);let body:BodyInit=new Uint8Array(bytes);
  if(['.html','.mjs','.js','.json'].includes(extension)){
- let source=bytes.toString('utf8').replace(/(["'`])\/(outdoor|people|venues|mrt|vendor|api\/kyle)\//g,'$1/world-view/$2/');
+ let source=bytes.toString('utf8').replaceAll('/Mamak_Scene.glb','/world-view/Mamak_Scene.glb').replace(/(["'`])\/(outdoor|people|venues|mrt|vendor|api\/kyle)\//g,'$1/world-view/$2/');
  if(relative==='index.html'){
  source=source.replace('<head>','<head><base href="/world-view/">');
  source=source.replace('City / Bandar</a>','City</a>').replace('Station / Stesen</a>','Station</a>').replace('Train / Tren</a>','Train</a>').replace('Pause / Jeda</button>','Pause</button>').replace('Controls / Kawalan</button>','Controls</button>');
