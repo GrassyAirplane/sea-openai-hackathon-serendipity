@@ -1,20 +1,17 @@
-# Mamak scene and viewer
+# Malaysia 2
 
-Original Blender mamak kit and six animated civilians for the Serendipity worldbox.
+Run `npm install` and `npm start` here, then open http://127.0.0.1:4317/?scene=world. This is the shared asset viewer; it is not embedded in the Next.js app yet.
 
-Run `npm install` then `npm start` in this directory. Open http://127.0.0.1:4317.
-The viewer uses Three.js directly; no Next.js app is required. All scene and avatar files are served locally.
+The boxed world has two walkable banks separated by a river. There is no road or walking bridge. One bidirectional shuttle carries residents between West Quay / Jeti Barat and East Quay / Jeti Timur. Roads, pavement paths, plot entrances, low platforms and access ramps follow `../outdoor/city-plan.json`.
 
-- `Mamak_Kit.blend`: editable original room and 23 static props with packed atlas.
-- `Mamak_Scene.glb`: assembled room.
-- `props/`: separate GLBs, metre units, base origins, embedded atlas.
-- `people/`: six normalized animated civilians plus catalog.
-- `build_mamak.py`: Blender build source. Run `blender --background --factory-startup --python build_mamak.py` from this directory to rebuild the room and individual props.
+Click a building to enter its room, a stop to watch the platform, or the shuttle to see its interior. The city, platform and train views share one continuous simulation in the tab. The same passengers board, ride and alight. People walk to their destinations, visit venues, and stroll in the park. Staff and regular customers keep venue interiors occupied. English/Malay speech bubbles are scripted.
 
-Drag to orbit, right-drag to pan, scroll to zoom. Buttons change camera, toggle people, pause motion, and orbit automatically.
+Controls include full map, west/east bank views, follow shuttle, pause, people, speech, orbit and 1x/2x/4x speed. The city defaults to a full-width map; open Controls / Kawalan for the panel. The review page at /venues/review.html shows all twenty planned exteriors and interiors.
 
-These are prototype models based on our generated reference art. Glass appearance depends on transmission support. People use existing procedural animations; this viewer is a staged scene, not an agent simulation.
+The ten display identities and canonical venue IDs come from Kyle's synthetic fixtures and KLCity model. The optional **Kyle offline schedule** applies five exported KLCity decision ticks, three simulated minutes apart. It makes no GPT/API calls. `CitySimulation.applyKyleTick` accepts Kyle's actual `agents: [{persona_id, location}]` tick format and routes those intentions physically instead of changing venue instantly. The viewer is not connected to a live model service.
 
-The scene picker also opens the sibling Malaysian MRT station and train interior in `../mrt/`. Walkers follow clear authored paths, stop to talk, and resume walking. Head-anchored speech bubbles show scripted Malay dialogue. The simulation pause freezes walking, animation and dialogue time; visibility and speech can be toggled independently. These are demo behaviors, not live agent decisions. Run `node motion.test.mjs` to check movement and waiting along every route.
+Performance: one static world export with 103 material batches and 221,870 triangles; active interiors load on demand; shared civilian fabric texture, cloned rigs, WebP scene textures, capped city pixel ratio, no world shadows, and a 30 fps render target. The FPS/draw-call counter reports actual runtime values. Counts vary with camera and visible people.
 
-Validation: `node check-scene.mjs` loads all six GLBs, their skeletons and sitting clips, and the assembled room using Three.js. Headless checks decode image dimensions only; the browser supplies visual verification. Camera presets, visibility and animation pause were checked in the browser. `viewer_preview.jpg` shows the populated overview.
+`npm test` checks ten simulated minutes of transit, no pedestrian river crossing, boarding/alighting, persistence, pause, authored routes and original scene parsing. `../outdoor/asset_validation.json` validates the exported geometry and twelve sliding door leaves. `../venues/layout_review.json` checks reserved circulation areas against furniture bounds; it is a clearance check, not a full collision solver.
+
+All locations are original, compressed game interpretations. The plan is not a geographically accurate KL map or a replica of real businesses. Editable packed Blender sources and original texture prompts are supplied in the sibling kits; reproducible scripts are in ../builders/.

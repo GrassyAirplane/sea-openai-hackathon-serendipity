@@ -1,195 +1,72 @@
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import * as THREE from 'three';
-
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {WorldboxAvatars} from './avatars.mjs';
-
 import {SCENES} from './scene-config.mjs';
-
-import {makeWalker,stepWalker} from './agent-motion.mjs';
-
-const sceneKey=new URLSearchParams(location.search).get('scene')||'world';
-
-let config=SCENES[sceneKey]||SCENES.world;
-
-const isWorld=sceneKey==='world';
-
-const venues=await fetch('/venues/catalog.json').then(r=>r.ok?r.json():[]).catch(()=>[]);
-
-if(sceneKey==='venue'){
-
- const v=venues.find(v=>v.id===new URLSearchParams(location.search).get('id'));
-
- if(v)config={...SCENES.mamak,title:v.name,dialogue:v.kind==='books'?['Let us read here. / Jom membaca di sini.','This table is free. / Meja ini kosong.']:v.kind==='gym'?['Ready to train? / Sedia untuk bersenam?','Let us warm up. / Jom panaskan badan.']:['Let us look around. / Jom tengok sekeliling.','Meet here? / Jumpa di sini?'],subtitle:v.district+'  /  '+v.malay,url:'/venues/'+v.interior,source:'/venues/Malaysia2_Venues.blend',overview:[[12,10,14],[0,1,0]],detail:[[5,3,6],[0,1,0]],counter:[[-5,4,5],[0,1,0]],actors:SCENES.mamak.actors.filter((_,i)=>i>3).map(a=>({...a,pos:v.kind==='books'?[a.id==='civilian_12'?-2:1,0,-.25]:[a.id==='civilian_12'?-1:1,0,1],path:undefined,clip:v.kind==='books'?'Sit_Idle':'Talk',yaw:0}))};
-
-}
-
-document.querySelector('h1').textContent=config.title;document.querySelector('header p').textContent=config.subtitle;document.title='Serendipity · '+config.title;
-
-document.querySelector('#source').href=config.source;
-
-for(const a of document.querySelectorAll('[data-scene]'))if(SCENES[a.dataset.scene]===config)a.setAttribute('aria-current','page');
-
-const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
-
-function viewportWidth(){return innerWidth>650?innerWidth-260:innerWidth;}
-
-renderer.setPixelRatio(Math.min(devicePixelRatio,isWorld?1.25:1.5));renderer.setSize(viewportWidth(),innerHeight);renderer.shadowMap.enabled=!isWorld;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;document.body.prepend(renderer.domElement);
-
-const scene=new THREE.Scene();scene.background=new THREE.Color('#e8e6de');
-
-const isMRT=config!==SCENES.mamak;
-
-if(isMRT){scene.environmentIntensity=.65;renderer.toneMappingExposure=.95;}
-
-const pmrem=new THREE.PMREMGenerator(renderer);const room=new RoomEnvironment();scene.environment=pmrem.fromScene(room,.04).texture;room.dispose();pmrem.dispose();
-
-const camera=new THREE.PerspectiveCamera(40,viewportWidth()/innerHeight,.05,600);
-
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.minDistance=2;controls.maxDistance=400;controls.maxPolarAngle=Math.PI*.49;controls.autoRotateSpeed=.5;
-
-let sceneRadius=4;
-
-function view(p,t,fit=false){
-
- controls.target.fromArray(t);camera.position.fromArray(p).sub(controls.target);
-
- if(fit){const vertical=THREE.MathUtils.degToRad(camera.fov/2),horizontal=Math.atan(Math.tan(vertical)*camera.aspect);camera.position.setLength(sceneRadius/Math.sin(Math.min(vertical,horizontal))*1.06);}
-
- else camera.position.multiplyScalar(Math.max(1,.95/camera.aspect));
-
- camera.position.add(controls.target);controls.update();
-
-}view(...config.overview,true);
-
-scene.add(new THREE.HemisphereLight(0xffffff,0x68786a,isMRT?.8:2));
-
-const sun=new THREE.DirectionalLight(0xfff0d8,isMRT?1.8:3);sun.position.set(-3,12,6);sun.castShadow=!isWorld;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:.1,far:35});sun.shadow.bias=-.0003;scene.add(sun);
-
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:'#e8e6de',roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=config===SCENES.station?-.8:-.15;ground.receiveShadow=true;scene.add(ground);
-
-const loader=new GLTFLoader(),actors=[];
-
-let train,trainMotion;const destinations=[];
-
-if(isWorld){
-
- for(const [label,url] of [['Mamak / Kedai mamak','?scene=mamak'],['MRT station / Stesen MRT','?scene=station'],...venues.map(v=>[v.district+'  /  '+v.name,'?scene=venue&id='+encodeURIComponent(v.id)])]){
-
-  const a=document.createElement('a');a.textContent=label;a.href=url;a.style.cssText='display:block;font-size:11px;padding:5px 0';document.querySelector('#locations').append(a);
-
- }
-
- train=await loader.loadAsync('/mrt/MRT_Train.glb').then(g=>g.scene);train.position.set(0,0,0);train.updateMatrixWorld(true);const groups=new Map();train.traverse(o=>{if(!o.isMesh||Array.isArray(o.material))return;const k=o.material.name;if(!groups.has(k))groups.set(k,{material:o.material,geometries:[]});const g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);groups.get(k).geometries.push(g);});
- const batched=new THREE.Group();for(const {material,geometries} of groups.values()){if(material.transmission){material.transmission=0;material.transparent=true;material.opacity=.3;material.depthWrite=false;}const geometry=mergeGeometries(geometries,false);if(geometry)batched.add(new THREE.Mesh(geometry,material));}train=batched;train.position.set(-20,6,-10.5);scene.add(train);trainMotion=makeWalker([[-20,6,-10.5],[20,6,-10.5]]);trainMotion.speed=3;
-
- const addTarget=(p,size,url)=>{const mesh=new THREE.Mesh(new THREE.BoxGeometry(...size));mesh.position.set(...p);mesh.userData.url=url;destinations.push(mesh);};
-
- addTarget([-20,7,-10.5],[10,3,3],'?scene=interior');const trainTarget=destinations[destinations.length-1];train.userData.target=trainTarget;
- addTarget([0,1.5,11],[7,3,5],'?scene=mamak');for(const x of [-20,20])addTarget([x,7,-6],[16,3,6],'?scene=station');
-
- for(const v of venues)addTarget(v.position,[10,8,9],'?scene=venue&id='+encodeURIComponent(v.id));
-
- let down;renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(e.clientX/viewportWidth()*2-1,1-e.clientY/innerHeight*2),camera);for(const o of destinations)o.updateMatrixWorld();const hits=ray.intersectObjects(destinations);if(hits.length)location.href=hits[0].object.userData.url;});
-
-}
-
-
-
-const library=new WorldboxAvatars({catalogURL:new URL('./people/catalog.json',import.meta.url)});
-
-let moving=true,visible=true,speech=true,simTime=0;const status=document.querySelector('#status');
-
-const names=['Aina','Ravi','Mei','Danial','Sara','Amir'];
-
+import {CitySimulation} from './city-sim.mjs';
+const params=new URLSearchParams(location.search),key=params.get('scene')||'world',isWorld=key==='world',isTrain=key==='interior',isStop=key==='station';
+const [plan,roster,catalog,kyleReplay]=await Promise.all(['/outdoor/city-plan.json','./city-residents.json','/venues/catalog.json','./kyle-demo-ticks.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json();})));
+let saved;try{saved=JSON.parse(sessionStorage.getItem('malaysia2-city-v2'));}catch{}
+const sim=new CitySimulation(plan,roster,saved);if(saved&&!sim.paused)sim.step(Math.min(45,Math.max(0,(Date.now()-saved.savedAt)/1000)));
+const selected=key==='mamak'?plan.venues.find(v=>v.id==='mamak-original'):plan.venues.find(v=>v.id===params.get('id'));
+const outside=key==='venue'&&params.get('view')==='outside',stop=plan.stops.find(s=>s.id===params.get('stop'))||plan.stops[0];
+let config=SCENES[key]||SCENES.mamak;
+if(isWorld)config={title:'Malaysia 2',subtitle:'Two walkable banks. One shuttle across the river. / Dua tebing, satu tren.',url:'/outdoor/Malaysia2_World.glb',source:'/outdoor/Malaysia2_World.blend',overview:[[120,150,150],[12,1,0]],detail:[[-80,65,65],[-40,1,0]],counter:[[100,65,65],[53,1,0]]};
+else if(key==='venue'&&selected)config={title:selected.name,subtitle:selected.district+' / '+selected.malay,url:'/venues/'+(outside?selected.exterior:selected.interior),source:'/venues/Malaysia2_Venues.blend',overview:[[13,11,15],[0,1,0]],detail:[[6,4,7],[0,1,0]],counter:[[-6,4,7],[0,1,0]]};
+else if(isStop)config={title:stop.name,subtitle:'Wait, board and cross the river. / Tunggu, naik dan seberangi sungai.',url:'/outdoor/Shuttle_Stop.glb',source:'/outdoor/Malaysia2_World.blend',overview:[[15,10,16],[0,1,0]],detail:[[5,4,9],[0,1,2]],counter:[[-6,4,8],[0,1,1]]};
+else if(isTrain)config={...SCENES.interior,title:'Across the river / Seberang sungai',subtitle:'The same passengers and shuttle as the city view.'};
+document.body.dataset.world=isWorld;document.querySelector('h1').textContent=config.title;document.querySelector('header p').textContent=config.subtitle;document.title='Malaysia 2 / '+config.title;document.querySelector('#source').href=config.source;
+for(const a of document.querySelectorAll('[data-scene]'))if(a.dataset.scene===key)a.setAttribute('aria-current','page');
+const list=document.querySelector('#locations');for(const v of plan.venues){const a=document.createElement('a');a.textContent=v.district+' / '+v.name;a.href=v.id==='mamak-original'?'?scene=mamak':'?scene=venue&id='+encodeURIComponent(v.id);a.className='location';list.append(a);}
+if(selected&&key==='venue'){const nav=document.querySelector('#venueViews');nav.hidden=false;for(const [label,view]of [['Interior / Dalam','inside'],['Exterior / Luar','outside']]){const a=document.createElement('a');a.textContent=label;a.href='?scene=venue&id='+encodeURIComponent(selected.id)+'&view='+view;if((view==='outside')===outside)a.setAttribute('aria-current','page');nav.append(a);}}
+let panelOpen=!isWorld,follow=false,visible=true,speech=true,speed=1;const panel=document.querySelector('.panel'),toggle=document.querySelector('#controls');
+function width(){return panelOpen&&innerWidth>650?innerWidth-260:innerWidth;}
+const renderer=new THREE.WebGLRenderer({antialias:!isWorld,preserveDrawingBuffer:false});renderer.setPixelRatio(Math.min(devicePixelRatio,isWorld?1.25:1.5));renderer.setSize(width(),innerHeight);renderer.shadowMap.enabled=!isWorld;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=isTrain?.9:isWorld?.95:1;document.body.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#e8e6de');scene.add(new THREE.HemisphereLight(0xffffff,0x6b796d,isTrain?.8:1.1));const sun=new THREE.DirectionalLight(0xfff2dc,isTrain?1.6:2.2);sun.position.set(-8,20,12);sun.castShadow=!isWorld;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:.1,far:45});scene.add(sun);
+const pmrem=new THREE.PMREMGenerator(renderer),room=new RoomEnvironment();scene.environment=pmrem.fromScene(room,.04).texture;scene.environmentIntensity=.7;room.dispose();pmrem.dispose();
+if(!isWorld){const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({color:'#e8e6de',roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.16;ground.receiveShadow=true;scene.add(ground);}
+const camera=new THREE.PerspectiveCamera(45,width()/innerHeight,.05,900),controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.minDistance=isWorld?8:2;controls.maxDistance=isWorld?600:100;controls.maxPolarAngle=Math.PI*.49;let radius=5;
+function view(p,t,fit=false){follow=false;controls.target.fromArray(t);camera.position.fromArray(p).sub(controls.target);if(fit){const v=THREE.MathUtils.degToRad(camera.fov/2),h=Math.atan(Math.tan(v)*camera.aspect);camera.position.setLength(radius/Math.sin(Math.min(v,h))*1.02);}camera.position.add(controls.target);controls.update();}
+function resize(){panel.hidden=!panelOpen;toggle.textContent=panelOpen?(isWorld?'Full map / Peta penuh':'Hide controls / Tutup kawalan'):'Controls / Kawalan';camera.aspect=width()/innerHeight;camera.updateProjectionMatrix();renderer.setSize(width(),innerHeight);}toggle.onclick=()=>{panelOpen=!panelOpen;resize();if(!follow)view(...config.overview,true);};resize();addEventListener('resize',()=>{resize();if(!follow)view(...config.overview,true);});
+const loader=new GLTFLoader(),library=new WorldboxAvatars({catalogURL:new URL('./people/catalog.json',import.meta.url)}),cast=new Map(),staff=[];let train,doors=[],targets=[],loaded=false;
+const cloth=await new THREE.TextureLoader().loadAsync('/people/malaysian_clothing_atlas_v1.png');cloth.colorSpace=THREE.SRGBColorSpace;cloth.flipY=false;cloth.magFilter=THREE.NearestFilter;cloth.generateMipmaps=true;
+function cheapMaterials(root){root.traverse(o=>{if(!o.isMesh)return;o.castShadow=!isWorld;o.receiveShadow=!isWorld;for(const m of [o.material].flat()){if(m.transmission){m.transmission=0;m.transparent=true;m.opacity=.3;m.depthWrite=false;}if(m.name.startsWith('Malaysian_textile'))m.map=cloth;}});}
+function batchStatic(root){root.updateMatrixWorld(true);const groups=new Map(),originals=[];root.traverse(o=>{if(!o.isMesh||Array.isArray(o.material))return;for(let a=o.parent;a;a=a.parent)if(a.userData.slide!==undefined)return;const m=o.material;if(!groups.has(m.uuid))groups.set(m.uuid,{m,geometries:[]});const g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);groups.get(m.uuid).geometries.push(g);originals.push(o);});for(const{m,geometries}of groups.values()){const geometry=mergeGeometries(geometries,false);if(geometry)root.add(new THREE.Mesh(geometry,m));}for(const o of originals)o.removeFromParent();}
+async function spawn(person){const a=await library.spawn({personId:person.id,avatarId:person.avatarId,heightM:1.72,position:[0,0,0]});a.person=person;a.clip='';a.model.traverse(o=>{if(o.isBone&&o.name==='Hips')a.hip=o;if(o.isBone&&o.name==='Head')a.head=o;});cheapMaterials(a.root);scene.add(a.root);const bubble=document.createElement('div');bubble.className='bubble';bubble.hidden=true;const name=document.createElement('b'),words=document.createElement('span');name.textContent=person.name;bubble.append(name,words);document.querySelector('#bubbles').append(bubble);a.bubble=bubble;a.words=words;return a;}
+function play(a,clip){if(a.clip!==clip){a.play(clip,{fade:.15});a.clip=clip;}}
+function target(p,size,url,label){const box=new THREE.Mesh(new THREE.BoxGeometry(...size));box.position.fromArray(p);box.userData={url,label};targets.push(box);return box;}
 try{
-
- const gltf=await loader.loadAsync(config.url);gltf.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}if(config===SCENES.mamak&&o.type==='Object3D'&&o.name.startsWith('Chair'))o.rotateY(Math.PI);});scene.add(gltf.scene);
-
- if(isWorld){const shells=await loader.loadAsync('/venues/Malaysia2_Exteriors.glb').catch(()=>null);if(shells){gltf.scene.add(shells.scene)};}
-
- sceneRadius=new THREE.Box3().setFromObject(gltf.scene).getBoundingSphere(new THREE.Sphere()).radius;view(...config.overview,true);
-
- status.textContent='Welcoming our cast…';
-
- for(const [i,s] of config.actors.entries()){
-
-  const a=await library.spawn({personId:'worldbox-'+i,avatarId:s.id,heightM:s.height,position:s.pos});
-
-  a.root.rotation.y=s.yaw||0;a.play(s.clip,{fade:0});a.activeClip=s.clip;a.mixer.update(.2);scene.add(a.root);
-
-  a.model.traverse(o=>{if(o.isBone&&o.name==='Hips')a.hip=o;if(o.isBone&&o.name==='Head')a.head=o;});
-
-  if(s.clip==='Sit_Idle')a.seatTarget=new THREE.Vector3(s.pos[0],.53,s.pos[2]);
-
-  if(s.path)a.walker=makeWalker(s.path);
-
-  const el=document.createElement('div');el.className='bubble';el.hidden=true;const name=document.createElement('b');name.textContent=names[i];const words=document.createElement('span');el.append(name,words);document.querySelector('#bubbles').append(el);a.bubble=el;a.words=words;a.index=i;actors.push(a);
-
+ const g=await loader.loadAsync(config.url);cheapMaterials(g.scene);if(key==='mamak')g.scene.traverse(o=>{if(o.type==='Object3D'&&o.name.startsWith('Chair'))o.rotateY(Math.PI);});scene.add(g.scene);radius=new THREE.Box3().setFromObject(g.scene).getBoundingSphere(new THREE.Sphere()).radius;view(...config.overview,true);
+ if(isWorld||isStop){train=(await loader.loadAsync('/outdoor/Malaysia2_Shuttle.glb')).scene;train.traverse(o=>{if(o.userData.slide!==undefined)doors.push({o,base:o.position.x,slide:o.userData.slide});});cheapMaterials(train);batchStatic(train);scene.add(train);if(isWorld){train.userData.target=target([0,2,0],[15,3.4,3.2],'?scene=interior','Ride inside / Dalam tren');for(const v of plan.venues)target([v.position[0],v.kind==='tower'?7:1.8,v.position[2]],[v.footprint[0],v.kind==='tower'?16:4.5,v.footprint[1]],v.id==='mamak-original'?'?scene=mamak':'?scene=venue&id='+encodeURIComponent(v.id),v.name);for(const s of plan.stops)target([s.x,2,2.8],[15,4,2.5],'?scene=station&stop='+s.id,s.name);}}
+ for(const p of sim.people)cast.set(p.id,await spawn(p));
+ if(!isWorld&&!isTrain&&!isStop){for(let i=0;i<(key==='mamak'?5:2);i++)staff.push(await spawn({id:'local-'+(selected?.id||key)+'-'+i,name:key==='mamak'?(i===4?'Staff / Pekerja':'Diner '+(i+1)+' / Pelanggan'):(i?'Regular / Pelanggan':'Host / Tuan rumah'),avatarId:i?'civilian_14':'civilian_18',index:i}));}
+ loaded=true;document.body.dataset.ready='true';
+}catch(e){document.querySelector('#error').textContent='Could not load: '+e.message;console.error(e);}
+let down;renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);function hit(e){const rect=renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2),camera);for(const t of targets)t.updateMatrixWorld();return ray.intersectObjects(targets)[0]?.object;}
+renderer.domElement.addEventListener('pointerup',e=>{if(!isWorld||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const h=hit(e);if(h){save();location.href=h.userData.url;}});renderer.domElement.addEventListener('pointermove',e=>{if(!isWorld)return;const h=hit(e);renderer.domElement.style.cursor=h?'pointer':'grab';renderer.domElement.title=h?h.userData.label+' / click to enter':'';});
+document.querySelector('#overview').onclick=()=>view(...config.overview,true);document.querySelector('#table').textContent=isWorld?'West bank / Barat':'Close up';document.querySelector('#counter').textContent=isWorld?'East bank / Timur':'Other angle';document.querySelector('#table').onclick=()=>view(...config.detail);document.querySelector('#counter').onclick=()=>view(...config.counter);
+function pressed(id,value,text){const b=document.querySelector('#'+id);b.setAttribute('aria-pressed',value);if(text)b.textContent=text;}
+document.querySelector('#people').onclick=()=>{visible=!visible;pressed('people',visible,visible?'People visible':'People hidden');};document.querySelector('#motion').onclick=()=>{sim.paused=!sim.paused;pressed('motion',!sim.paused,sim.paused?'Simulation paused':'Simulation playing');save();};pressed('motion',!sim.paused,sim.paused?'Simulation paused':'Simulation playing');document.querySelector('#speech').onclick=()=>{speech=!speech;pressed('speech',speech,speech?'Speech bubbles on':'Speech bubbles off');};pressed('speech',speech,speech?'Speech bubbles on':'Speech bubbles off');document.querySelector('#rotate').onclick=()=>{controls.autoRotate=!controls.autoRotate;pressed('rotate',controls.autoRotate);};
+const speedButton=document.querySelector('#speed');speedButton.onclick=()=>{speed=speed===1?2:speed===2?4:1;speedButton.textContent='Speed / Kelajuan: '+speed+'x';};const scheduleButton=document.querySelector('#schedule');function scheduleLabel(){pressed('schedule',sim.scheduleMode,sim.scheduleMode?'Kyle offline schedule: on':'Kyle offline schedule: off');}scheduleLabel();scheduleButton.onclick=()=>{sim.scheduleMode=!sim.scheduleMode;if(sim.scheduleMode){sim.applyKyleTick(kyleReplay.ticks[sim.scheduleIndex%kyleReplay.ticks.length]);sim.scheduleIndex++;sim.nextScheduleTime=sim.time+180;}scheduleLabel();save();};
+const followButton=document.querySelector('#follow');followButton.hidden=!isWorld;followButton.onclick=()=>{follow=!follow;controls.autoRotate=false;if(follow){const t=new THREE.Vector3(sim.train.x,1.8,0);controls.target.copy(t);camera.position.copy(t).add(new THREE.Vector3(15,12,20));}pressed('follow',follow);};
+const dialogue={books:['Which book caught your eye? / Buku mana yang menarik?','Let us read here. / Jom membaca di sini.'],gym:['Ready to train? / Sedia untuk bersenam?','Shall we share this bench? / Kita kongsi bangku ini?'],clinic:['Please wait here. / Sila tunggu di sini.','Thank you. / Terima kasih.'],office:['Let us review the design. / Jom semak reka bentuk.','I have an idea. / Saya ada idea.'],print:['Which colours shall we use? / Nak guna warna apa?','Try this batik pattern. / Cuba corak batik ini.'],art:['Show me your sketch. / Tunjukkan lakaran awak.','Let us paint together. / Jom melukis bersama.'],park:['One more lap? / Satu pusingan lagi?','The park is lovely. / Cantiknya taman ini.'],trail:['Shall we follow this trail? / Kita ikut denai ini?','Take a short break. / Rehat sekejap.'],food:selected?.name.includes('Kopitiam')?['Kopi O, less sugar. / Kopi O, kurang manis.','Kaya toast too? / Roti kaya sekali?']:['One teh tarik please. / Teh tarik satu.','Let us eat together. / Jom makan bersama.']};
+function slots(){const kind=selected?.kind;const slot=(x,z,yaw=0,height=.53)=>({pos:[x,0,z],clip:'Sit_Idle',yaw,seatHeight:height});if(outside)return [{pos:[-1,0,5],clip:'Talk'},{pos:[1,0,5],clip:'Idle_Breathe'}];if(key==='mamak')return [slot(-1.6,2.1,Math.PI),slot(-1.6,.7),slot(0,2.1,Math.PI),slot(0,.7),{pos:[-.25,0,-1.25],clip:'Idle_Breathe'}];if(kind==='books')return [slot(-2,-.25),slot(2,-.25)];if(['food','grill'].includes(kind))return [slot(-2,-.4),slot(2,-.4)];if(['office','print','art'].includes(kind))return [slot(-2.5,-.8),slot(2.5,-.8)];if(kind==='clinic')return [{pos:[-2.5,0,2.2],clip:'Talk'},slot(-4,1.5)];if(['home','tower'].includes(kind))return [slot(-.7,-1,0,.82),slot(.7,-1,0,.82)];if(kind==='gym')return [{pos:[1.2,0,2],clip:'Talk'},{pos:[-1.2,0,2],clip:'Idle_Breathe'}];if(kind==='jazz')return [slot(-2,2.8,Math.PI),slot(2,2.8,Math.PI)];if(kind==='grocery')return [{pos:[3,0,1.8],clip:'Talk'},{pos:[-.9,0,3],clip:'Idle_LookAround'}];return [{pos:[-1.2,0,3],clip:'Talk'},{pos:[1.2,0,3],clip:'Idle_Breathe'}];}
+const hp=new THREE.Vector3(),screen=new THREE.Vector3();
+function place(a,pos,clip,yaw=0,seatHeight=null){a.root.visible=visible;a.root.position.fromArray(pos);a.root.rotation.y=yaw;play(a,clip);a.seatTarget=seatHeight===null?null:new THREE.Vector3(pos[0],pos[1]+seatHeight,pos[2]);}
+function updateCast(){for(const p of sim.people){const a=cast.get(p.id);if(!a)continue;a.root.visible=false;a.seatTarget=null;let pos,clip='Idle_Breathe',yaw=p.heading,seat=null;
+ if(isWorld&&(p.mode!=='inside'||['park','trail'].includes(sim.venue(p.venueId)?.kind))){pos=p.position;clip=['walk','stroll','boarding','alighting'].includes(p.mode)?'Walk':p.mode==='ride'?'Sit_Idle':'Idle_LookAround';if(p.mode==='ride')seat=.53;}
+ else if(isTrain&&['ride','boarding','alighting'].includes(p.mode)&&Math.abs(p.position[0]-sim.train.x)<6){pos=p.mode==='ride'?p.carSeat:[p.position[0]-sim.train.x,p.position[1]-.85,p.position[2]];clip=p.mode==='ride'?'Sit_Idle':'Walk';if(p.mode==='ride')seat=.53;}
+ else if(isStop&&p.zone===stop.zone&&['queue','boarding','alighting','walk'].includes(p.mode)&&Math.abs(p.position[0]-stop.x)<9&&Math.abs(p.position[2])<5){pos=[p.position[0]-stop.x,p.position[1],p.position[2]];clip=p.mode==='queue'?'Idle_LookAround':'Walk';}
+ else if(selected&&!outside&&p.venueId===selected.id&&['inside','stroll'].includes(p.mode)){if(['park','trail'].includes(selected.kind))pos=[p.position[0]-selected.position[0],p.position[1],p.position[2]-selected.position[2]];else pos=[(p.index%3-1)*.8,0,2.8];clip=p.mode==='stroll'?'Walk':'Talk';}
+ if(pos)place(a,pos,clip,yaw,seat);
  }
-
- status.textContent=actors.length+' people / walking, waiting & talking / scripted demo';document.body.dataset.ready='true';
-
-}catch(e){document.querySelector('#error').textContent=' Could not load scene: '+e.message;console.error(e);}
-
-document.querySelector('#overview').onclick=()=>view(...config.overview,true);document.querySelector('#table').onclick=()=>view(...config.detail);document.querySelector('#counter').onclick=()=>view(...config.counter);
-
-document.querySelector('#people').onclick=e=>{visible=!visible;actors.forEach(a=>a.root.visible=visible);e.currentTarget.setAttribute('aria-pressed',visible);e.currentTarget.textContent=visible?'People visible':'People hidden';};
-
-document.querySelector('#motion').onclick=e=>{moving=!moving;e.currentTarget.setAttribute('aria-pressed',moving);e.currentTarget.textContent=moving?'Simulation playing':'Simulation paused';};
-
-document.querySelector('#speech').onclick=e=>{speech=!speech;e.currentTarget.setAttribute('aria-pressed',speech);e.currentTarget.textContent=speech?'Speech bubbles on':'Speech bubbles off';};
-
-document.querySelector('#rotate').onclick=e=>{controls.autoRotate=!controls.autoRotate;e.currentTarget.setAttribute('aria-pressed',controls.autoRotate);};
-
-addEventListener('resize',()=>{camera.aspect=viewportWidth()/innerHeight;camera.updateProjectionMatrix();renderer.setSize(viewportWidth(),innerHeight);view(...config.overview,true);});
-
-const hipPosition=new THREE.Vector3(),screenPoint=new THREE.Vector3();
-
-function alignSeats(){for(const a of actors){if(!a.seatTarget)continue;a.root.updateMatrixWorld(true);a.hip.getWorldPosition(hipPosition);a.root.position.addScaledVector(hipPosition.sub(a.seatTarget),-1);a.root.updateMatrixWorld(true);}}
-
-function play(a,name){if(a.activeClip!==name){a.play(name,{fade:.2});a.activeClip=name;}}
-
-function locomotion(dt){for(const a of actors){if(!a.walker)continue;const yaw=stepWalker(a.walker,a.root.position,dt);if(yaw!==null)a.root.rotation.y=yaw;play(a,a.walker.state==='walk'?'Walk':'Talk');}}
-
-function bubbles(){
-
- const eligible=actors.filter(a=>!a.walker||a.walker.state==='talk');
-
- const speaker=eligible.length?eligible[Math.floor(simTime/4)%eligible.length].index:-1;
-
- for(const a of actors){
-
-  const isSpeaking=a.index===speaker;
-
-  if(!a.seatTarget&&!a.walker)play(a,isSpeaking?'Talk':'Idle_Breathe');
-
-  if(!visible||!speech||!isSpeaking||!a.head||(isWorld&&camera.position.distanceTo(a.root.position)>40)){a.bubble.hidden=true;continue;}
-
-  a.words.textContent=config.dialogue[(a.index+Math.floor(simTime/24))%config.dialogue.length];
-
-  a.root.updateMatrixWorld(true);a.head.getWorldPosition(screenPoint);screenPoint.y+=.32;screenPoint.project(camera);
-
-  const x=(screenPoint.x*.5+.5)*viewportWidth(),y=(-screenPoint.y*.5+.5)*innerHeight;
-
-  a.bubble.hidden=screenPoint.z< -1||screenPoint.z>1||x<0||x>viewportWidth()||y<0||y>innerHeight;
-
-  const half=(a.bubble.offsetWidth||180)/2,safeX=Math.max(half+8,Math.min(viewportWidth()-half-8,x));
-
-  a.bubble.style.setProperty('--tail',`${Math.max(10,Math.min(90,50+(x-safeX)/(half*2)*100))}%`);
-
-  a.bubble.style.transform=`translate(${safeX}px,${y}px) translate(-50%,-100%)`;
-
- }
-
+ const authored=slots();for(const[i,a]of staff.entries()){const s=authored[i];place(a,s.pos,s.clip,s.yaw||0,s.seatHeight??null);}
 }
-
-let previous=0;const clock=new THREE.Clock();renderer.setAnimationLoop((time)=>{if(isWorld&&time-previous<32)return;previous=time;const dt=Math.min(clock.getDelta(),.1);if(moving&&trainMotion){const yaw=stepWalker(trainMotion,train.position,dt);if(yaw!==null)train.rotation.y=yaw+Math.PI/2;train.userData.target.position.copy(train.position).add(new THREE.Vector3(0,1,0));}if(moving){simTime+=dt;locomotion(dt);library.update(dt);}alignSeats();controls.update();bubbles();renderer.render(scene,camera);document.querySelector('#perf').textContent=renderer.info.render.calls+' draw calls  /  '+Math.round(renderer.info.render.triangles/1000)+'k triangles'+(isWorld?'  /  30 fps cap':'');});
-
-
+function alignSeats(){for(const a of [...cast.values(),...staff])if(a.root.visible&&a.seatTarget&&a.hip){a.root.updateMatrixWorld(true);a.hip.getWorldPosition(hp);a.root.position.addScaledVector(hp.sub(a.seatTarget),-1);}}
+function bubbles(){const all=[...cast.values(),...staff],eligible=all.filter(a=>a.root.visible&&a.head&&a.clip!=='Walk'&&(!isWorld||camera.position.distanceTo(a.root.position)<55));const speaker=eligible[Math.floor(sim.time/4)%eligible.length];for(const a of all){a.bubble.hidden=true;if(!speech||a!==speaker)continue;const lines=isWorld||isTrain||isStop?['The shuttle crosses the river. / Tren ini menyeberangi sungai.','See you at the next stop. / Jumpa di hentian seterusnya.']:dialogue[selected?.kind]||['Good to see you. / Seronok jumpa awak.','Shall we meet again? / Kita jumpa lagi?'];a.words.textContent=lines[Math.floor(sim.time/4)%lines.length];a.root.updateMatrixWorld(true);a.head.getWorldPosition(screen);screen.y+=.3;screen.project(camera);const x=(screen.x*.5+.5)*width(),y=(-screen.y*.5+.5)*innerHeight;if(screen.z< -1||screen.z>1||x<0||x>width()||y<0||y>innerHeight)continue;a.bubble.hidden=false;const half=(a.bubble.offsetWidth||180)/2,safe=Math.max(half+6,Math.min(width()-half-6,x));a.bubble.style.transform=`translate(${safe}px,${y}px) translate(-50%,-100%)`;}}
+function save(){try{sessionStorage.setItem('malaysia2-city-v2',JSON.stringify(sim.snapshot()));}catch{}}
+addEventListener('pagehide',save);let savedAt=sim.time,lastHUD=-1,previous=0,frames=0,lastFPS=performance.now(),fps=0;const clock=new THREE.Clock();
+renderer.setAnimationLoop(time=>{if(isWorld&&time-previous<1000/30)return;previous=isWorld?time-(time-previous)%(1000/30):time;const dt=Math.min(clock.getDelta(),.1);if(!loaded){controls.update();renderer.render(scene,camera);return;}sim.step(dt*speed);if(sim.scheduleMode&&sim.time>=sim.nextScheduleTime){sim.applyKyleTick(kyleReplay.ticks[sim.scheduleIndex%kyleReplay.ticks.length]);sim.scheduleIndex++;sim.nextScheduleTime=sim.time+180;}if(train){train.position.set(sim.train.x-(isStop?stop.x:0),.85,0);for(const d of doors)d.o.position.x=d.base+d.slide*sim.train.doors;if(train.userData.target)train.userData.target.position.set(sim.train.x,2,0);}if(follow&&train){const target=new THREE.Vector3(sim.train.x,1.8,0),delta=target.clone().sub(controls.target);controls.target.copy(target);camera.position.add(delta);}updateCast();library.update(sim.paused?0:dt*speed);alignSeats();controls.update();bubbles();renderer.render(scene,camera);frames++;if(time-lastFPS>1000){fps=Math.round(frames*1000/(time-lastFPS));frames=0;lastFPS=time;}if(sim.time-savedAt>1){save();savedAt=sim.time;}if(time-lastHUD>300){lastHUD=time;const aboard=sim.people.filter(p=>p.mode==='ride').length,walking=sim.people.filter(p=>['walk','stroll','boarding','alighting'].includes(p.mode)).length,waiting=sim.people.filter(p=>p.mode==='queue').length;document.querySelector('#occupants').textContent=isWorld?'':('Here / Di sini: '+[...cast.values(),...staff].filter(a=>a.root.visible).map(a=>a.person.name).join(', '));document.querySelector('#status').dataset.time=sim.time.toFixed(1);document.querySelector('#status').dataset.trainPhase=sim.train.phase;document.querySelector('#status').textContent=`${sim.people.length} residents / ${walking} walking / ${waiting} waiting / ${aboard} aboard`;document.querySelector('#perf').textContent=`${fps} fps / ${renderer.info.render.calls} draw calls / ${Math.round(renderer.info.render.triangles/1000)}k triangles`;document.querySelector('#transit').textContent=(sim.train.phase==='travel'?'Crossing to / Menuju ':sim.train.doors>.1?'Doors open / Pintu dibuka · ':'At stop / Di hentian · ')+(sim.train.phase==='travel'?sim.stop(sim.train.next).name:sim.stop(sim.train.stop).name)+' · '+aboard+' aboard';}});
 

@@ -1,0 +1,1542 @@
+{
+  "source": "Kyle KLCity offline fixture decisions, seed 42; no GPT calls",
+  "ticks": [
+    {
+      "tick": 1,
+      "time": "09:00",
+      "agents": [
+        {
+          "persona_id": "aina",
+          "location": "kopi",
+          "planned_location": "kopi",
+          "planned_activity": "Morning visit \u00b7 Coffee shop",
+          "activity": "Morning visit \u00b7 Coffee shop",
+          "journey": {
+            "origin": "terraces",
+            "destination": "kopi",
+            "legs": [
+              [
+                "LRT",
+                "Bangsar",
+                "Pasar Seni"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "mei",
+          "location": "books",
+          "planned_location": "books",
+          "planned_activity": "Work shift \u00b7 Independent bookseller and reading-group host",
+          "activity": "Work shift \u00b7 Independent bookseller and reading-group host",
+          "journey": {
+            "origin": "flats",
+            "destination": "books",
+            "legs": [
+              [
+                "LRT",
+                "KL Sentral",
+                "Pasar Seni"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "dev",
+          "location": "office",
+          "planned_location": "office",
+          "planned_activity": "Work shift \u00b7 Civil engineer and volunteer run leader",
+          "activity": "Work shift \u00b7 Civil engineer and volunteer run leader",
+          "journey": {
+            "origin": "pool",
+            "destination": "office",
+            "legs": [
+              [
+                "LRT",
+                "KLCC",
+                "KL Sentral"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "hafiz",
+          "location": "office",
+          "planned_location": "office",
+          "planned_activity": "Work shift \u00b7 Wildlife photo editor",
+          "activity": "Work shift \u00b7 Wildlife photo editor",
+          "journey": {
+            "origin": "terraces",
+            "destination": "office",
+            "legs": [
+              [
+                "LRT",
+                "Bangsar",
+                "KL Sentral"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "priya",
+          "location": "mamak",
+          "planned_location": "mamak",
+          "planned_activity": "Morning visit \u00b7 Banana-leaf lunch",
+          "activity": "Morning visit \u00b7 Banana-leaf lunch",
+          "journey": {
+            "origin": "flats",
+            "destination": "mamak",
+            "legs": [
+              [
+                "Walk",
+                "Brickfields flats",
+                "Banana-leaf canteen"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "jin",
+          "location": "kopi",
+          "planned_location": "kopi",
+          "planned_activity": "Morning visit \u00b7 Coffee shop",
+          "activity": "Morning visit \u00b7 Coffee shop",
+          "journey": {
+            "origin": "pool",
+            "destination": "kopi",
+            "legs": [
+              [
+                "LRT",
+                "KLCC",
+                "Pasar Seni"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "farah",
+          "location": "market",
+          "planned_location": "market",
+          "planned_activity": "Work shift \u00b7 Community illustrator and print workshop tutor",
+          "activity": "Work shift \u00b7 Community illustrator and print workshop tutor",
+          "journey": {
+            "origin": "terraces",
+            "destination": "market",
+            "legs": [
+              [
+                "LRT",
+                "Bangsar",
+                "Pasar Seni"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "arun",
+          "location": "studio",
+          "planned_location": "studio",
+          "planned_activity": "Work shift \u00b7 Museum archive photographer",
+          "activity": "Work shift \u00b7 Museum archive photographer",
+          "journey": {
+            "origin": "flats",
+            "destination": "studio",
+            "legs": [
+              [
+                "LRT",
+                "KL Sentral",
+                "KLCC"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "sam",
+          "location": "gym",
+          "planned_location": "gym",
+          "planned_activity": "Work shift \u00b7 Audio technician and community fitness coach",
+          "activity": "Work shift \u00b7 Audio technician and community fitness coach",
+          "journey": {
+            "origin": "pool",
+            "destination": "gym",
+            "legs": [
+              [
+                "LRT",
+                "KLCC",
+                "KL Sentral"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "ren",
+          "location": "kopi",
+          "planned_location": "kopi",
+          "planned_activity": "Morning visit \u00b7 Coffee shop",
+          "activity": "Morning visit \u00b7 Coffee shop",
+          "journey": {
+            "origin": "terraces",
+            "destination": "kopi",
+            "legs": [
+              [
+                "LRT",
+                "Bangsar",
+                "Pasar Seni"
+              ]
+            ]
+          }
+        }
+      ],
+      "encounters": [
+        {
+          "id": "t1-office-1",
+          "tick": 1,
+          "venue_id": "office",
+          "participants": [
+            "dev",
+            "hafiz"
+          ],
+          "turns": [
+            {
+              "speaker": "dev",
+              "text": "Can I borrow your eyes for a minute? I've looked at this so long everything looks the same."
+            },
+            {
+              "speaker": "hafiz",
+              "text": "Show me the two versions without telling me which one you prefer."
+            },
+            {
+              "speaker": "dev",
+              "text": "Good idea. I nearly gave it away with my face."
+            },
+            {
+              "speaker": "hafiz",
+              "text": "I spent a whole morning waiting for a heron. The good photo was its reflection."
+            },
+            {
+              "speaker": "dev",
+              "text": "Did you keep the bird in the frame?"
+            },
+            {
+              "speaker": "hafiz",
+              "text": "Just one foot. It took me three prints to stop cropping it out."
+            },
+            {
+              "speaker": "dev",
+              "text": "Want to book a doubles court together on Sat 02 Jan at 18:00?"
+            },
+            {
+              "speaker": "hafiz",
+              "text": "I'd probably pass on that one. When I get a free afternoon I like to get out on the trail before breakfast."
+            }
+          ],
+          "affinity": []
+        },
+        {
+          "id": "t1-kopi-1",
+          "tick": 1,
+          "venue_id": "kopi",
+          "participants": [
+            "aina",
+            "jin",
+            "ren"
+          ],
+          "turns": [
+            {
+              "speaker": "aina",
+              "text": "Can I squeeze in here? The lunch queue's reached the door."
+            },
+            {
+              "speaker": "jin",
+              "text": "Of course. I'll move my bag. Have you already ordered?"
+            },
+            {
+              "speaker": "aina",
+              "text": "Just did. Shout if yours comes first and I'll collect both."
+            },
+            {
+              "speaker": "aina",
+              "text": "My sister kept the first menu I painted for her. I spelled noodles wrong."
+            },
+            {
+              "speaker": "jin",
+              "text": "Did she make you paint it again?"
+            },
+            {
+              "speaker": "aina",
+              "text": "Worse. She framed the mistake and put it next to the till."
+            },
+            {
+              "speaker": "aina",
+              "text": "Want to choose something at the market and cook it together together on Sat 02 Jan at 18:00?"
+            },
+            {
+              "speaker": "jin",
+              "text": "Yes, I'll meet you there."
+            },
+            {
+              "speaker": "aina",
+              "text": "Ren! Good timing. Pull up next to us?"
+            },
+            {
+              "speaker": "ren",
+              "text": "Give me a second to put this bag down. It's been a long morning."
+            }
+          ],
+          "affinity": []
+        }
+      ]
+    },
+    {
+      "tick": 2,
+      "time": "11:00",
+      "agents": [
+        {
+          "persona_id": "aina",
+          "location": "market",
+          "planned_location": "market",
+          "planned_activity": "Work shift \u00b7 Sign painter and lettering designer",
+          "activity": "Work shift \u00b7 Sign painter and lettering designer",
+          "journey": {
+            "origin": "kopi",
+            "destination": "market",
+            "legs": [
+              [
+                "Walk",
+                "Chinatown kopitiam",
+                "Central Market print studio"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "mei",
+          "location": "books",
+          "planned_location": "books",
+          "planned_activity": "Work shift \u00b7 Independent bookseller and reading-group host",
+          "activity": "Work shift \u00b7 Independent bookseller and reading-group host",
+          "journey": {
+            "origin": "books",
+            "destination": "books",
+            "legs": []
+          }
+        },
+        {
+          "persona_id": "dev",
+          "location": "office",
+          "planned_location": "office",
+          "planned_activity": "Work shift \u00b7 Civil engineer and volunteer run leader",
+          "activity": "Work shift \u00b7 Civil engineer and volunteer run leader",
+          "journey": {
+            "origin": "office",
+            "destination": "office",
+            "legs": []
+          }
+        },
+        {
+          "persona_id": "hafiz",
+          "location": "office",
+          "planned_location": "office",
+          "planned_activity": "Work shift \u00b7 Wildlife photo editor",
+          "activity": "Work shift \u00b7 Wildlife photo editor",
+          "journey": {
+            "origin": "office",
+            "destination": "office",
+            "legs": []
+          }
+        },
+        {
+          "persona_id": "priya",
+          "location": "studio",
+          "planned_location": "studio",
+          "planned_activity": "Work shift \u00b7 Piano teacher and rehearsal accompanist",
+          "activity": "Work shift \u00b7 Piano teacher and rehearsal accompanist",
+          "journey": {
+            "origin": "mamak",
+            "destination": "studio",
+            "legs": [
+              [
+                "LRT",
+                "KL Sentral",
+                "KLCC"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "jin",
+          "location": "noodles",
+          "planned_location": "noodles",
+          "planned_activity": "Work shift \u00b7 Restaurant cook and supper-club organiser",
+          "activity": "Work shift \u00b7 Restaurant cook and supper-club organiser",
+          "journey": {
+            "origin": "kopi",
+            "destination": "noodles",
+            "legs": [
+              [
+                "Bus",
+                "Pasar Seni",
+                "Bukit Bintang"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "farah",
+          "location": "market",
+          "planned_location": "market",
+          "planned_activity": "Work shift \u00b7 Community illustrator and print workshop tutor",
+          "activity": "Work shift \u00b7 Community illustrator and print workshop tutor",
+          "journey": {
+            "origin": "market",
+            "destination": "market",
+            "legs": []
+          }
+        },
+        {
+          "persona_id": "arun",
+          "location": "studio",
+          "planned_location": "studio",
+          "planned_activity": "Work shift \u00b7 Museum archive photographer",
+          "activity": "Work shift \u00b7 Museum archive photographer",
+          "journey": {
+            "origin": "studio",
+            "destination": "studio",
+            "legs": []
+          }
+        },
+        {
+          "persona_id": "sam",
+          "location": "gym",
+          "planned_location": "gym",
+          "planned_activity": "Work shift \u00b7 Audio technician and community fitness coach",
+          "activity": "Work shift \u00b7 Audio technician and community fitness coach",
+          "journey": {
+            "origin": "gym",
+            "destination": "gym",
+            "legs": []
+          }
+        },
+        {
+          "persona_id": "ren",
+          "location": "studio",
+          "planned_location": "studio",
+          "planned_activity": "Work shift \u00b7 Stage designer and gig poster illustrator",
+          "activity": "Work shift \u00b7 Stage designer and gig poster illustrator",
+          "journey": {
+            "origin": "kopi",
+            "destination": "studio",
+            "legs": [
+              [
+                "LRT",
+                "Pasar Seni",
+                "KLCC"
+              ]
+            ]
+          }
+        }
+      ],
+      "encounters": [
+        {
+          "id": "t2-market-1",
+          "tick": 2,
+          "venue_id": "market",
+          "participants": [
+            "aina",
+            "farah"
+          ],
+          "turns": [
+            {
+              "speaker": "aina",
+              "text": "Is that the last free socket? My battery's on two percent."
+            },
+            {
+              "speaker": "farah",
+              "text": "Take it. I'm on paper for the next half hour anyway."
+            },
+            {
+              "speaker": "aina",
+              "text": "Lifesaver. I'll bring you a coffee when I go downstairs."
+            },
+            {
+              "speaker": "aina",
+              "text": "My sister kept the first menu I painted for her. I spelled noodles wrong."
+            },
+            {
+              "speaker": "farah",
+              "text": "Did she make you paint it again?"
+            },
+            {
+              "speaker": "aina",
+              "text": "Worse. She framed the mistake and put it next to the till."
+            }
+          ],
+          "affinity": []
+        },
+        {
+          "id": "t2-office-1",
+          "tick": 2,
+          "venue_id": "office",
+          "participants": [
+            "dev",
+            "hafiz"
+          ],
+          "turns": [
+            {
+              "speaker": "dev",
+              "text": "Is that the last free socket? My battery's on two percent."
+            },
+            {
+              "speaker": "hafiz",
+              "text": "Take it. I'm on paper for the next half hour anyway."
+            },
+            {
+              "speaker": "dev",
+              "text": "Lifesaver. I'll bring you a coffee when I go downstairs."
+            },
+            {
+              "speaker": "dev",
+              "text": "Did that heron print turn out the way you wanted?"
+            },
+            {
+              "speaker": "hafiz",
+              "text": "Yes. You can see one ripple and one foot. That's enough."
+            }
+          ],
+          "affinity": []
+        },
+        {
+          "id": "t2-studio-1",
+          "tick": 2,
+          "venue_id": "studio",
+          "participants": [
+            "arun",
+            "priya",
+            "ren"
+          ],
+          "turns": [
+            {
+              "speaker": "arun",
+              "text": "Can I borrow your eyes for a minute? I've looked at this so long everything looks the same."
+            },
+            {
+              "speaker": "priya",
+              "text": "Show me the two versions without telling me which one you prefer."
+            },
+            {
+              "speaker": "arun",
+              "text": "Good idea. I nearly gave it away with my face."
+            },
+            {
+              "speaker": "priya",
+              "text": "Our drummer suggested rehearsing the silence between the notes."
+            },
+            {
+              "speaker": "arun",
+              "text": "How do you rehearse silence?"
+            },
+            {
+              "speaker": "priya",
+              "text": "So far by laughing at whoever comes in early. It's mostly me."
+            },
+            {
+              "speaker": "arun",
+              "text": "Ren! Come over. Have you two met before?"
+            },
+            {
+              "speaker": "ren",
+              "text": "I recognise the face. I'm Ren, by the way."
+            }
+          ],
+          "affinity": [
+            {
+              "source": "arun",
+              "target": "priya",
+              "score": 0.754,
+              "reason": "A specific question about a personal story received a direct answer.",
+              "evidence_turns": [
+                4,
+                5
+              ]
+            },
+            {
+              "source": "priya",
+              "target": "arun",
+              "score": 0.754,
+              "reason": "A specific question about a personal story received a direct answer.",
+              "evidence_turns": [
+                4,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tick": 3,
+      "time": "13:00",
+      "agents": [
+        {
+          "persona_id": "aina",
+          "location": "mamak",
+          "planned_location": "mamak",
+          "planned_activity": "Lunch \u00b7 Banana-leaf lunch",
+          "activity": "Lunch \u00b7 Banana-leaf lunch",
+          "journey": {
+            "origin": "market",
+            "destination": "mamak",
+            "legs": [
+              [
+                "LRT",
+                "Pasar Seni",
+                "KL Sentral"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "mei",
+          "location": "mamak",
+          "planned_location": "mamak",
+          "planned_activity": "Lunch \u00b7 Banana-leaf lunch",
+          "activity": "Lunch \u00b7 Banana-leaf lunch",
+          "journey": {
+            "origin": "books",
+            "destination": "mamak",
+            "legs": [
+              [
+                "LRT",
+                "Pasar Seni",
+                "KL Sentral"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "dev",
+          "location": "suria",
+          "planned_location": "suria",
+          "planned_activity": "Lunch \u00b7 Food hall",
+          "activity": "Lunch \u00b7 Food hall",
+          "journey": {
+            "origin": "office",
+            "destination": "suria",
+            "legs": [
+              [
+                "LRT",
+                "KL Sentral",
+                "KLCC"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "hafiz",
+          "location": "pavilion",
+          "planned_location": "pavilion",
+          "planned_activity": "Lunch \u00b7 Lunch counter",
+          "activity": "Lunch \u00b7 Lunch counter",
+          "journey": {
+            "origin": "office",
+            "destination": "pavilion",
+            "legs": [
+              [
+                "LRT",
+                "KL Sentral",
+                "Pasar Seni"
+              ],
+              [
+                "Bus",
+                "Pasar Seni",
+                "Bukit Bintang"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "priya",
+          "location": "noodles",
+          "planned_location": "noodles",
+          "planned_activity": "Lunch \u00b7 Noodle restaurant",
+          "activity": "Lunch \u00b7 Noodle restaurant",
+          "journey": {
+            "origin": "studio",
+            "destination": "noodles",
+            "legs": [
+              [
+                "LRT",
+                "KLCC",
+                "Pasar Seni"
+              ],
+              [
+                "Bus",
+                "Pasar Seni",
+                "Bukit Bintang"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "jin",
+          "location": "noodles",
+          "planned_location": "noodles",
+          "planned_activity": "Lunch \u00b7 Noodle restaurant",
+          "activity": "Lunch \u00b7 Noodle restaurant",
+          "journey": {
+            "origin": "noodles",
+            "destination": "noodles",
+            "legs": []
+          }
+        },
+        {
+          "persona_id": "farah",
+          "location": "noodles",
+          "planned_location": "noodles",
+          "planned_activity": "Lunch \u00b7 Noodle restaurant",
+          "activity": "Lunch \u00b7 Noodle restaurant",
+          "journey": {
+            "origin": "market",
+            "destination": "noodles",
+            "legs": [
+              [
+                "Bus",
+                "Pasar Seni",
+                "Bukit Bintang"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "arun",
+          "location": "alor",
+          "planned_location": "alor",
+          "planned_activity": "Lunch \u00b7 Hawker street",
+          "activity": "Lunch \u00b7 Hawker street",
+          "journey": {
+            "origin": "studio",
+            "destination": "alor",
+            "legs": [
+              [
+                "LRT",
+                "KLCC",
+                "Pasar Seni"
+              ],
+              [
+                "Bus",
+                "Pasar Seni",
+                "Bukit Bintang"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "sam",
+          "location": "noodles",
+          "planned_location": "noodles",
+          "planned_activity": "Lunch \u00b7 Noodle restaurant",
+          "activity": "Lunch \u00b7 Noodle restaurant",
+          "journey": {
+            "origin": "gym",
+            "destination": "noodles",
+            "legs": [
+              [
+                "LRT",
+                "KL Sentral",
+                "Pasar Seni"
+              ],
+              [
+                "Bus",
+                "Pasar Seni",
+                "Bukit Bintang"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "ren",
+          "location": "alor",
+          "planned_location": "alor",
+          "planned_activity": "Lunch \u00b7 Hawker street",
+          "activity": "Lunch \u00b7 Hawker street",
+          "journey": {
+            "origin": "studio",
+            "destination": "alor",
+            "legs": [
+              [
+                "LRT",
+                "KLCC",
+                "Pasar Seni"
+              ],
+              [
+                "Bus",
+                "Pasar Seni",
+                "Bukit Bintang"
+              ]
+            ]
+          }
+        }
+      ],
+      "encounters": [
+        {
+          "id": "t3-alor-1",
+          "tick": 3,
+          "venue_id": "alor",
+          "participants": [
+            "ren",
+            "arun"
+          ],
+          "turns": [
+            {
+              "speaker": "ren",
+              "text": "That smells good. Did you order off the board or just point?"
+            },
+            {
+              "speaker": "arun",
+              "text": "I asked what they'd just cooked. Hasn't let me down yet."
+            },
+            {
+              "speaker": "ren",
+              "text": "I'm borrowing that line when the server comes back."
+            },
+            {
+              "speaker": "arun",
+              "text": "My uncle measures spices in the lid of a jam jar."
+            },
+            {
+              "speaker": "ren",
+              "text": "How do you put that in a recipe?"
+            },
+            {
+              "speaker": "arun",
+              "text": "I photographed the lid next to a spoon. He says the spoon looks suspicious."
+            }
+          ],
+          "affinity": []
+        },
+        {
+          "id": "t3-mamak-1",
+          "tick": 3,
+          "venue_id": "mamak",
+          "participants": [
+            "mei",
+            "aina"
+          ],
+          "turns": [
+            {
+              "speaker": "mei",
+              "text": "Can I squeeze in here? The lunch queue's reached the door."
+            },
+            {
+              "speaker": "aina",
+              "text": "Of course. I'll move my bag. Have you already ordered?"
+            },
+            {
+              "speaker": "mei",
+              "text": "Just did. Shout if yours comes first and I'll collect both."
+            }
+          ],
+          "affinity": []
+        },
+        {
+          "id": "t3-noodles-1",
+          "tick": 3,
+          "venue_id": "noodles",
+          "participants": [
+            "farah",
+            "jin"
+          ],
+          "turns": [
+            {
+              "speaker": "farah",
+              "text": "Can I squeeze in here? The lunch queue's reached the door."
+            },
+            {
+              "speaker": "jin",
+              "text": "Of course. I'll move my bag. Have you already ordered?"
+            },
+            {
+              "speaker": "farah",
+              "text": "Just did. Shout if yours comes first and I'll collect both."
+            },
+            {
+              "speaker": "farah",
+              "text": "Give me a pencil and thirty seconds."
+            }
+          ],
+          "affinity": [
+            {
+              "source": "farah",
+              "target": "jin",
+              "score": 0.635,
+              "reason": "Both agents responded to a shared activity.",
+              "evidence_turns": [
+                0,
+                1
+              ]
+            },
+            {
+              "source": "jin",
+              "target": "farah",
+              "score": 0.635,
+              "reason": "Both agents responded to a shared activity.",
+              "evidence_turns": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t3-noodles-2",
+          "tick": 3,
+          "venue_id": "noodles",
+          "participants": [
+            "sam",
+            "priya"
+          ],
+          "turns": [
+            {
+              "speaker": "sam",
+              "text": "Can I squeeze in here? The lunch queue's reached the door."
+            },
+            {
+              "speaker": "priya",
+              "text": "Of course. I'll move my bag. Have you already ordered?"
+            },
+            {
+              "speaker": "sam",
+              "text": "Just did. Shout if yours comes first and I'll collect both."
+            },
+            {
+              "speaker": "sam",
+              "text": "I tested a running mix on the train. Three stops later I was still counting beats."
+            },
+            {
+              "speaker": "priya",
+              "text": "Which song broke the count?"
+            },
+            {
+              "speaker": "sam",
+              "text": "The quiet one. It turned out to be the station announcement."
+            },
+            {
+              "speaker": "sam",
+              "text": "Want to take the short forest loop together on Sat 02 Jan at 18:00?"
+            },
+            {
+              "speaker": "priya",
+              "text": "Yes, I'll meet you there."
+            }
+          ],
+          "affinity": []
+        }
+      ]
+    },
+    {
+      "tick": 4,
+      "time": "18:00",
+      "agents": [
+        {
+          "persona_id": "aina",
+          "location": "books",
+          "planned_location": "books",
+          "planned_activity": "Evening activity \u00b7 Bookshop",
+          "activity": "Evening activity \u00b7 Bookshop",
+          "journey": {
+            "origin": "mamak",
+            "destination": "books",
+            "legs": [
+              [
+                "LRT",
+                "KL Sentral",
+                "Pasar Seni"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "mei",
+          "location": "music",
+          "planned_location": "music",
+          "planned_activity": "Evening activity \u00b7 Live music",
+          "activity": "Evening activity \u00b7 Live music",
+          "journey": {
+            "origin": "mamak",
+            "destination": "music",
+            "legs": [
+              [
+                "LRT",
+                "KL Sentral",
+                "Pasar Seni"
+              ],
+              [
+                "Bus",
+                "Pasar Seni",
+                "Bukit Bintang"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "dev",
+          "location": "pool",
+          "planned_location": "pool",
+          "planned_activity": "Time at home",
+          "activity": "Time at home",
+          "journey": {
+            "origin": "suria",
+            "destination": "pool",
+            "legs": [
+              [
+                "Walk",
+                "Suria food hall",
+                "KLCC residences"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "hafiz",
+          "location": "grocer",
+          "planned_location": "grocer",
+          "planned_activity": "Evening activity \u00b7 Grocer",
+          "activity": "Evening activity \u00b7 Grocer",
+          "journey": {
+            "origin": "pavilion",
+            "destination": "grocer",
+            "legs": [
+              [
+                "Bus",
+                "Bukit Bintang",
+                "Pasar Seni"
+              ],
+              [
+                "LRT",
+                "Pasar Seni",
+                "Bangsar"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "priya",
+          "location": "music",
+          "planned_location": "music",
+          "planned_activity": "Evening activity \u00b7 Live music",
+          "activity": "Evening activity \u00b7 Live music",
+          "journey": {
+            "origin": "noodles",
+            "destination": "music",
+            "legs": [
+              [
+                "Walk",
+                "Wok & Broth",
+                "Changkat jazz room"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "jin",
+          "location": "music",
+          "planned_location": "music",
+          "planned_activity": "Evening activity \u00b7 Live music",
+          "activity": "Evening activity \u00b7 Live music",
+          "journey": {
+            "origin": "noodles",
+            "destination": "music",
+            "legs": [
+              [
+                "Walk",
+                "Wok & Broth",
+                "Changkat jazz room"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "farah",
+          "location": "studio",
+          "planned_location": "studio",
+          "planned_activity": "Pull the last two-colour proofs",
+          "activity": "Pull the last two-colour proofs",
+          "journey": {
+            "origin": "noodles",
+            "destination": "studio",
+            "legs": [
+              [
+                "Bus",
+                "Bukit Bintang",
+                "Pasar Seni"
+              ],
+              [
+                "LRT",
+                "Pasar Seni",
+                "KLCC"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "arun",
+          "location": "books",
+          "planned_location": "books",
+          "planned_activity": "Evening activity \u00b7 Bookshop",
+          "activity": "Evening activity \u00b7 Bookshop",
+          "journey": {
+            "origin": "alor",
+            "destination": "books",
+            "legs": [
+              [
+                "Bus",
+                "Bukit Bintang",
+                "Pasar Seni"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "sam",
+          "location": "grocer",
+          "planned_location": "grocer",
+          "planned_activity": "Evening activity \u00b7 Grocer",
+          "activity": "Evening activity \u00b7 Grocer",
+          "journey": {
+            "origin": "noodles",
+            "destination": "grocer",
+            "legs": [
+              [
+                "Bus",
+                "Bukit Bintang",
+                "Pasar Seni"
+              ],
+              [
+                "LRT",
+                "Pasar Seni",
+                "Bangsar"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "ren",
+          "location": "music",
+          "planned_location": "music",
+          "planned_activity": "Set the stage for the Friday band",
+          "activity": "Set the stage for the Friday band",
+          "journey": {
+            "origin": "alor",
+            "destination": "music",
+            "legs": [
+              [
+                "Walk",
+                "Alor grill stall",
+                "Changkat jazz room"
+              ]
+            ]
+          }
+        }
+      ],
+      "encounters": [
+        {
+          "id": "t4-grocer-1",
+          "tick": 4,
+          "venue_id": "grocer",
+          "participants": [
+            "sam",
+            "hafiz"
+          ],
+          "turns": [
+            {
+              "speaker": "sam",
+              "text": "Mind holding my place while I go back for the thing I actually came for?"
+            },
+            {
+              "speaker": "hafiz",
+              "text": "Go on. I'll wave if the queue suddenly starts moving."
+            },
+            {
+              "speaker": "sam",
+              "text": "Thank you. Every single time I shop without a list."
+            },
+            {
+              "speaker": "hafiz",
+              "text": "I spent a whole morning waiting for a heron. The good photo was its reflection."
+            },
+            {
+              "speaker": "sam",
+              "text": "Did you keep the bird in the frame?"
+            },
+            {
+              "speaker": "hafiz",
+              "text": "Just one foot. It took me three prints to stop cropping it out."
+            },
+            {
+              "speaker": "sam",
+              "text": "Want to choose something at the market and cook it together together on Sun 03 Jan at 18:00?"
+            },
+            {
+              "speaker": "hafiz",
+              "text": "Yes, I'll meet you there."
+            }
+          ],
+          "affinity": []
+        },
+        {
+          "id": "t4-books-1",
+          "tick": 4,
+          "venue_id": "books",
+          "participants": [
+            "aina",
+            "arun"
+          ],
+          "turns": [
+            {
+              "speaker": "aina",
+              "text": "Whoever had this copy before us left a bus ticket inside."
+            },
+            {
+              "speaker": "arun",
+              "text": "Leave it there. It makes a much better bookmark than a receipt."
+            },
+            {
+              "speaker": "aina",
+              "text": "Agreed. Now I want to know where they got off."
+            },
+            {
+              "speaker": "arun",
+              "text": "You can eat first. The camera will survive."
+            },
+            {
+              "speaker": "aina",
+              "text": "Want to take the short forest loop together on Sun 03 Jan at 18:00?"
+            },
+            {
+              "speaker": "arun",
+              "text": "Yes, I'll meet you there."
+            }
+          ],
+          "affinity": []
+        },
+        {
+          "id": "t4-music-1",
+          "tick": 4,
+          "venue_id": "music",
+          "participants": [
+            "jin",
+            "priya"
+          ],
+          "turns": [
+            {
+              "speaker": "jin",
+              "text": "Did you catch what the bass player did before the chorus?"
+            },
+            {
+              "speaker": "priya",
+              "text": "The little pause? I thought we'd lost a beat until everyone came back together."
+            },
+            {
+              "speaker": "jin",
+              "text": "Exactly. I hope they play that one again."
+            },
+            {
+              "speaker": "jin",
+              "text": "Want to choose something at the market and cook it together for a date on Mon 04 Jan at 18:00?"
+            },
+            {
+              "speaker": "priya",
+              "text": "I'd probably pass on that one. When I get a free afternoon I like to catch a band before the last train."
+            }
+          ],
+          "affinity": [
+            {
+              "source": "jin",
+              "target": "priya",
+              "score": 0.369,
+              "reason": "Their preferred ways to spend a day off differed on this outing.",
+              "evidence_turns": [
+                3,
+                4
+              ]
+            },
+            {
+              "source": "priya",
+              "target": "jin",
+              "score": 0.369,
+              "reason": "Their preferred ways to spend a day off differed on this outing.",
+              "evidence_turns": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t4-music-2",
+          "tick": 4,
+          "venue_id": "music",
+          "participants": [
+            "mei",
+            "ren"
+          ],
+          "turns": [
+            {
+              "speaker": "mei",
+              "text": "Did you catch what the bass player did before the chorus?"
+            },
+            {
+              "speaker": "ren",
+              "text": "The little pause? I thought we'd lost a beat until everyone came back together."
+            },
+            {
+              "speaker": "mei",
+              "text": "Exactly. I hope they play that one again."
+            },
+            {
+              "speaker": "ren",
+              "text": "I drew the crowd during a sound check. The only person dancing was the cleaner."
+            },
+            {
+              "speaker": "mei",
+              "text": "Did you show them the sketch?"
+            },
+            {
+              "speaker": "ren",
+              "text": "They asked for brighter shoes. Fair note."
+            }
+          ],
+          "affinity": []
+        }
+      ]
+    },
+    {
+      "tick": 5,
+      "time": "21:00",
+      "agents": [
+        {
+          "persona_id": "aina",
+          "location": "alor",
+          "planned_location": "alor",
+          "planned_activity": "Night out \u00b7 Hawker street",
+          "activity": "Night out \u00b7 Hawker street",
+          "journey": {
+            "origin": "books",
+            "destination": "alor",
+            "legs": [
+              [
+                "Bus",
+                "Pasar Seni",
+                "Bukit Bintang"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "mei",
+          "location": "flats",
+          "planned_location": "flats",
+          "planned_activity": "Time at home",
+          "activity": "Time at home",
+          "journey": {
+            "origin": "music",
+            "destination": "flats",
+            "legs": [
+              [
+                "Bus",
+                "Bukit Bintang",
+                "Pasar Seni"
+              ],
+              [
+                "LRT",
+                "Pasar Seni",
+                "KL Sentral"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "dev",
+          "location": "park",
+          "planned_location": "park",
+          "planned_activity": "Night out \u00b7 Park & run club",
+          "activity": "Night out \u00b7 Park & run club",
+          "journey": {
+            "origin": "pool",
+            "destination": "park",
+            "legs": [
+              [
+                "Walk",
+                "KLCC residences",
+                "KLCC Park"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "hafiz",
+          "location": "terraces",
+          "planned_location": "terraces",
+          "planned_activity": "Time at home",
+          "activity": "Time at home",
+          "journey": {
+            "origin": "grocer",
+            "destination": "terraces",
+            "legs": [
+              [
+                "Walk",
+                "Village grocery aisle",
+                "Telawi terraces"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "priya",
+          "location": "music",
+          "planned_location": "music",
+          "planned_activity": "Night out \u00b7 Live music",
+          "activity": "Night out \u00b7 Live music",
+          "journey": {
+            "origin": "music",
+            "destination": "music",
+            "legs": []
+          }
+        },
+        {
+          "persona_id": "jin",
+          "location": "pool",
+          "planned_location": "pool",
+          "planned_activity": "Time at home",
+          "activity": "Time at home",
+          "journey": {
+            "origin": "music",
+            "destination": "pool",
+            "legs": [
+              [
+                "Bus",
+                "Bukit Bintang",
+                "Pasar Seni"
+              ],
+              [
+                "LRT",
+                "Pasar Seni",
+                "KLCC"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "farah",
+          "location": "terraces",
+          "planned_location": "terraces",
+          "planned_activity": "Time at home",
+          "activity": "Time at home",
+          "journey": {
+            "origin": "studio",
+            "destination": "terraces",
+            "legs": [
+              [
+                "LRT",
+                "KLCC",
+                "Bangsar"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "arun",
+          "location": "alor",
+          "planned_location": "alor",
+          "planned_activity": "Night out \u00b7 Hawker street",
+          "activity": "Night out \u00b7 Hawker street",
+          "journey": {
+            "origin": "books",
+            "destination": "alor",
+            "legs": [
+              [
+                "Bus",
+                "Pasar Seni",
+                "Bukit Bintang"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "sam",
+          "location": "court",
+          "planned_location": "court",
+          "planned_activity": "Night out \u00b7 Doubles court",
+          "activity": "Night out \u00b7 Doubles court",
+          "journey": {
+            "origin": "grocer",
+            "destination": "court",
+            "legs": [
+              [
+                "Walk",
+                "Village grocery aisle",
+                "Bangsar badminton hall"
+              ]
+            ]
+          }
+        },
+        {
+          "persona_id": "ren",
+          "location": "terraces",
+          "planned_location": "terraces",
+          "planned_activity": "Time at home",
+          "activity": "Time at home",
+          "journey": {
+            "origin": "music",
+            "destination": "terraces",
+            "legs": [
+              [
+                "Bus",
+                "Bukit Bintang",
+                "Pasar Seni"
+              ],
+              [
+                "LRT",
+                "Pasar Seni",
+                "Bangsar"
+              ]
+            ]
+          }
+        }
+      ],
+      "encounters": [
+        {
+          "id": "t5-alor-1",
+          "tick": 5,
+          "venue_id": "alor",
+          "participants": [
+            "aina",
+            "arun"
+          ],
+          "turns": [
+            {
+              "speaker": "aina",
+              "text": "They've brought one more plate than we ordered. Shall we share it?"
+            },
+            {
+              "speaker": "arun",
+              "text": "Yes, slide it over. I'll grab another spoon before the gravy disappears."
+            },
+            {
+              "speaker": "aina",
+              "text": "Here. Take the crispy bit while it's still hot."
+            },
+            {
+              "speaker": "aina",
+              "text": "Want to choose something at the market and cook it together sometime?"
+            },
+            {
+              "speaker": "arun",
+              "text": "Sounds good. Let's find a time later."
+            }
+          ],
+          "affinity": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "passed": 59,
+  "files": [
+    {
+      "file": "venues\\Malaysia2_Exteriors.glb",
+      "meshes": 66,
+      "images": 9,
+      "bytes": 11552320
+    },
+    {
+      "file": "venues\\exteriors\\alor-grill-stall.glb",
+      "meshes": 6,
+      "images": 2,
+      "bytes": 738520
+    },
+    {
+      "file": "venues\\exteriors\\anytime-fitness.glb",
+      "meshes": 7,
+      "images": 3,
+      "bytes": 634800
+    },
+    {
+      "file": "venues\\exteriors\\banana-leaf-canteen.glb",
+      "meshes": 8,
+      "images": 3,
+      "bytes": 757892
+    },
+    {
+      "file": "venues\\exteriors\\bangsar-badminton-hall.glb",
+      "meshes": 7,
+      "images": 3,
+      "bytes": 900136
+    },
+    {
+      "file": "venues\\exteriors\\brickfields-flats.glb",
+      "meshes": 10,
+      "images": 2,
+      "bytes": 622520
+    },
+    {
+      "file": "venues\\exteriors\\central-market-print-studio.glb",
+      "meshes": 8,
+      "images": 3,
+      "bytes": 986504
+    },
+    {
+      "file": "venues\\exteriors\\changkat-jazz-room.glb",
+      "meshes": 8,
+      "images": 3,
+      "bytes": 845216
+    },
+    {
+      "file": "venues\\exteriors\\chinatown-kopitiam.glb",
+      "meshes": 8,
+      "images": 3,
+      "bytes": 876816
+    },
+    {
+      "file": "venues\\exteriors\\community-arts-studio.glb",
+      "meshes": 7,
+      "images": 3,
+      "bytes": 918336
+    },
+    {
+      "file": "venues\\exteriors\\forest-loop-trail.glb",
+      "meshes": 5,
+      "images": 2,
+      "bytes": 726848
+    },
+    {
+      "file": "venues\\exteriors\\klcc-park.glb",
+      "meshes": 5,
+      "images": 2,
+      "bytes": 631248
+    },
+    {
+      "file": "venues\\exteriors\\klcc-residences.glb",
+      "meshes": 7,
+      "images": 2,
+      "bytes": 772368
+    },
+    {
+      "file": "venues\\exteriors\\pavilion-food-court.glb",
+      "meshes": 5,
+      "images": 2,
+      "bytes": 642388
+    },
+    {
+      "file": "venues\\exteriors\\petaling-book-exchange.glb",
+      "meshes": 6,
+      "images": 3,
+      "bytes": 884584
+    },
+    {
+      "file": "venues\\exteriors\\sentral-design-office.glb",
+      "meshes": 7,
+      "images": 3,
+      "bytes": 933816
+    },
+    {
+      "file": "venues\\exteriors\\suria-food-hall.glb",
+      "meshes": 5,
+      "images": 2,
+      "bytes": 647220
+    },
+    {
+      "file": "venues\\exteriors\\telawi-clinic.glb",
+      "meshes": 10,
+      "images": 3,
+      "bytes": 680956
+    },
+    {
+      "file": "venues\\exteriors\\telawi-terraces.glb",
+      "meshes": 8,
+      "images": 2,
+      "bytes": 651020
+    },
+    {
+      "file": "venues\\exteriors\\village-grocery-aisle.glb",
+      "meshes": 8,
+      "images": 3,
+      "bytes": 869740
+    },
+    {
+      "file": "venues\\exteriors\\wok-&-broth.glb",
+      "meshes": 8,
+      "images": 3,
+      "bytes": 845948
+    },
+    {
+      "file": "venues\\interiors\\alor-grill-stall.glb",
+      "meshes": 12,
+      "images": 3,
+      "bytes": 1061164
+    },
+    {
+      "file": "venues\\interiors\\anytime-fitness.glb",
+      "meshes": 16,
+      "images": 3,
+      "bytes": 711932
+    },
+    {
+      "file": "venues\\interiors\\banana-leaf-canteen.glb",
+      "meshes": 9,
+      "images": 2,
+      "bytes": 824952
+    },
+    {
+      "file": "venues\\interiors\\bangsar-badminton-hall.glb",
+      "meshes": 8,
+      "images": 2,
+      "bytes": 1025744
+    },
+    {
+      "file": "venues\\interiors\\brickfields-flats.glb",
+      "meshes": 8,
+      "images": 3,
+      "bytes": 841372
+    },
+    {
+      "file": "venues\\interiors\\central-market-print-studio.glb",
+      "meshes": 9,
+      "images": 3,
+      "bytes": 1175008
+    },
+    {
+      "file": "venues\\interiors\\changkat-jazz-room.glb",
+      "meshes": 8,
+      "images": 2,
+      "bytes": 778988
+    },
+    {
+      "file": "venues\\interiors\\chinatown-kopitiam.glb",
+      "meshes": 10,
+      "images": 3,
+      "bytes": 1057656
+    },
+    {
+      "file": "venues\\interiors\\community-arts-studio.glb",
+      "meshes": 10,
+      "images": 3,
+      "bytes": 1025060
+    },
+    {
+      "file": "venues\\interiors\\forest-loop-trail.glb",
+      "meshes": 5,
+      "images": 1,
+      "bytes": 397812
+    },
+    {
+      "file": "venues\\interiors\\klcc-park.glb",
+      "meshes": 9,
+      "images": 3,
+      "bytes": 653872
+    },
+    {
+      "file": "venues\\interiors\\klcc-residences.glb",
+      "meshes": 9,
+      "images": 3,
+      "bytes": 959856
+    },
+    {
+      "file": "venues\\interiors\\pavilion-food-court.glb",
+      "meshes": 10,
+      "images": 2,
+      "bytes": 1295260
+    },
+    {
+      "file": "venues\\interiors\\petaling-book-exchange.glb",
+      "meshes": 9,
+      "images": 3,
+      "bytes": 1301712
+    },
+    {
+      "file": "venues\\interiors\\sentral-design-office.glb",
+      "meshes": 10,
+      "images": 3,
+      "bytes": 1110900
+    },
+    {
+      "file": "venues\\interiors\\suria-food-hall.glb",
+      "meshes": 10,
+      "images": 2,
+      "bytes": 1306296
+    },
+    {
+      "file": "venues\\interiors\\telawi-clinic.glb",
+      "meshes": 9,
+      "images": 2,
+      "bytes": 646956
+    },
+    {
+      "file": "venues\\interiors\\telawi-terraces.glb",
+      "meshes": 12,
+      "images": 3,
+      "bytes": 930544
+    },
+    {
+      "file": "venues\\interiors\\village-grocery-aisle.glb",
+      "meshes": 12,
+      "images": 3,
+      "bytes": 1172752
+    },
+    {
+      "file": "venues\\interiors\\wok-&-broth.glb",
+      "meshes": 9,
+      "images": 3,
+      "bytes": 904940
+    },
+    {
+      "file": "outdoor\\Malaysia2_Shuttle.glb",
+      "meshes": 87,
+      "images": 1,
+      "bytes": 402788
+    },
+    {
+      "file": "outdoor\\Malaysia2_World.glb",
+      "meshes": 103,
+      "images": 11,
+      "bytes": 15697948
+    },
+    {
+      "file": "outdoor\\Neighborhood.glb",
+      "meshes": 58,
+      "images": 3,
+      "bytes": 14612588
+    },
+    {
+      "file": "outdoor\\Shuttle_Stop.glb",
+      "meshes": 12,
+      "images": 2,
+      "bytes": 580764
+    },
+    {
+      "file": "outdoor\\props\\Demo_Station_Sign.glb",
+      "meshes": 3,
+      "images": 1,
+      "bytes": 1952220
+    },
+    {
+      "file": "outdoor\\props\\Junction_10m.glb",
+      "meshes": 9,
+      "images": 1,
+      "bytes": 2962940
+    },
+    {
+      "file": "outdoor\\props\\Mamak_Exterior_Sign.glb",
+      "meshes": 3,
+      "images": 1,
+      "bytes": 1882448
+    },
+    {
+      "file": "outdoor\\props\\MRT_Curve_30deg.glb",
+      "meshes": 84,
+      "images": 1,
+      "bytes": 3092664
+    },
+    {
+      "file": "outdoor\\props\\MRT_Double_Track_8m.glb",
+      "meshes": 37,
+      "images": 2,
+      "bytes": 4779664
+    },
+    {
+      "file": "outdoor\\props\\MRT_T_Pier.glb",
+      "meshes": 3,
+      "images": 1,
+      "bytes": 2922580
+    },
+    {
+      "file": "outdoor\\props\\Roadside_Tree.glb",
+      "meshes": 4,
+      "images": 1,
+      "bytes": 2925716
+    },
+    {
+      "file": "outdoor\\props\\Road_Link_6_3m.glb",
+      "meshes": 16,
+      "images": 1,
+      "bytes": 2960780
+    },
+    {
+      "file": "outdoor\\props\\Road_Straight_10m.glb",
+      "meshes": 16,
+      "images": 1,
+      "bytes": 2965992
+    },
+    {
+      "file": "outdoor\\props\\Sidewalk_10m.glb",
+      "meshes": 2,
+      "images": 1,
+      "bytes": 2930684
+    },
+    {
+      "file": "outdoor\\props\\Station_Stair_6m.glb",
+      "meshes": 32,
+      "images": 1,
+      "bytes": 2980788
+    },
+    {
+      "file": "outdoor\\props\\Storm_Drain_2m.glb",
+      "meshes": 2,
+      "images": 2,
+      "bytes": 4667440
+    },
+    {
+      "file": "outdoor\\props\\Street_Lamp.glb",
+      "meshes": 4,
+      "images": 1,
+      "bytes": 2923440
+    },
+    {
+      "file": "outdoor\\props\\Zebra_Crossing.glb",
+      "meshes": 10,
+      "images": 1,
+      "bytes": 2935244
+    }
+  ]
+}

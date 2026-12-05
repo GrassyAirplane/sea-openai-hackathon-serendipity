@@ -1,0 +1,207 @@
+[
+  {
+    "file": "interiors\\alor-grill-stall.glb",
+    "before_bytes": 7183648,
+    "after_bytes": 1055740
+  },
+  {
+    "file": "interiors\\anytime-fitness.glb",
+    "before_bytes": 5123096,
+    "after_bytes": 674016
+  },
+  {
+    "file": "interiors\\banana-leaf-canteen.glb",
+    "before_bytes": 4752280,
+    "after_bytes": 824908
+  },
+  {
+    "file": "interiors\\bangsar-badminton-hall.glb",
+    "before_bytes": 5267560,
+    "after_bytes": 1025744
+  },
+  {
+    "file": "interiors\\brickfields-flats.glb",
+    "before_bytes": 6891936,
+    "after_bytes": 841372
+  },
+  {
+    "file": "interiors\\central-market-print-studio.glb",
+    "before_bytes": 7313480,
+    "after_bytes": 1175008
+  },
+  {
+    "file": "interiors\\changkat-jazz-room.glb",
+    "before_bytes": 4784672,
+    "after_bytes": 778948
+  },
+  {
+    "file": "interiors\\chinatown-kopitiam.glb",
+    "before_bytes": 7196012,
+    "after_bytes": 1057612
+  },
+  {
+    "file": "interiors\\community-arts-studio.glb",
+    "before_bytes": 7327884,
+    "after_bytes": 1028596
+  },
+  {
+    "file": "interiors\\forest-loop-trail.glb",
+    "before_bytes": 2747532,
+    "after_bytes": 396812
+  },
+  {
+    "file": "interiors\\klcc-park.glb",
+    "before_bytes": 6954180,
+    "after_bytes": 652872
+  },
+  {
+    "file": "interiors\\klcc-residences.glb",
+    "before_bytes": 7260688,
+    "after_bytes": 959856
+  },
+  {
+    "file": "interiors\\pavilion-food-court.glb",
+    "before_bytes": 5300900,
+    "after_bytes": 1295276
+  },
+  {
+    "file": "interiors\\petaling-book-exchange.glb",
+    "before_bytes": 7440184,
+    "after_bytes": 1301712
+  },
+  {
+    "file": "interiors\\sentral-design-office.glb",
+    "before_bytes": 7158864,
+    "after_bytes": 1110900
+  },
+  {
+    "file": "interiors\\suria-food-hall.glb",
+    "before_bytes": 5484372,
+    "after_bytes": 1306316
+  },
+  {
+    "file": "interiors\\telawi-clinic.glb",
+    "before_bytes": 4889600,
+    "after_bytes": 646952
+  },
+  {
+    "file": "interiors\\telawi-terraces.glb",
+    "before_bytes": 7295804,
+    "after_bytes": 930544
+  },
+  {
+    "file": "interiors\\village-grocery-aisle.glb",
+    "before_bytes": 7538488,
+    "after_bytes": 1172752
+  },
+  {
+    "file": "interiors\\wok-&-broth.glb",
+    "before_bytes": 7033740,
+    "after_bytes": 905088
+  },
+  {
+    "file": "exteriors\\alor-grill-stall.glb",
+    "before_bytes": 4744312,
+    "after_bytes": 738520
+  },
+  {
+    "file": "exteriors\\anytime-fitness.glb",
+    "before_bytes": 7412052,
+    "after_bytes": 839220
+  },
+  {
+    "file": "exteriors\\banana-leaf-canteen.glb",
+    "before_bytes": 6808484,
+    "after_bytes": 757892
+  },
+  {
+    "file": "exteriors\\bangsar-badminton-hall.glb",
+    "before_bytes": 7266000,
+    "after_bytes": 900136
+  },
+  {
+    "file": "exteriors\\brickfields-flats.glb",
+    "before_bytes": 6877668,
+    "after_bytes": 828164
+  },
+  {
+    "file": "exteriors\\central-market-print-studio.glb",
+    "before_bytes": 7124980,
+    "after_bytes": 986504
+  },
+  {
+    "file": "exteriors\\changkat-jazz-room.glb",
+    "before_bytes": 6974148,
+    "after_bytes": 845216
+  },
+  {
+    "file": "exteriors\\chinatown-kopitiam.glb",
+    "before_bytes": 7015328,
+    "after_bytes": 876816
+  },
+  {
+    "file": "exteriors\\community-arts-studio.glb",
+    "before_bytes": 7214724,
+    "after_bytes": 913416
+  },
+  {
+    "file": "exteriors\\forest-loop-trail.glb",
+    "before_bytes": 5199720,
+    "after_bytes": 725848
+  },
+  {
+    "file": "exteriors\\klcc-park.glb",
+    "before_bytes": 5266956,
+    "after_bytes": 630248
+  },
+  {
+    "file": "exteriors\\klcc-residences.glb",
+    "before_bytes": 7230092,
+    "after_bytes": 929740
+  },
+  {
+    "file": "exteriors\\pavilion-food-court.glb",
+    "before_bytes": 4648208,
+    "after_bytes": 642388
+  },
+  {
+    "file": "exteriors\\petaling-book-exchange.glb",
+    "before_bytes": 7018192,
+    "after_bytes": 879688
+  },
+  {
+    "file": "exteriors\\sentral-design-office.glb",
+    "before_bytes": 6974984,
+    "after_bytes": 924428
+  },
+  {
+    "file": "exteriors\\suria-food-hall.glb",
+    "before_bytes": 4825472,
+    "after_bytes": 647220
+  },
+  {
+    "file": "exteriors\\telawi-clinic.glb",
+    "before_bytes": 7046768,
+    "after_bytes": 680956
+  },
+  {
+    "file": "exteriors\\telawi-terraces.glb",
+    "before_bytes": 4893740,
+    "after_bytes": 651020
+  },
+  {
+    "file": "exteriors\\village-grocery-aisle.glb",
+    "before_bytes": 7235612,
+    "after_bytes": 869740
+  },
+  {
+    "file": "exteriors\\wok-&-broth.glb",
+    "before_bytes": 6974860,
+    "after_bytes": 845948
+  },
+  {
+    "file": "Malaysia2_Exteriors.glb",
+    "before_bytes": 30048972,
+    "after_bytes": 11436016
+  }
+]

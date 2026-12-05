@@ -1,0 +1,134 @@
+{
+  "method": "Reference research and visual type studies inform original compressed game scenes. No measured floor plans; props and layouts are authored interpretations. Generated original textures are not downloaded venue photographs. Official Anytime logo is separate unaltered vector artwork rasterized for glTF.",
+  "venues": [
+    {
+      "name": "Telawi Terraces",
+      "source": "https://theedgemalaysia.com/node/442603",
+      "reference": "Telawi residential streets and local terrace-house typology",
+      "design": "Pitched terracotta roof, gated tiled porch, grille windows, address plate, shoe rack, fan and living room. Front door offset to keep entry clear."
+    },
+    {
+      "name": "Village Grocery Aisle",
+      "source": "https://villagegrocer.com.my/",
+      "reference": "Village Grocer Bangsar reference; fictional store layout",
+      "design": "Produce crates, chilled bottles, stocked aisles, checkout, fresh signage. Two side displays preserve a centre aisle."
+    },
+    {
+      "name": "Telawi Clinic",
+      "source": "https://www.thelasusmedical.com/",
+      "reference": "Telawi clinic location reference; conceptual general clinic, not its floor plan",
+      "design": "Mint washable walls, vinyl floor, reception, waiting chairs, examination bed, privacy curtain, sink and cabinet. Waiting is separate from examination."
+    },
+    {
+      "name": "Bangsar Badminton Hall",
+      "source": "https://www.dbkl.gov.my/fasiliti-awam/kompleks-sukan",
+      "reference": "DBKL Bangsar sports-complex reference",
+      "design": "Green court, service lines, mesh net, sideline bench, bags, high vents and fans. Spectators remain outside the court."
+    },
+    {
+      "name": "Brickfields Flats",
+      "source": "https://www.mybina.com.my/project/104386-residensi-brickfields-jalan-ang-seng-apartments-ppam",
+      "reference": "Brickfields housing type study; not a building reconstruction",
+      "design": "Repetitive balconies, AC boxes, laundry, corridor mosaic, compact kitchenette and domestic living area."
+    },
+    {
+      "name": "Sentral Design Office",
+      "source": "https://co-labs.asia/locations/kl-sentral/",
+      "reference": "KL Sentral coworking reference",
+      "design": "Oak desks, teal acoustic upholstery, monitor and keyboard, rear meeting table, planning board and plants. Entry and workstations have separate space."
+    },
+    {
+      "name": "Banana-leaf Canteen",
+      "source": "https://www.vishalfood.com/",
+      "reference": "Brickfields Chettinad banana-leaf dining reference",
+      "design": "Yellow walls, melamine tables, banana-leaf place settings with rice, steel curry pots, cups, kitchen counter and fans."
+    },
+    {
+      "name": "Anytime Fitness",
+      "source": "https://www.anytimefitness.com/en-my",
+      "reference": "Official Malaysia site and official linked logo SVG; original fictional room",
+      "design": "Dedicated 16-cell gym atlas, authentic logo artwork, black rubber flooring, purple wall, cardio zone left, free weights right/rear, stretching front/right, mirror, lockers and sanitiser. Central aisle clear."
+    },
+    {
+      "name": "Central Market Print Studio",
+      "source": "https://centralmarket.com.my/attractions/diy-batik-painting/",
+      "reference": "Central Market DIY batik experience reference",
+      "design": "Art Deco turquoise frontage, batik frames and wax-resist cloth, dye pots, workbenches and hanging drying samples. No generic office printer substitution."
+    },
+    {
+      "name": "Chinatown Kopitiam",
+      "source": "https://www.malayaheritage.com/",
+      "reference": "Malaya Heritage / Kafei Dian kopitiam type study",
+      "design": "Five-footway columns, green shutters, ceramic walls, patterned cement tiles, marble round tables, kopi cups, saucers, kaya toast, boiler and fan."
+    },
+    {
+      "name": "Petaling Book Exchange",
+      "source": "https://www.bookxcess.com/blogs/best-sellers/bookxcess-settled-in-rexkl-a-book-labyrinth-hidden-in-the-bustling-city-2",
+      "reference": "REXKL BookXcess inspiration for raw brick and plywood shelving",
+      "design": "Brick, concrete and plywood palette; shelves around rear and sides; reading tables, chairs, open books and lamps, exchange counter and noticeboard. Entry aisle remains open."
+    },
+    {
+      "name": "Forest Loop Trail",
+      "source": "https://tamantugu.my/things-to-do/",
+      "reference": "Taman Tugu trail and nature setting reference",
+      "design": "Leaf litter, laterite path, bark, ferns, curving trail sections, benches and waymarker; outdoor scene rather than an indoor box."
+    },
+    {
+      "name": "Pavilion Food Court",
+      "source": "https://www.pavilion-kl.com/store/food-republic/",
+      "reference": "Pavilion Food Republic open-dining food atrium reference",
+      "design": "Warm stone, walnut counters, separate stall headers/menu boards, dining seating and tray return. Serving zone behind tables."
+    },
+    {
+      "name": "Alor Grill Stall",
+      "source": "https://www.malaysia.travel/explore/jalan-alor-a-taste-of-malaysian-street-food",
+      "reference": "Tourism Malaysia Jalan Alor hawker street reference",
+      "design": "Open canopy cart exterior, striped awning, lanterns, stainless cart, charcoal grate, skewers, cooler and gas cylinder; no enclosed shop facade."
+    },
+    {
+      "name": "Changkat Jazz Room",
+      "source": "https://www.timeout.com/kuala-lumpur/music/no-black-tie",
+      "reference": "No Black Tie intimate wood-lined jazz-room reference; historical visual inspiration",
+      "design": "Burgundy acoustics, parquet, small raised stage, piano, drums/cymbals and microphone; audience tables and side bar separated from stage."
+    },
+    {
+      "name": "Wok & Broth",
+      "source": "https://guide.michelin.com/sg/en/kuala-lumpur-region/kuala-lumpur/restaurant/lai-fong-lala-noodles",
+      "reference": "Local noodle-shop cooking and tableware type study",
+      "design": "Celadon tile, terrazzo, seasoned wok, blue-white bowls, broth, chopsticks, stockpot and exhaust hood. Kitchen behind dining."
+    },
+    {
+      "name": "Suria Food Hall",
+      "source": "https://www.suriaklcc.com.my/tenants?category=dining",
+      "reference": "Suria KLCC food-hall reference",
+      "design": "Ivory panels, marble floor, light ash tables, mustard seating, menu counters, tray return and park-facing window distinguish it from Pavilion."
+    },
+    {
+      "name": "KLCC Park",
+      "source": "https://www.suriaklcc.com.my/attractions/klcc-park",
+      "reference": "Official KLCC Park amenities reference",
+      "design": "Grass, terracotta jogging path, patterned paving, lake edge, small fountains, benches and playground structures; exterior exploration view."
+    },
+    {
+      "name": "KLCC Residences",
+      "source": "https://www.starresidencesklcc.com/",
+      "reference": "Star Residences KLCC contemporary home reference",
+      "design": "Cream/marble/walnut/sage palette, glazed lobby, balconies, panoramic living-room window, kitchen island and dining area."
+    },
+    {
+      "name": "Community Arts Studio",
+      "source": "https://ilhamgallery.com/2016-july-nov/em-drawings-and-sketchbooks/",
+      "reference": "ILHAM education/workshop type study; original art textures",
+      "design": "White gallery walls, ash floor, original abstract canvases, easels, shared worktables, brush pots, paint cloth and wash-up station."
+    }
+  ],
+  "logo_sources": [
+    "https://cdn.prod.website-files.com/66aa8fe9dc4db68f448a978f/6759b321193738fec4167167_logo-white-desktop.svg",
+    "https://cdn.prod.website-files.com/66aa8fe9dc4db68f448a978f/6759b3215d7d3cb5fabf3e89_logo-purple-black-desktop.svg"
+  ],
+  "additional_primary_visual_sources": [
+    "https://johnsonfitness.com.my/anytime-fitness-bukit-bintang/",
+    "https://johnsonfitness.com.my/showcase/anytime-fitness-ss2/",
+    "https://www.flowcreteasia.com/case-studies/flowcrete-asia-creates-old-world-feel-in-new-village-grocer/"
+  ]
+}

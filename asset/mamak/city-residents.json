@@ -1,0 +1,52 @@
+[
+  {
+    "id": "aina",
+    "name": "Aina",
+    "avatarId": "civilian_02"
+  },
+  {
+    "id": "mei",
+    "name": "Mei",
+    "avatarId": "civilian_05"
+  },
+  {
+    "id": "dev",
+    "name": "Dev",
+    "avatarId": "civilian_08"
+  },
+  {
+    "id": "hafiz",
+    "name": "Hafiz",
+    "avatarId": "civilian_12"
+  },
+  {
+    "id": "priya",
+    "name": "Priya",
+    "avatarId": "civilian_14"
+  },
+  {
+    "id": "jin",
+    "name": "Jin",
+    "avatarId": "civilian_18"
+  },
+  {
+    "id": "farah",
+    "name": "Farah",
+    "avatarId": "civilian_02"
+  },
+  {
+    "id": "arun",
+    "name": "Arun",
+    "avatarId": "civilian_05"
+  },
+  {
+    "id": "sam",
+    "name": "Sam",
+    "avatarId": "civilian_08"
+  },
+  {
+    "id": "ren",
+    "name": "Ren",
+    "avatarId": "civilian_12"
+  }
+]

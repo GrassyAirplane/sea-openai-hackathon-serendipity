@@ -1,0 +1,1862 @@
+{
+  "name": "Malaysia 2",
+  "revision": 2,
+  "units": "metres",
+  "bounds": [
+    [
+      -72,
+      -2,
+      -60
+    ],
+    [
+      96,
+      15,
+      60
+    ]
+  ],
+  "river": {
+    "xMin": -9.5,
+    "xMax": 9.5
+  },
+  "venues": [
+    {
+      "id": "telawi-terraces",
+      "name": "Telawi Terraces",
+      "district": "Bangsar",
+      "malay": "Rumah teres",
+      "kind": "home",
+      "position": [
+        -52,
+        0,
+        -40
+      ],
+      "interior": "interiors/telawi-terraces.glb",
+      "exterior": "exteriors/telawi-terraces.glb",
+      "kyleId": "terraces",
+      "zone": "west",
+      "entry": [
+        -52,
+        0.16,
+        -35.3
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "brickfields-flats",
+      "name": "Brickfields Flats",
+      "district": "Brickfields",
+      "malay": "Kediaman",
+      "kind": "tower",
+      "position": [
+        -28,
+        0,
+        -40
+      ],
+      "interior": "interiors/brickfields-flats.glb",
+      "exterior": "exteriors/brickfields-flats.glb",
+      "kyleId": "flats",
+      "zone": "west",
+      "entry": [
+        -28,
+        0.16,
+        -35.3
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "central-market-print-studio",
+      "name": "Central Market Print Studio",
+      "district": "Pasar Seni",
+      "malay": "Studio cetakan",
+      "kind": "print",
+      "position": [
+        28,
+        0,
+        -40
+      ],
+      "interior": "interiors/central-market-print-studio.glb",
+      "exterior": "exteriors/central-market-print-studio.glb",
+      "kyleId": "market",
+      "zone": "east",
+      "entry": [
+        28,
+        0.16,
+        -35.3
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "pavilion-food-court",
+      "name": "Pavilion Food Court",
+      "district": "Bukit Bintang",
+      "malay": "Kedai makan",
+      "kind": "food",
+      "position": [
+        52,
+        0,
+        -40
+      ],
+      "interior": "interiors/pavilion-food-court.glb",
+      "exterior": "exteriors/pavilion-food-court.glb",
+      "kyleId": "pavilion",
+      "zone": "east",
+      "entry": [
+        52,
+        0.16,
+        -35.3
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "suria-food-hall",
+      "name": "Suria Food Hall",
+      "district": "KLCC",
+      "malay": "Kedai makan",
+      "kind": "food",
+      "position": [
+        76,
+        0,
+        -40
+      ],
+      "interior": "interiors/suria-food-hall.glb",
+      "exterior": "exteriors/suria-food-hall.glb",
+      "kyleId": "suria",
+      "zone": "east",
+      "entry": [
+        76,
+        0.16,
+        -35.3
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "village-grocery-aisle",
+      "name": "Village Grocery Aisle",
+      "district": "Bangsar",
+      "malay": "Kedai runcit",
+      "kind": "grocery",
+      "position": [
+        -52,
+        0,
+        -20
+      ],
+      "interior": "interiors/village-grocery-aisle.glb",
+      "exterior": "exteriors/village-grocery-aisle.glb",
+      "kyleId": "grocer",
+      "zone": "west",
+      "entry": [
+        -52,
+        0.16,
+        -15.3
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "sentral-design-office",
+      "name": "Sentral Design Office",
+      "district": "Brickfields",
+      "malay": "Pejabat reka bentuk",
+      "kind": "office",
+      "position": [
+        -28,
+        0,
+        -20
+      ],
+      "interior": "interiors/sentral-design-office.glb",
+      "exterior": "exteriors/sentral-design-office.glb",
+      "kyleId": "office",
+      "zone": "west",
+      "entry": [
+        -28,
+        0.16,
+        -15.3
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "chinatown-kopitiam",
+      "name": "Chinatown Kopitiam",
+      "district": "Pasar Seni",
+      "malay": "Kedai makan",
+      "kind": "food",
+      "position": [
+        28,
+        0,
+        -20
+      ],
+      "interior": "interiors/chinatown-kopitiam.glb",
+      "exterior": "exteriors/chinatown-kopitiam.glb",
+      "kyleId": "kopi",
+      "zone": "east",
+      "entry": [
+        28,
+        0.16,
+        -15.3
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "alor-grill-stall",
+      "name": "Alor Grill Stall",
+      "district": "Bukit Bintang",
+      "malay": "Gerai panggang",
+      "kind": "grill",
+      "position": [
+        52,
+        0,
+        -20
+      ],
+      "interior": "interiors/alor-grill-stall.glb",
+      "exterior": "exteriors/alor-grill-stall.glb",
+      "kyleId": "alor",
+      "zone": "east",
+      "entry": [
+        52,
+        0.16,
+        -15.3
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "klcc-park",
+      "name": "KLCC Park",
+      "district": "KLCC",
+      "malay": "Taman",
+      "kind": "park",
+      "position": [
+        76,
+        0,
+        -20
+      ],
+      "interior": "interiors/klcc-park.glb",
+      "exterior": "exteriors/klcc-park.glb",
+      "kyleId": "park",
+      "zone": "east",
+      "entry": [
+        76,
+        0.16,
+        -15.3
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "telawi-clinic",
+      "name": "Telawi Clinic",
+      "district": "Bangsar",
+      "malay": "Klinik",
+      "kind": "clinic",
+      "position": [
+        -52,
+        0,
+        20
+      ],
+      "interior": "interiors/telawi-clinic.glb",
+      "exterior": "exteriors/telawi-clinic.glb",
+      "kyleId": "clinic",
+      "zone": "west",
+      "entry": [
+        -52,
+        0.16,
+        24.7
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "banana-leaf-canteen",
+      "name": "Banana-leaf Canteen",
+      "district": "Brickfields",
+      "malay": "Kedai makan",
+      "kind": "food",
+      "position": [
+        -28,
+        0,
+        20
+      ],
+      "interior": "interiors/banana-leaf-canteen.glb",
+      "exterior": "exteriors/banana-leaf-canteen.glb",
+      "kyleId": "mamak",
+      "zone": "west",
+      "entry": [
+        -28,
+        0.16,
+        24.7
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "petaling-book-exchange",
+      "name": "Petaling Book Exchange",
+      "district": "Pasar Seni",
+      "malay": "Kedai buku",
+      "kind": "books",
+      "position": [
+        28,
+        0,
+        20
+      ],
+      "interior": "interiors/petaling-book-exchange.glb",
+      "exterior": "exteriors/petaling-book-exchange.glb",
+      "kyleId": "books",
+      "zone": "east",
+      "entry": [
+        28,
+        0.16,
+        24.7
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "changkat-jazz-room",
+      "name": "Changkat Jazz Room",
+      "district": "Bukit Bintang",
+      "malay": "Ruang muzik",
+      "kind": "jazz",
+      "position": [
+        52,
+        0,
+        20
+      ],
+      "interior": "interiors/changkat-jazz-room.glb",
+      "exterior": "exteriors/changkat-jazz-room.glb",
+      "kyleId": "music",
+      "zone": "east",
+      "entry": [
+        52,
+        0.16,
+        24.7
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "klcc-residences",
+      "name": "KLCC Residences",
+      "district": "KLCC",
+      "malay": "Kediaman",
+      "kind": "tower",
+      "position": [
+        76,
+        0,
+        20
+      ],
+      "interior": "interiors/klcc-residences.glb",
+      "exterior": "exteriors/klcc-residences.glb",
+      "kyleId": "pool",
+      "zone": "east",
+      "entry": [
+        76,
+        0.16,
+        24.7
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "bangsar-badminton-hall",
+      "name": "Bangsar Badminton Hall",
+      "district": "Bangsar",
+      "malay": "Dewan badminton",
+      "kind": "badminton",
+      "position": [
+        -52,
+        0,
+        40
+      ],
+      "interior": "interiors/bangsar-badminton-hall.glb",
+      "exterior": "exteriors/bangsar-badminton-hall.glb",
+      "kyleId": "court",
+      "zone": "west",
+      "entry": [
+        -52,
+        0.16,
+        44.7
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "anytime-fitness",
+      "name": "Anytime Fitness",
+      "district": "Brickfields",
+      "malay": "Gim kejiranan",
+      "kind": "gym",
+      "position": [
+        -28,
+        0,
+        40
+      ],
+      "interior": "interiors/anytime-fitness.glb",
+      "exterior": "exteriors/anytime-fitness.glb",
+      "kyleId": "gym",
+      "zone": "west",
+      "entry": [
+        -28,
+        0.16,
+        44.7
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "forest-loop-trail",
+      "name": "Forest Loop Trail",
+      "district": "Pasar Seni",
+      "malay": "Denai hutan",
+      "kind": "trail",
+      "position": [
+        28,
+        0,
+        40
+      ],
+      "interior": "interiors/forest-loop-trail.glb",
+      "exterior": "exteriors/forest-loop-trail.glb",
+      "kyleId": "trail",
+      "zone": "east",
+      "entry": [
+        28,
+        0.16,
+        44.7
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "wok-&-broth",
+      "name": "Wok & Broth",
+      "district": "Bukit Bintang",
+      "malay": "Kedai makan",
+      "kind": "food",
+      "position": [
+        52,
+        0,
+        40
+      ],
+      "interior": "interiors/wok-&-broth.glb",
+      "exterior": "exteriors/wok-&-broth.glb",
+      "kyleId": "noodles",
+      "zone": "east",
+      "entry": [
+        52,
+        0.16,
+        44.7
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "community-arts-studio",
+      "name": "Community Arts Studio",
+      "district": "KLCC",
+      "malay": "Studio seni",
+      "kind": "art",
+      "position": [
+        76,
+        0,
+        40
+      ],
+      "interior": "interiors/community-arts-studio.glb",
+      "exterior": "exteriors/community-arts-studio.glb",
+      "kyleId": "studio",
+      "zone": "east",
+      "entry": [
+        76,
+        0.16,
+        44.7
+      ],
+      "footprint": [
+        12,
+        10
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "mamak-original",
+      "name": "Lepak Mamak",
+      "malay": "Kedai mamak",
+      "district": "Bangsar",
+      "kind": "food",
+      "kyleId": "mamak-original",
+      "zone": "west",
+      "position": [
+        -52,
+        0,
+        -1
+      ],
+      "entry": [
+        -52,
+        0.16,
+        4.7
+      ],
+      "footprint": [
+        7,
+        6
+      ],
+      "interior": null,
+      "exterior": null
+    }
+  ],
+  "stops": [
+    {
+      "id": "west",
+      "name": "West Quay / Jeti Barat",
+      "zone": "west",
+      "x": -28,
+      "position": [
+        -28,
+        0.85,
+        2.8
+      ],
+      "entry": [
+        -34.5,
+        0.16,
+        4.7
+      ],
+      "rampFoot": [
+        -34.5,
+        0,
+        3.6
+      ],
+      "rampTop": [
+        -30.5,
+        0.85,
+        3.6
+      ]
+    },
+    {
+      "id": "east",
+      "name": "East Quay / Jeti Timur",
+      "zone": "east",
+      "x": 28,
+      "position": [
+        28,
+        0.85,
+        2.8
+      ],
+      "entry": [
+        21.5,
+        0.16,
+        4.7
+      ],
+      "rampFoot": [
+        21.5,
+        0,
+        3.6
+      ],
+      "rampTop": [
+        25.5,
+        0.85,
+        3.6
+      ]
+    }
+  ],
+  "walkGraph": {
+    "nodes": [
+      {
+        "id": "west-0-0",
+        "zone": "west",
+        "p": [
+          -58.7,
+          0.16,
+          44.7
+        ]
+      },
+      {
+        "id": "west-0-1",
+        "zone": "west",
+        "p": [
+          -58.7,
+          0.16,
+          24.7
+        ]
+      },
+      {
+        "id": "west-0-2",
+        "zone": "west",
+        "p": [
+          -58.7,
+          0.16,
+          4.7
+        ]
+      },
+      {
+        "id": "west-0-3",
+        "zone": "west",
+        "p": [
+          -58.7,
+          0.16,
+          -15.3
+        ]
+      },
+      {
+        "id": "west-0-4",
+        "zone": "west",
+        "p": [
+          -58.7,
+          0.16,
+          -35.3
+        ]
+      },
+      {
+        "id": "west-0-5",
+        "zone": "west",
+        "p": [
+          -58.7,
+          0.16,
+          -55.3
+        ]
+      },
+      {
+        "id": "west-1-0",
+        "zone": "west",
+        "p": [
+          -45.3,
+          0.16,
+          44.7
+        ]
+      },
+      {
+        "id": "west-1-1",
+        "zone": "west",
+        "p": [
+          -45.3,
+          0.16,
+          24.7
+        ]
+      },
+      {
+        "id": "west-1-2",
+        "zone": "west",
+        "p": [
+          -45.3,
+          0.16,
+          4.7
+        ]
+      },
+      {
+        "id": "west-1-3",
+        "zone": "west",
+        "p": [
+          -45.3,
+          0.16,
+          -15.3
+        ]
+      },
+      {
+        "id": "west-1-4",
+        "zone": "west",
+        "p": [
+          -45.3,
+          0.16,
+          -35.3
+        ]
+      },
+      {
+        "id": "west-1-5",
+        "zone": "west",
+        "p": [
+          -45.3,
+          0.16,
+          -55.3
+        ]
+      },
+      {
+        "id": "west-2-0",
+        "zone": "west",
+        "p": [
+          -34.7,
+          0.16,
+          44.7
+        ]
+      },
+      {
+        "id": "west-2-1",
+        "zone": "west",
+        "p": [
+          -34.7,
+          0.16,
+          24.7
+        ]
+      },
+      {
+        "id": "west-2-2",
+        "zone": "west",
+        "p": [
+          -34.7,
+          0.16,
+          4.7
+        ]
+      },
+      {
+        "id": "west-2-3",
+        "zone": "west",
+        "p": [
+          -34.7,
+          0.16,
+          -15.3
+        ]
+      },
+      {
+        "id": "west-2-4",
+        "zone": "west",
+        "p": [
+          -34.7,
+          0.16,
+          -35.3
+        ]
+      },
+      {
+        "id": "west-2-5",
+        "zone": "west",
+        "p": [
+          -34.7,
+          0.16,
+          -55.3
+        ]
+      },
+      {
+        "id": "west-3-0",
+        "zone": "west",
+        "p": [
+          -21.3,
+          0.16,
+          44.7
+        ]
+      },
+      {
+        "id": "west-3-1",
+        "zone": "west",
+        "p": [
+          -21.3,
+          0.16,
+          24.7
+        ]
+      },
+      {
+        "id": "west-3-2",
+        "zone": "west",
+        "p": [
+          -21.3,
+          0.16,
+          4.7
+        ]
+      },
+      {
+        "id": "west-3-3",
+        "zone": "west",
+        "p": [
+          -21.3,
+          0.16,
+          -15.3
+        ]
+      },
+      {
+        "id": "west-3-4",
+        "zone": "west",
+        "p": [
+          -21.3,
+          0.16,
+          -35.3
+        ]
+      },
+      {
+        "id": "west-3-5",
+        "zone": "west",
+        "p": [
+          -21.3,
+          0.16,
+          -55.3
+        ]
+      },
+      {
+        "id": "west-4-0",
+        "zone": "west",
+        "p": [
+          -10.7,
+          0.16,
+          44.7
+        ]
+      },
+      {
+        "id": "west-4-1",
+        "zone": "west",
+        "p": [
+          -10.7,
+          0.16,
+          24.7
+        ]
+      },
+      {
+        "id": "west-4-2",
+        "zone": "west",
+        "p": [
+          -10.7,
+          0.16,
+          4.7
+        ]
+      },
+      {
+        "id": "west-4-3",
+        "zone": "west",
+        "p": [
+          -10.7,
+          0.16,
+          -15.3
+        ]
+      },
+      {
+        "id": "west-4-4",
+        "zone": "west",
+        "p": [
+          -10.7,
+          0.16,
+          -35.3
+        ]
+      },
+      {
+        "id": "west-4-5",
+        "zone": "west",
+        "p": [
+          -10.7,
+          0.16,
+          -55.3
+        ]
+      },
+      {
+        "id": "east-0-0",
+        "zone": "east",
+        "p": [
+          10.7,
+          0.16,
+          44.7
+        ]
+      },
+      {
+        "id": "east-0-1",
+        "zone": "east",
+        "p": [
+          10.7,
+          0.16,
+          24.7
+        ]
+      },
+      {
+        "id": "east-0-2",
+        "zone": "east",
+        "p": [
+          10.7,
+          0.16,
+          4.7
+        ]
+      },
+      {
+        "id": "east-0-3",
+        "zone": "east",
+        "p": [
+          10.7,
+          0.16,
+          -15.3
+        ]
+      },
+      {
+        "id": "east-0-4",
+        "zone": "east",
+        "p": [
+          10.7,
+          0.16,
+          -35.3
+        ]
+      },
+      {
+        "id": "east-0-5",
+        "zone": "east",
+        "p": [
+          10.7,
+          0.16,
+          -55.3
+        ]
+      },
+      {
+        "id": "east-1-0",
+        "zone": "east",
+        "p": [
+          21.3,
+          0.16,
+          44.7
+        ]
+      },
+      {
+        "id": "east-1-1",
+        "zone": "east",
+        "p": [
+          21.3,
+          0.16,
+          24.7
+        ]
+      },
+      {
+        "id": "east-1-2",
+        "zone": "east",
+        "p": [
+          21.3,
+          0.16,
+          4.7
+        ]
+      },
+      {
+        "id": "east-1-3",
+        "zone": "east",
+        "p": [
+          21.3,
+          0.16,
+          -15.3
+        ]
+      },
+      {
+        "id": "east-1-4",
+        "zone": "east",
+        "p": [
+          21.3,
+          0.16,
+          -35.3
+        ]
+      },
+      {
+        "id": "east-1-5",
+        "zone": "east",
+        "p": [
+          21.3,
+          0.16,
+          -55.3
+        ]
+      },
+      {
+        "id": "east-2-0",
+        "zone": "east",
+        "p": [
+          34.7,
+          0.16,
+          44.7
+        ]
+      },
+      {
+        "id": "east-2-1",
+        "zone": "east",
+        "p": [
+          34.7,
+          0.16,
+          24.7
+        ]
+      },
+      {
+        "id": "east-2-2",
+        "zone": "east",
+        "p": [
+          34.7,
+          0.16,
+          4.7
+        ]
+      },
+      {
+        "id": "east-2-3",
+        "zone": "east",
+        "p": [
+          34.7,
+          0.16,
+          -15.3
+        ]
+      },
+      {
+        "id": "east-2-4",
+        "zone": "east",
+        "p": [
+          34.7,
+          0.16,
+          -35.3
+        ]
+      },
+      {
+        "id": "east-2-5",
+        "zone": "east",
+        "p": [
+          34.7,
+          0.16,
+          -55.3
+        ]
+      },
+      {
+        "id": "east-3-0",
+        "zone": "east",
+        "p": [
+          45.3,
+          0.16,
+          44.7
+        ]
+      },
+      {
+        "id": "east-3-1",
+        "zone": "east",
+        "p": [
+          45.3,
+          0.16,
+          24.7
+        ]
+      },
+      {
+        "id": "east-3-2",
+        "zone": "east",
+        "p": [
+          45.3,
+          0.16,
+          4.7
+        ]
+      },
+      {
+        "id": "east-3-3",
+        "zone": "east",
+        "p": [
+          45.3,
+          0.16,
+          -15.3
+        ]
+      },
+      {
+        "id": "east-3-4",
+        "zone": "east",
+        "p": [
+          45.3,
+          0.16,
+          -35.3
+        ]
+      },
+      {
+        "id": "east-3-5",
+        "zone": "east",
+        "p": [
+          45.3,
+          0.16,
+          -55.3
+        ]
+      },
+      {
+        "id": "east-4-0",
+        "zone": "east",
+        "p": [
+          58.7,
+          0.16,
+          44.7
+        ]
+      },
+      {
+        "id": "east-4-1",
+        "zone": "east",
+        "p": [
+          58.7,
+          0.16,
+          24.7
+        ]
+      },
+      {
+        "id": "east-4-2",
+        "zone": "east",
+        "p": [
+          58.7,
+          0.16,
+          4.7
+        ]
+      },
+      {
+        "id": "east-4-3",
+        "zone": "east",
+        "p": [
+          58.7,
+          0.16,
+          -15.3
+        ]
+      },
+      {
+        "id": "east-4-4",
+        "zone": "east",
+        "p": [
+          58.7,
+          0.16,
+          -35.3
+        ]
+      },
+      {
+        "id": "east-4-5",
+        "zone": "east",
+        "p": [
+          58.7,
+          0.16,
+          -55.3
+        ]
+      },
+      {
+        "id": "east-5-0",
+        "zone": "east",
+        "p": [
+          69.3,
+          0.16,
+          44.7
+        ]
+      },
+      {
+        "id": "east-5-1",
+        "zone": "east",
+        "p": [
+          69.3,
+          0.16,
+          24.7
+        ]
+      },
+      {
+        "id": "east-5-2",
+        "zone": "east",
+        "p": [
+          69.3,
+          0.16,
+          4.7
+        ]
+      },
+      {
+        "id": "east-5-3",
+        "zone": "east",
+        "p": [
+          69.3,
+          0.16,
+          -15.3
+        ]
+      },
+      {
+        "id": "east-5-4",
+        "zone": "east",
+        "p": [
+          69.3,
+          0.16,
+          -35.3
+        ]
+      },
+      {
+        "id": "east-5-5",
+        "zone": "east",
+        "p": [
+          69.3,
+          0.16,
+          -55.3
+        ]
+      },
+      {
+        "id": "east-6-0",
+        "zone": "east",
+        "p": [
+          82.7,
+          0.16,
+          44.7
+        ]
+      },
+      {
+        "id": "east-6-1",
+        "zone": "east",
+        "p": [
+          82.7,
+          0.16,
+          24.7
+        ]
+      },
+      {
+        "id": "east-6-2",
+        "zone": "east",
+        "p": [
+          82.7,
+          0.16,
+          4.7
+        ]
+      },
+      {
+        "id": "east-6-3",
+        "zone": "east",
+        "p": [
+          82.7,
+          0.16,
+          -15.3
+        ]
+      },
+      {
+        "id": "east-6-4",
+        "zone": "east",
+        "p": [
+          82.7,
+          0.16,
+          -35.3
+        ]
+      },
+      {
+        "id": "east-6-5",
+        "zone": "east",
+        "p": [
+          82.7,
+          0.16,
+          -55.3
+        ]
+      },
+      {
+        "id": "east-7-0",
+        "zone": "east",
+        "p": [
+          93.3,
+          0.16,
+          44.7
+        ]
+      },
+      {
+        "id": "east-7-1",
+        "zone": "east",
+        "p": [
+          93.3,
+          0.16,
+          24.7
+        ]
+      },
+      {
+        "id": "east-7-2",
+        "zone": "east",
+        "p": [
+          93.3,
+          0.16,
+          4.7
+        ]
+      },
+      {
+        "id": "east-7-3",
+        "zone": "east",
+        "p": [
+          93.3,
+          0.16,
+          -15.3
+        ]
+      },
+      {
+        "id": "east-7-4",
+        "zone": "east",
+        "p": [
+          93.3,
+          0.16,
+          -35.3
+        ]
+      },
+      {
+        "id": "east-7-5",
+        "zone": "east",
+        "p": [
+          93.3,
+          0.16,
+          -55.3
+        ]
+      }
+    ],
+    "edges": [
+      [
+        "west-0-0",
+        "west-1-0"
+      ],
+      [
+        "west-0-0",
+        "west-0-1"
+      ],
+      [
+        "west-0-1",
+        "west-1-1"
+      ],
+      [
+        "west-0-1",
+        "west-0-2"
+      ],
+      [
+        "west-0-2",
+        "west-1-2"
+      ],
+      [
+        "west-0-2",
+        "west-0-3"
+      ],
+      [
+        "west-0-3",
+        "west-1-3"
+      ],
+      [
+        "west-0-3",
+        "west-0-4"
+      ],
+      [
+        "west-0-4",
+        "west-1-4"
+      ],
+      [
+        "west-0-4",
+        "west-0-5"
+      ],
+      [
+        "west-0-5",
+        "west-1-5"
+      ],
+      [
+        "west-1-0",
+        "west-2-0"
+      ],
+      [
+        "west-1-0",
+        "west-1-1"
+      ],
+      [
+        "west-1-1",
+        "west-2-1"
+      ],
+      [
+        "west-1-1",
+        "west-1-2"
+      ],
+      [
+        "west-1-2",
+        "west-2-2"
+      ],
+      [
+        "west-1-2",
+        "west-1-3"
+      ],
+      [
+        "west-1-3",
+        "west-2-3"
+      ],
+      [
+        "west-1-3",
+        "west-1-4"
+      ],
+      [
+        "west-1-4",
+        "west-2-4"
+      ],
+      [
+        "west-1-4",
+        "west-1-5"
+      ],
+      [
+        "west-1-5",
+        "west-2-5"
+      ],
+      [
+        "west-2-0",
+        "west-3-0"
+      ],
+      [
+        "west-2-0",
+        "west-2-1"
+      ],
+      [
+        "west-2-1",
+        "west-3-1"
+      ],
+      [
+        "west-2-1",
+        "west-2-2"
+      ],
+      [
+        "west-2-2",
+        "west-3-2"
+      ],
+      [
+        "west-2-2",
+        "west-2-3"
+      ],
+      [
+        "west-2-3",
+        "west-3-3"
+      ],
+      [
+        "west-2-3",
+        "west-2-4"
+      ],
+      [
+        "west-2-4",
+        "west-3-4"
+      ],
+      [
+        "west-2-4",
+        "west-2-5"
+      ],
+      [
+        "west-2-5",
+        "west-3-5"
+      ],
+      [
+        "west-3-0",
+        "west-4-0"
+      ],
+      [
+        "west-3-0",
+        "west-3-1"
+      ],
+      [
+        "west-3-1",
+        "west-4-1"
+      ],
+      [
+        "west-3-1",
+        "west-3-2"
+      ],
+      [
+        "west-3-2",
+        "west-4-2"
+      ],
+      [
+        "west-3-2",
+        "west-3-3"
+      ],
+      [
+        "west-3-3",
+        "west-4-3"
+      ],
+      [
+        "west-3-3",
+        "west-3-4"
+      ],
+      [
+        "west-3-4",
+        "west-4-4"
+      ],
+      [
+        "west-3-4",
+        "west-3-5"
+      ],
+      [
+        "west-3-5",
+        "west-4-5"
+      ],
+      [
+        "west-4-0",
+        "west-4-1"
+      ],
+      [
+        "west-4-1",
+        "west-4-2"
+      ],
+      [
+        "west-4-2",
+        "west-4-3"
+      ],
+      [
+        "west-4-3",
+        "west-4-4"
+      ],
+      [
+        "west-4-4",
+        "west-4-5"
+      ],
+      [
+        "east-0-0",
+        "east-1-0"
+      ],
+      [
+        "east-0-0",
+        "east-0-1"
+      ],
+      [
+        "east-0-1",
+        "east-1-1"
+      ],
+      [
+        "east-0-1",
+        "east-0-2"
+      ],
+      [
+        "east-0-2",
+        "east-1-2"
+      ],
+      [
+        "east-0-2",
+        "east-0-3"
+      ],
+      [
+        "east-0-3",
+        "east-1-3"
+      ],
+      [
+        "east-0-3",
+        "east-0-4"
+      ],
+      [
+        "east-0-4",
+        "east-1-4"
+      ],
+      [
+        "east-0-4",
+        "east-0-5"
+      ],
+      [
+        "east-0-5",
+        "east-1-5"
+      ],
+      [
+        "east-1-0",
+        "east-2-0"
+      ],
+      [
+        "east-1-0",
+        "east-1-1"
+      ],
+      [
+        "east-1-1",
+        "east-2-1"
+      ],
+      [
+        "east-1-1",
+        "east-1-2"
+      ],
+      [
+        "east-1-2",
+        "east-2-2"
+      ],
+      [
+        "east-1-2",
+        "east-1-3"
+      ],
+      [
+        "east-1-3",
+        "east-2-3"
+      ],
+      [
+        "east-1-3",
+        "east-1-4"
+      ],
+      [
+        "east-1-4",
+        "east-2-4"
+      ],
+      [
+        "east-1-4",
+        "east-1-5"
+      ],
+      [
+        "east-1-5",
+        "east-2-5"
+      ],
+      [
+        "east-2-0",
+        "east-3-0"
+      ],
+      [
+        "east-2-0",
+        "east-2-1"
+      ],
+      [
+        "east-2-1",
+        "east-3-1"
+      ],
+      [
+        "east-2-1",
+        "east-2-2"
+      ],
+      [
+        "east-2-2",
+        "east-3-2"
+      ],
+      [
+        "east-2-2",
+        "east-2-3"
+      ],
+      [
+        "east-2-3",
+        "east-3-3"
+      ],
+      [
+        "east-2-3",
+        "east-2-4"
+      ],
+      [
+        "east-2-4",
+        "east-3-4"
+      ],
+      [
+        "east-2-4",
+        "east-2-5"
+      ],
+      [
+        "east-2-5",
+        "east-3-5"
+      ],
+      [
+        "east-3-0",
+        "east-4-0"
+      ],
+      [
+        "east-3-0",
+        "east-3-1"
+      ],
+      [
+        "east-3-1",
+        "east-4-1"
+      ],
+      [
+        "east-3-1",
+        "east-3-2"
+      ],
+      [
+        "east-3-2",
+        "east-4-2"
+      ],
+      [
+        "east-3-2",
+        "east-3-3"
+      ],
+      [
+        "east-3-3",
+        "east-4-3"
+      ],
+      [
+        "east-3-3",
+        "east-3-4"
+      ],
+      [
+        "east-3-4",
+        "east-4-4"
+      ],
+      [
+        "east-3-4",
+        "east-3-5"
+      ],
+      [
+        "east-3-5",
+        "east-4-5"
+      ],
+      [
+        "east-4-0",
+        "east-5-0"
+      ],
+      [
+        "east-4-0",
+        "east-4-1"
+      ],
+      [
+        "east-4-1",
+        "east-5-1"
+      ],
+      [
+        "east-4-1",
+        "east-4-2"
+      ],
+      [
+        "east-4-2",
+        "east-5-2"
+      ],
+      [
+        "east-4-2",
+        "east-4-3"
+      ],
+      [
+        "east-4-3",
+        "east-5-3"
+      ],
+      [
+        "east-4-3",
+        "east-4-4"
+      ],
+      [
+        "east-4-4",
+        "east-5-4"
+      ],
+      [
+        "east-4-4",
+        "east-4-5"
+      ],
+      [
+        "east-4-5",
+        "east-5-5"
+      ],
+      [
+        "east-5-0",
+        "east-6-0"
+      ],
+      [
+        "east-5-0",
+        "east-5-1"
+      ],
+      [
+        "east-5-1",
+        "east-6-1"
+      ],
+      [
+        "east-5-1",
+        "east-5-2"
+      ],
+      [
+        "east-5-2",
+        "east-6-2"
+      ],
+      [
+        "east-5-2",
+        "east-5-3"
+      ],
+      [
+        "east-5-3",
+        "east-6-3"
+      ],
+      [
+        "east-5-3",
+        "east-5-4"
+      ],
+      [
+        "east-5-4",
+        "east-6-4"
+      ],
+      [
+        "east-5-4",
+        "east-5-5"
+      ],
+      [
+        "east-5-5",
+        "east-6-5"
+      ],
+      [
+        "east-6-0",
+        "east-7-0"
+      ],
+      [
+        "east-6-0",
+        "east-6-1"
+      ],
+      [
+        "east-6-1",
+        "east-7-1"
+      ],
+      [
+        "east-6-1",
+        "east-6-2"
+      ],
+      [
+        "east-6-2",
+        "east-7-2"
+      ],
+      [
+        "east-6-2",
+        "east-6-3"
+      ],
+      [
+        "east-6-3",
+        "east-7-3"
+      ],
+      [
+        "east-6-3",
+        "east-6-4"
+      ],
+      [
+        "east-6-4",
+        "east-7-4"
+      ],
+      [
+        "east-6-4",
+        "east-6-5"
+      ],
+      [
+        "east-6-5",
+        "east-7-5"
+      ],
+      [
+        "east-7-0",
+        "east-7-1"
+      ],
+      [
+        "east-7-1",
+        "east-7-2"
+      ],
+      [
+        "east-7-2",
+        "east-7-3"
+      ],
+      [
+        "east-7-3",
+        "east-7-4"
+      ],
+      [
+        "east-7-4",
+        "east-7-5"
+      ]
+    ]
+  },
+  "rail": {
+    "y": 0.85,
+    "z": 0,
+    "travelSeconds": 18,
+    "dwellSeconds": 14
+  },
+  "rule": "Walking graphs are disconnected across the river. Only the shuttle transports residents between banks.",
+  "references": "Kyle KLCity venue IDs and synthetic fixture roster; original fictional layout."
+}

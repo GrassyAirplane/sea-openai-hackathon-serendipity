@@ -1,1 +1,12 @@
-{"name":"serendipity-mamak-viewer","private":true,"type":"module","scripts":{"start":"node server.mjs","test":"node motion.test.mjs && node check-scene.mjs"},"dependencies":{"three":"0.187.0"}}
+{
+  "name": "malaysia-2-world-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node city-sim.test.mjs && node motion.test.mjs && node check-scene.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}
