@@ -1,10 +1,10 @@
 import {NextRequest} from 'next/server';
-import {forwardBackend} from '@/lib/backend';
+import {forwardBackend,sameOrigin} from '@/lib/backend';
 export const runtime='nodejs';
 export async function POST(request:NextRequest,{params}:{params:Promise<{path?:string[]}>}){
  const {path=[]}=await params;
  if(path.length)return new Response('Not found',{status:404});
- if(request.headers.get('origin')!==request.nextUrl.origin)return Response.json({error:'Open this action from the app.'},{status:403});
+ if(!sameOrigin(request))return Response.json({error:'Open this action from the app.'},{status:403});
  if(process.env.DEMO_MODE!=='false')return Response.json({status:'representative',source:'existing-character'},{headers:{'cache-control':'no-store'}});
  return forwardBackend(request,'/api/avatars');
 }

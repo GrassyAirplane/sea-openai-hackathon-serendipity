@@ -1,5 +1,5 @@
 """Private asynchronous photo characters, served by the root backend only."""
-import base64,binascii,hashlib,importlib.util,json,os,re,secrets,shutil,threading
+import base64,binascii,hashlib,importlib.util,json,logging,os,re,secrets,shutil,threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from uuid import UUID
@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse, FileResponse
 from ..config import DATA, BACKEND
 from ..avatars.bodies import select_body
 router=APIRouter()
+logger=logging.getLogger('uvicorn.error')
 executor=ThreadPoolExecutor(max_workers=1,thread_name_prefix='avatar')
 slots=threading.BoundedSemaphore(3)
 MAX_PHOTO=5*1024*1024
@@ -53,7 +54,8 @@ def process(folder,media,build,settings):
         save(folder,{**state,'status':'processing'})
         metadata=build(folder,media,settings)
         if isinstance(metadata,dict) and metadata.get("bodyId"):final["bodyId"]=metadata["bodyId"]
-    except Exception:
+    except Exception as error:
+        logger.error('Character %s failed: %s: %s',folder.name,type(error).__name__,str(error)[:300])
         for name in ('avatar.glb','preview.png'):(folder/name).unlink(missing_ok=True)
         final={**state,'status':'failed','error':'Your character could not be created. Try a clear front-facing photo.'}
     finally:

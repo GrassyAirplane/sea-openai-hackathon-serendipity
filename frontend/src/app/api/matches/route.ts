@@ -2,10 +2,10 @@ import {NextRequest} from 'next/server';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {randomInt} from 'node:crypto';
-import {forwardBackend} from '@/lib/backend';
+import {forwardBackend,sameOrigin} from '@/lib/backend';
 import type {MatchProfileData} from '@/components/MatchProfile';
 export async function POST(request:NextRequest){
- if(request.headers.get('origin')!==request.nextUrl.origin)return Response.json({error:'Open this action from the app.'},{status:403});
+ if(!sameOrigin(request))return Response.json({error:'Open this action from the app.'},{status:403});
  if(process.env.DEMO_MODE==='false')return forwardBackend(request,'/api/matches');
  try{
  const body=await request.json(),context=body.userContext||body.context||{};const aliases:Record<string,string>={male:'man',female:'woman',nonbinary:'other','non-binary':'other'};const gender=aliases[context.gender]||context.gender;
