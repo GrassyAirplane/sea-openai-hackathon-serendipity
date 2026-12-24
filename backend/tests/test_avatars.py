@@ -166,3 +166,14 @@ def test_invalid_body_choice_is_rejected_before_worker(avatar_api):
     response, _=start(client,bodyId='../untrusted-body')
     assert response.status_code==400,response.text
     assert not calls and not list(root.iterdir())
+
+
+@pytest.mark.parametrize('gender,presentation', [('man', 'masculine'), ('woman', 'feminine')])
+def test_body_follows_chosen_gender(gender, presentation):
+    from app.avatars.bodies import presentations, select_body
+    assert {presentations()[select_body(gender=gender).stem] for _ in range(60)} == {presentation}
+
+
+def test_unexpected_gender_still_selects_a_body():
+    from app.avatars.bodies import select_body
+    assert select_body(gender=['man']).is_file()

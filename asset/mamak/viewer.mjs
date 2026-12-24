@@ -43,7 +43,10 @@ let saved;try{saved=JSON.parse(sessionStorage.getItem(storageKey));}catch{}
 
 if(saved?.people?.length!==roster.length||saved?.revision!==plan.revision)saved=null;
 
-const sim=new CitySimulation(plan,roster,saved);personalise(sim.people);
+const sim=new CitySimulation(plan,roster,saved);
+// A saved city may name a photo character that this visit cannot load.
+for(const person of sim.people)person.avatarId=roster.find(p=>p.id===person.id)?.avatarId||person.avatarId;
+personalise(sim.people);
 
 let kyle=null,kyleLoading=false;try{const data=JSON.parse(sessionStorage.getItem(storageKey+'-kyle'));if(saved&&data&&(data.data.engine!=='kl_offline'||data.data.population===crowdCount)&&(!params.has('run')||data.data.run===params.get('run'))&&(!params.has('day')||data.data.day===Number(params.get('day')))&&(!params.has('seed')||data.data.seed===Number(params.get('seed'))))kyle=new KylePlayback(sim,data.data,data,focusResident);}catch{sim.scheduleMode=false;}
 seekTick();
@@ -113,7 +116,9 @@ const loader=new GLTFLoader(),library=new WorldboxAvatars({catalogURL:new URL('.
 // Begin the scene and shared avatar downloads together rather than in sequence.
 const scenePromise=loader.loadAsync(config.url);
 const trainPromise=(isWorld||isStop)?loader.loadAsync('/outdoor/Malaysia2_Shuttle.glb'):null;
-const avatarsReady=library.ready().then(()=>Promise.all(library.catalog.avatars.filter(a=>roster.some(p=>p.avatarId===a.id)).map(a=>library.loadTemplate(a))));
+// The visitor walks the city as their photo character; any failure keeps the stock model.
+async function usePhotoCharacter(){const id=personalDay?.protagonist?.id;if(!id)return;try{const jobId=JSON.parse(localStorage.getItem('serendipity-demo-v1'))?.avatar?.jobId;if(!/^[0-9a-f-]{36}$/.test(jobId||''))return;const response=await fetch('/api/avatars/'+jobId,{cache:'no-store'}),job=response.ok?await response.json():null;if(job?.status!=='ready'||job.modelUrl!=='/api/avatars/'+jobId+'/avatar.glb')return;const entry={id:'photo-character',url:new URL(job.modelUrl,location.origin).href,photo:true};await library.loadTemplate(entry);library.catalog.avatars.push(entry);for(const people of [roster,sim.people]){const person=people.find(p=>p.id===id);if(person)person.avatarId=entry.id;}}catch(error){console.warn('Photo character unavailable',error);}}
+const avatarsReady=library.ready().then(usePhotoCharacter).then(()=>Promise.all(library.catalog.avatars.filter(a=>roster.some(p=>p.avatarId===a.id)).map(a=>library.loadTemplate(a))));
 // Attach handlers immediately; the main loading block reports any failure.
 scenePromise.catch(()=>{});trainPromise?.catch(()=>{});avatarsReady.catch(()=>{});
 const cloth=await new THREE.TextureLoader().loadAsync('/people/malaysian_clothing_atlas_v1.png');cloth.colorSpace=THREE.SRGBColorSpace;cloth.flipY=false;cloth.magFilter=THREE.NearestFilter;cloth.generateMipmaps=true;

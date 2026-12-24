@@ -73,7 +73,7 @@ export class WorldboxAvatars {
             object.castShadow = true;
             object.receiveShadow = true;
             for (const material of [object.material].flat()) {
-              if (!material?.map) continue;
+              if (!material?.map || entry.photo) continue;
               material.map.magFilter = NearestFilter;
               material.map.minFilter = NearestFilter;
               material.map.generateMipmaps = false;

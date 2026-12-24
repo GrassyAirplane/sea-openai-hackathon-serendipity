@@ -20,11 +20,15 @@ def compatible_bodies():
                 choices.append(path)
         except (OSError,ValueError,KeyError,IndexError,struct.error):continue
     return tuple(choices)
-def select_body(body_id=None):
+@lru_cache(maxsize=1)
+def presentations():
+    return {a['id']:a.get('presentation') for a in json.loads((MODELS.parent/'catalog.json').read_text(encoding='utf8'))['avatars']}
+def select_body(body_id=None,gender=None):
     choices=compatible_bodies()
     if not choices:raise ValueError('No compatible character body is installed.')
     if body_id is not None:
         selected=next((path for path in choices if path.stem==body_id),None)
         if selected is None:raise ValueError('Choose a compatible character body.')
         return selected
-    return secrets.choice(choices)
+    wanted={'man':'masculine','woman':'feminine'}.get(gender) if isinstance(gender,str) else None
+    return secrets.choice([path for path in choices if presentations().get(path.stem)==wanted] or choices)

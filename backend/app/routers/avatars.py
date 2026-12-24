@@ -80,7 +80,7 @@ async def create(request:Request):
         if folder.exists():
             if not authorized(folder,request):return JSONResponse({'error':'Character not found.'},status_code=404)
             return JSONResponse(status(folder),status_code=202)
-        selected_body=select_body(body.get("bodyId"))
+        selected_body=select_body(body.get("bodyId"),body.get("gender"))
         try:build,settings=load_worker()
         except (ImportError,ValueError):return JSONResponse({'status':'failed','error':'Photo characters are not configured yet. Continue with your existing character.'},status_code=503)
         if not slots.acquire(blocking=False):return JSONResponse({'error':'Try again shortly.'},status_code=429)

@@ -62,7 +62,7 @@ async function createAvatar(photo) {
   avatarResult = {jobId:id,status:'queued'};
   $('avatar-status').textContent = demoMode ? 'Preparing a representative character…' : 'Creating your character…';
   try {
-    let response = await fetch('/api/avatars',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...(demoMode?{}:{photo}),consent:true,id})});
+    let response = await fetch('/api/avatars',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...(demoMode?{}:{photo}),consent:true,id,gender:personGender})});
     let job = await response.json();
     if (!response.ok) throw new Error(job.error || 'Your character could not be created.');
     const deadline = Date.now() + 240000;
