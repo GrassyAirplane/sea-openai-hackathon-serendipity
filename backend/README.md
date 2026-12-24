@@ -64,3 +64,9 @@ Photo jobs pick a random compatible body from the 20 shared animated civilians w
 `npm run dev` (or `npm run dev:full`) starts the root frontend on port 3000 and root backend on port 8000. `npm run dev:demo` starts only the frontend with mock APIs. No personal-folder app or standalone city server is required. Shared 3D files remain in the repository's root `asset` directory.
 
 Server credentials load from the ignored repository-level `.env`, then `backend/.env` for additional local options such as `BLENDER_BIN`. Keep credentials out of Git. Live questions, plans and simulated activity use the configured OpenAI key; live avatar generation additionally requires the avatar dependencies, face weights and Blender described in the backend setup.
+
+## AI status and the simulated day
+
+`GET /health/ai` checks the configured key and model without generating anything (`ok`, `missing_key`, `expired_secret_key`, …). Failed OpenAI calls are logged with their error code, and every feature falls back to local content instead of blocking.
+
+`POST /api/activity` asks the model to plan five slots (venue, companion, dialogue, diary entry) from the person's own context, then runs that plan through the city engine as reservations. The reply holds the diary, the engine ticks the 3D world plays, and two possible introductions, so all three always agree. Without a working key a simpler local plan runs the same way.

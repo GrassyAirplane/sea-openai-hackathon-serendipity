@@ -4,6 +4,7 @@ from fastapi import FastAPI,Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from .config import FRONTEND_ORIGIN
+from .services import model
 from .routers import connections,interview,web,world,avatars,plans,activity,matches
 app=FastAPI(title='Serendipity API',version='0.2.0')
 origins=[value.strip() for value in os.getenv('CORS_ORIGINS','http://localhost:3000,http://127.0.0.1:3000').split(',') if value.strip()]
@@ -20,5 +21,7 @@ async def request_policy(request:Request,call_next):
     return response
 @app.get('/health')
 def health():return {'status':'ok'}
+@app.get('/health/ai')
+async def ai_health():return await model.check()
 app.include_router(avatars.router);app.include_router(matches.router);app.include_router(activity.router);app.include_router(plans.router);app.include_router(connections.router);app.include_router(interview.router);app.include_router(web.router);app.include_router(world.router)
 app.add_api_route('/api/simulation/day',world.day,methods=['GET'])

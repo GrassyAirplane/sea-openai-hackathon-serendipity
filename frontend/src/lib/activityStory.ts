@@ -1,6 +1,6 @@
-export type ActivityContext={name?:string;memories?:unknown[];daily?:unknown;quickAnswer?:string};
-export type StoryEntry={time:string;title:string;body:string;venueId?:string};
-export function demoStory(context:ActivityContext,_encounters:unknown[]=[],venues:{id:string;name?:string;kyleId?:string}[]=[],cast:{id:string;name:string;interests:string[]}[]=[]):{source:string;entries:StoryEntry[]}{
+export type ActivityContext={name?:string;gender?:string;memories?:unknown[];daily?:unknown;quickAnswer?:string};
+export type StoryEntry={time:string;title:string;body:string;venueId?:string;tick?:number};
+export function demoStory(context:ActivityContext,venues:{id:string;name?:string;kyleId?:string}[]=[],cast:{id:string;name:string;interests:string[]}[]=[]):{source:string;entries:StoryEntry[]}{
  const name=context.name||'Your agent';const memory=context.memories?.find(m=>typeof m==='string'||(m&&typeof m==='object'&&'label' in m));const clue=typeof memory==='string'?memory:memory&&typeof memory==='object'&&'label' in memory?String(memory.label):'a little room for curiosity and an unhurried conversation';
  const other=cast.length?cast[Math.floor(Math.random()*cast.length)].name:'another resident';
  const locations=['telawi-terraces','chinatown-kopitiam','central-market-print-studio','banana-leaf-canteen','changkat-jazz-room','klcc-park'];

@@ -11,7 +11,7 @@ npm run setup
 npm run dev
 ```
 
-Open http://localhost:3000. This starts the root Next.js frontend on 3000 and FastAPI backend on 8000. Server credentials load from the ignored repo-level `.env`, with additional options in `backend/.env`. Without an OpenAI key, the backend uses local deterministic fallbacks.
+Open http://localhost:3000. This starts the root Next.js frontend on 3000 and FastAPI backend on 8000. If a port is taken, the next free one is used and the address is printed. Server credentials load from the ignored repo-level `.env`, with additional options in `backend/.env`. Without an OpenAI key, the backend uses local deterministic fallbacks.
 
 `npm run dev:demo` starts only the frontend with mock APIs. Mock interviews/reflections ask three questions, connectors use illustrative feeds, and photo capture does not upload a portrait. The world uses committed synthetic Kyle simulation data.
 

@@ -1,10 +1,13 @@
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
+import type {NextRequest} from 'next/server';
+import {forwardBackend} from '@/lib/backend';
 const asset=path.resolve(process.cwd(),'../asset');
 const types:Record<string,string>={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json','.glb':'model/gltf-binary','.png':'image/png','.jpg':'image/jpeg','.bin':'application/octet-stream'};
-export async function GET(request:Request,{params}:{params:Promise<{path?:string[]}>}){
+export async function GET(request:NextRequest,{params}:{params:Promise<{path?:string[]}>}){
  const segments=(await params).path||[];
  const relative=segments.join('/')||'index.html';
+ if(relative==='api/kyle/day'&&process.env.DEMO_MODE==='false'){const live=await forwardBackend(request,'/world/api/kyle/day');if(live.ok)return live;}
  if(relative==='api/kyle/day')return new Response(await readFile(path.resolve(process.cwd(),'public/world-data/day-1.json')),{headers:{'content-type':'application/json','cache-control':'no-store'}});
  let root=path.join(asset,'mamak'), file=relative;
  if(['outdoor','people','venues','mrt'].includes(segments[0])){root=asset;}

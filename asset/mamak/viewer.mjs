@@ -29,6 +29,13 @@ const crowdCount=Math.min(150,Math.max(10,Math.floor(Number(params.get('people')
 for(let i=roster.length;i<crowdCount;i++)roster.push({id:'neighbour-'+i,name:'Neighbour '+(i+1)+' / Jiran',avatarId:roster[i%10].avatarId,crowd:true});
 
 for(const identity of fakeAgents){const person=roster.find(p=>p.id===identity.id);if(person)Object.assign(person,{name:identity.name,avatarId:identity.avatarId,fakeAgent:true});profiles[identity.id]=identity;}
+// The platform stores the visitor's own planned day; ?run= selects it.
+const personalDay=(()=>{try{const day=JSON.parse(sessionStorage.getItem('serendipity-world-day'));return day?.run&&day.run===params.get('run')&&Array.isArray(day.ticks)?day:null;}catch{return null;}})();
+function personalise(people){const p=people.find(p=>p.id===personalDay?.protagonist?.id);if(p)Object.assign(p,{name:personalDay.protagonist.name,avatarId:personalDay.protagonist.avatarId});}
+personalise(roster);
+const focusResident=personalDay?.protagonist?.id||(params.has('embedded')?'aina':null);
+// Open a linked moment directly; a new personal day begins at its first meeting.
+const seekTick=fresh=>{if(kyle&&(params.has('tick')||(fresh&&personalDay)))kyle.seek(Number(params.get('tick'))-1||0);};
 const applyFakeProfiles=()=>{for(const identity of fakeAgents)profiles[identity.id]={...profiles[identity.id],...identity};};
 const storageKey='malaysia2-fake-agents-introductions-v2-physical-'+(plan.revision||2)+'-'+(plan.buildId||'legacy');
 
@@ -36,9 +43,10 @@ let saved;try{saved=JSON.parse(sessionStorage.getItem(storageKey));}catch{}
 
 if(saved?.people?.length!==roster.length||saved?.revision!==plan.revision)saved=null;
 
-const sim=new CitySimulation(plan,roster,saved);
+const sim=new CitySimulation(plan,roster,saved);personalise(sim.people);
 
-let kyle=null,kyleLoading=false;try{const data=JSON.parse(sessionStorage.getItem(storageKey+'-kyle'));if(saved&&data&&(data.data.engine!=='kl_offline'||data.data.population===crowdCount)&&(!params.has('run')||data.data.run===params.get('run'))&&(!params.has('day')||data.data.day===Number(params.get('day')))&&(!params.has('seed')||data.data.seed===Number(params.get('seed'))))kyle=new KylePlayback(sim,data.data,data);}catch{sim.scheduleMode=false;}
+let kyle=null,kyleLoading=false;try{const data=JSON.parse(sessionStorage.getItem(storageKey+'-kyle'));if(saved&&data&&(data.data.engine!=='kl_offline'||data.data.population===crowdCount)&&(!params.has('run')||data.data.run===params.get('run'))&&(!params.has('day')||data.data.day===Number(params.get('day')))&&(!params.has('seed')||data.data.seed===Number(params.get('seed'))))kyle=new KylePlayback(sim,data.data,data,focusResident);}catch{sim.scheduleMode=false;}
+seekTick();
 
 sim.scheduleMode=!!kyle;if(kyle?.data.profiles)Object.assign(profiles,kyle.data.profiles);applyFakeProfiles();
 
@@ -149,7 +157,7 @@ interactions=cityInteractions({scene,camera,controls,canvas:renderer.domElement,
 
 let down;renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);function hit(e){const rect=renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2),camera);for(const t of targets)t.updateMatrixWorld();return ray.intersectObjects(targets)[0]?.object;}
 
-renderer.domElement.addEventListener('pointerup',e=>{if(e.button!==0||!isWorld||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const h=hit(e);if(h){save();const url=new URL(h.userData.url,location.href);if(params.has('people'))url.searchParams.set('people',params.get('people'));location.href=url.href;}});
+renderer.domElement.addEventListener('pointerup',e=>{if(e.button!==0||!isWorld||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const h=hit(e);if(h){save();const url=new URL(h.userData.url,location.href);if(params.has('people'))url.searchParams.set('people',params.get('people'));if(params.has('run'))url.searchParams.set('run',params.get('run'));location.href=url.href;}});
 
 document.querySelector('#overview').onclick=()=>view(...config.overview,true);document.querySelector('#table').textContent=isWorld?'West bank / Barat':'Close up';document.querySelector('#counter').textContent=isWorld?'East bank / Timur':'Other angle';document.querySelector('#table').onclick=()=>view(...config.detail);document.querySelector('#counter').onclick=()=>view(...config.counter);
 
@@ -175,9 +183,9 @@ async function connectKyle(){
 
  try{const query=new URLSearchParams({day:params.get('day')||'1',seed:params.get('seed')||'42',people:String(crowdCount)});if(params.get('run'))query.set('run',params.get('run'));if(params.get('run_type'))query.set('run_type',params.get('run_type'));
 
- const response=await fetch('/api/kyle/day?'+query);const data=await response.json();if(!response.ok)throw Error(data.error||'Kyle backend unavailable');
+ let data=personalDay;if(!data){const response=await fetch('/api/kyle/day?'+query);data=await response.json();if(!response.ok)throw Error(data.error||'Kyle backend unavailable');}
 
- Object.assign(profiles,data.profiles||{});applyFakeProfiles();kyle=new KylePlayback(sim,data);if(isWorld&&params.get('resident'))interactions.selectResident(params.get('resident'));try{sessionStorage.setItem(storageKey+'-enabled','1');}catch{}scheduleLabel();save();
+ Object.assign(profiles,data.profiles||{});applyFakeProfiles();kyle=new KylePlayback(sim,data,{},focusResident);seekTick(true);if(isWorld&&params.get('resident'))interactions.selectResident(params.get('resident'));try{sessionStorage.setItem(storageKey+'-enabled','1');}catch{}scheduleLabel();save();
 
  }catch(error){kyle=null;sim.scheduleMode=false;scheduleLabel();kyleInfo.textContent=error.message;}
 
@@ -219,7 +227,7 @@ function alignSeats(){for(const a of [...cast.values(),...staff])if(a.root.visib
 
 function bubbles(){const all=[...cast.values(),...staff],eligible=all.filter(a=>a.root.visible&&a.head&&a.clip!=='Walk'&&(!isWorld||camera.position.distanceTo(a.root.position)<55));const utterance=kyle?.utterance();const speaker=kyle?eligible.find(a=>a.person.id===utterance?.speaker):eligible[Math.floor(sim.time/4)%eligible.length];for(const a of all){a.bubble.hidden=true;if(!speech||a!==speaker)continue;const lines=isWorld||isTrain||isStop?['The shuttle crosses the river. / Tren ini menyeberangi sungai.','See you at the next stop. / Jumpa di hentian seterusnya.']:dialogue[selected?.kind]||['Good to see you. / Seronok jumpa awak.','Shall we meet again? / Kita jumpa lagi?'];a.words.textContent=kyle?utterance.text:lines[Math.floor(sim.time/4)%lines.length];a.root.updateMatrixWorld(true);a.head.getWorldPosition(screen);screen.y+=.3;screen.project(camera);const x=(screen.x*.5+.5)*width(),y=(-screen.y*.5+.5)*innerHeight;if(screen.z< -1||screen.z>1||x<0||x>width()||y<0||y>innerHeight)continue;a.bubble.hidden=false;const half=(a.bubble.offsetWidth||180)/2,safe=Math.max(half+6,Math.min(width()-half-6,x));a.bubble.style.transform=`translate(${safe}px,${y}px) translate(-50%,-100%)`;}}
 
-for(const link of document.querySelectorAll('a[href^="?"]')){const url=new URL(link.href);if(params.has('people'))url.searchParams.set('people',params.get('people'));link.href=url.href;}
+for(const link of document.querySelectorAll('a[href^="?"]')){const url=new URL(link.href);if(params.has('people'))url.searchParams.set('people',params.get('people'));if(params.has('run'))url.searchParams.set('run',params.get('run'));link.href=url.href;}
 
 function save(){try{sessionStorage.setItem(storageKey,JSON.stringify({...sim.snapshot(),planRevision:plan.revision}));if(kyle)sessionStorage.setItem(storageKey+'-kyle',JSON.stringify(kyle.snapshot()));else sessionStorage.removeItem(storageKey+'-kyle');}catch{}}
 

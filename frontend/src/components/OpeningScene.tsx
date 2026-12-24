@@ -14,7 +14,7 @@ type Day={ticks:{time:string;encounters:{id:string;venue_id:string;participants:
 
 type Venue={id:string;name:string;kyleId?:string};
 
-export default function OpeningScene({opening,onOpeningResolved}:{opening?:WorldOpening|null;onOpeningResolved?:(opening:WorldOpening)=>void}){
+export default function OpeningScene({opening,run,onOpeningResolved}:{opening?:WorldOpening|null;run?:string;onOpeningResolved?:(opening:WorldOpening)=>void}){
 
  const [discovered,setDiscovered]=useState<WorldOpening|null>(null);
 
@@ -22,7 +22,7 @@ export default function OpeningScene({opening,onOpeningResolved}:{opening?:World
 
  const current=opening||discovered;
 
- return <div className={styles.shell}><div className={styles.sia}><TalkingCupid minimal portraitOnly text={current?`There’s a little spark at ${current.venue_name}. Shall we take a look?`:'Shall we take a look inside?'}/></div><WorldScene scene={current?.scene||'mamak'} venue={current?.venue_id} title={current?`Inside ${current.venue_name}`:'Inside the mamak'}/>{current?<p className={styles.caption}>{current.venue_name} · {current.time}</p>:null}</div>;
+ return <div className={styles.shell}><div className={styles.sia}><TalkingCupid minimal portraitOnly text={current?`There’s a little spark at ${current.venue_name}. Shall we take a look?`:'Shall we take a look inside?'}/></div><WorldScene scene={current?.scene||'mamak'} venue={current?.venue_id} run={run} tick={run?current?.tick:undefined} title={current?`Inside ${current.venue_name}`:'Inside the mamak'}/>{current?<p className={styles.caption}>{current.venue_name} · {current.time}</p>:null}</div>;
 
 }
 

@@ -48,7 +48,7 @@ def test_gpt_uses_private_structured_explicit_context_and_cannot_replace_profile
     import json
     monkeypatch.setenv('OPENAI_API_KEY','test-no-network')
     class Reply:
-        def raise_for_status(self):pass
+        is_success=True
         def json(self):return {'output':[{'content':[{'type':'output_text','text':json.dumps({'summary':'A possible conversation about books.','sharedInterests':['books'],'conversationStarter':'What are you reading?','profile':{'gender':'woman','id':'untrusted'}})}]}]}
     class Client:
         def __init__(self,**kwargs):pass
@@ -63,7 +63,7 @@ def test_gpt_uses_private_structured_explicit_context_and_cannot_replace_profile
             assert payload['fictionalProfile']['gender']=='man'
             assert 'Never invent shared interests' in body['instructions']
             return Reply()
-    monkeypatch.setattr(matches.httpx,'AsyncClient',Client)
+    monkeypatch.setattr(matches.model.httpx,'AsyncClient',Client)
     result=asyncio.run(matches.match({'gender':'woman','memories':['I enjoy books']}))
     assert result['source']=='ai'
     assert result['profile']['gender']=='man'
