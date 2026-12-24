@@ -45,7 +45,7 @@ Enable full mode with the repository's full development command and configure `b
 
 ```dotenv
 OPENAI_API_KEY=your-key
-AVATAR_IMAGE_MODEL=gpt-image-2
+AVATAR_IMAGE_MODEL=gpt-image-2.6-flare
 BLENDER_BIN=C:/path/to/blender.exe
 ```
 

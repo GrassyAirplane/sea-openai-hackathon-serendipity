@@ -48,7 +48,7 @@ def config():
         landmarker,
         blender,
         key,
-        env.get("AVATAR_IMAGE_MODEL") or "gpt-image-2",
+        env.get("AVATAR_IMAGE_MODEL") or "gpt-image-2.6-flare",
     )
 
 
@@ -98,6 +98,7 @@ def edit_reference(crop, key, model):
                 prompt=PROMPT,
                 size="1024x1024",
                 quality="medium",
+                background="opaque",
                 n=1,
             )
     except APIError as exc:
