@@ -79,6 +79,7 @@ def write_mesh(reference, landmarks, output, body_path=None):
     h, w = reference.shape[:2]
     oval = np.zeros((h, w), np.uint8)
     cv2.fillConvexPoly(oval, cv2.convexHull(np.int32(lm[OVAL, :2])), 1)
+    face = oval.astype(bool)
     red, green, blue = reference.astype("int16").transpose(2, 0, 1)
     backdrop = (green > red + 45) & (green > blue + 40)
     forehead = int(lm[10, 1])
@@ -121,6 +122,9 @@ def write_mesh(reference, landmarks, output, body_path=None):
                 ~subject, return_distances=False, return_indices=True
             )
             reference = reference[tuple(nearest)]
+            # Strands blend with the green backdrop; neutralise that spill but keep eye colour.
+            spill = np.minimum(reference[..., 1], reference[..., [0, 2]].max(-1))
+            reference[..., 1] = np.where(face, reference[..., 1], spill)
     # Complete the scalp when the reference has no keyed background.
     scalp_radius = max(1, int((lm[454, 0] - lm[234, 0]) * 0.47))
     cv2.ellipse(oval, (cx, eye), (scalp_radius, max(1, eye - top)), 0, 180, 360, 1, -1)
